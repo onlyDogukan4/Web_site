@@ -426,7 +426,7 @@ function updateLanguage() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-    initReferences({ before: '#concepts-wrapper', id: 'konsept-vitrini', title: 'Daha Önce Hazırladığımız Konsept Bardaklar', subtitle: 'Düğünden fuara, markalardan özel günlere — özenle üretilmiş işlerimizden bir seçki. İlham alın, sıra sizin tasarımınızda.' });
+    initReferences({ before: '#concepts-wrapper', collection: { before: '#category-nav' }, id: 'konsept-vitrini', title: 'Daha Önce Hazırladığımız Konsept Bardaklar', subtitle: 'Düğünden fuara, markalardan özel günlere — özenle üretilmiş işlerimizden bir seçki. İlham alın, sıra sizin tasarımınızda.' });
     initConcepts().then(() => syncConceptCartPrices());
     window.updateCartDisplay();
     

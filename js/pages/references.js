@@ -30,7 +30,8 @@ export async function initReferences(opts = {}) {
         const r = await fetch('/api/references');
         let list = r.ok ? await r.json() : [];
         list = (Array.isArray(list) ? list : []).filter((x) => x.image && x.active !== false);
-        if (!list.length || document.getElementById(id)) return;
+        if (document.getElementById(id)) return;
+        if (!list.length) { if (opts.collection) await renderCollection(opts.collection); return; }
         const sec = document.createElement('section');
         sec.className = 'container ref-section'; sec.id = id;
         sec.innerHTML = `<div class="ref-head"><span class="ref-eyebrow">✦ ${list.length} SEÇME ÇALIŞMA ✦</span><h2 class="section-title">${esc(title)}</h2><p>${esc(subtitle)}</p></div>
@@ -42,4 +43,27 @@ export async function initReferences(opts = {}) {
         const anchor = document.querySelector(before);
         (anchor ? anchor.parentNode : document.body).insertBefore(sec, anchor || null);
     } catch { /* sessiz */ }
+}
+
+// Gerçek referans yokken: konsept koleksiyonu vitrin şeridi (sahte referans göstermez)
+async function renderCollection({ before }) {
+    const r = await fetch('/api/concepts'); const all = r.ok ? await r.json() : [];
+    const list = (Array.isArray(all) ? all : []).filter((c) => c.published !== false && c.base_image);
+    if (!list.length || document.getElementById('konsept-koleksiyon')) return;
+    const sec = document.createElement('section');
+    sec.className = 'container col-hero'; sec.id = 'konsept-koleksiyon';
+    sec.innerHTML = `<div class="col-copy"><span class="ref-eyebrow">✦ KONSEPT KOLEKSİYONU ✦</span>
+        <h1>Her özel anın bir <em>bardağı</em> var</h1>
+        <p>Düğünden doğum gününe, yılbaşından kurumsal etkinliklere — logonuz ve tasarımınızla kişiye özel baskılı karton bardaklar.</p>
+        <ul class="col-perks"><li><i class="fas fa-palette"></i> Size özel baskı</li><li><i class="fas fa-shield-heart"></i> Gıdaya uygun karton</li><li><i class="fas fa-eye"></i> Üretim öncesi kontrol</li><li><i class="fab fa-whatsapp"></i> WhatsApp tasarım desteği</li></ul></div>
+        <div class="col-tiles">${list.slice(0, 4).map((c, i) => `
+            <a class="col-tile t${i}" href="#cat-${esc(c.id)}" style="--c:${esc(c.theme_color || '#6366f1')}">
+                <img src="${esc(c.base_image)}" alt="${esc(c.name)}" loading="${i < 2 ? 'eager' : 'lazy'}" decoding="async">
+                <span><b>${esc(c.name)}</b><small>${c.price ? '₺' + esc(c.price) + "'den başlayan" : 'Özel fiyat'}</small></span></a>`).join('')}</div>`;
+    const anchor = document.querySelector(before);
+    (anchor ? anchor.parentNode : document.body).insertBefore(sec, anchor || null);
+    sec.querySelectorAll('.col-tile').forEach((a) => a.addEventListener('click', (e) => {
+        const t = document.getElementById(a.getAttribute('href').slice(1)) || document.querySelector(`[data-concept-id="${a.getAttribute('href').slice(5)}"]`);
+        if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    }));
 }

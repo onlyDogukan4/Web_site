@@ -253,6 +253,7 @@ export async function payWithPayTR() {
         );
 
         localStorage.setItem('last_order_id', data.orderId);
+        try { const l = JSON.parse(localStorage.getItem('asmali_my_orders') || '[]').filter((x) => x !== data.orderId); l.unshift(data.orderId); localStorage.setItem('asmali_my_orders', JSON.stringify(l.slice(0, 20))); } catch {}
     } catch (e) {
         console.error('PayTR hatası:', e);
         alert('Ödeme sistemine bağlanılamadı.');

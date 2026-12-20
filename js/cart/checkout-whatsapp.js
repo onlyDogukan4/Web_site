@@ -39,6 +39,7 @@ export async function whatsappCheckout() {
         return;
     }
 
+    try { const l = JSON.parse(localStorage.getItem('asmali_my_orders') || '[]').filter((x) => x !== result.orderId); l.unshift(result.orderId); localStorage.setItem('asmali_my_orders', JSON.stringify(l.slice(0, 20))); } catch {}
     const grandTotal = result.total;
     let msg = `*Asmalı Ambalaj — Yeni Sipariş*\nSipariş No: ${result.orderId}\n\n`;
     getCart().forEach((item) => {

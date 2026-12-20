@@ -12,86 +12,47 @@
 </head>
 <body>
 
-    <!-- Geri Dönüş Butonu -->
-    <a href="index.html" class="back-btn nav-back-button"><i class="fas fa-arrow-left"></i> Ana Sayfa</a>
+    <header class="tk-top">
+        <a href="index.html" class="tk-back"><i class="fas fa-arrow-left"></i> Ana Sayfa</a>
+        <a href="index.html" class="tk-brand"><i class="fas fa-cube"></i> Asmalı Ambalaj</a>
+        <span></span>
+    </header>
 
-    <div class="container" style="padding-top: 32px;">
-        <div class="header">
-            <h1>Siparişini Takip Et</h1>
-            <p>Sipariş numaranı girerek güncel durumu öğrenebilirsin.</p>
+    <main class="tk-wrap">
+        <section class="tk-hero">
+            <h1>Siparişlerim</h1>
+            <p>Siparişinizin nerede olduğunu bir bakışta görün.</p>
+        </section>
+
+        <div class="tk-tabs" role="tablist">
+            <button class="tk-tab active" data-tab="mine" role="tab"><i class="fas fa-box"></i> Aktif Siparişlerim <b id="tk-count" hidden>0</b></button>
+            <button class="tk-tab" data-tab="find" role="tab"><i class="fas fa-search"></i> Numara ile Sorgula</button>
         </div>
 
-        <div class="search-box">
-            <input type="text" id="order-id-input" placeholder="Sipariş kodunuzu girin (Örn: MOD12345)">
-            <button onclick="trackOrder()">Sorgula</button>
-        </div>
-
-        <div class="instruction-card" style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:16px; padding:20px; margin-top:20px; color:#475569; font-size:14px; line-height:1.6;">
-            <h3 style="margin:0 0 10px 0; color:#1e293b; font-size:16px; display:flex; align-items:center; gap:8px;">
-                <i class="fas fa-info-circle" style="color:var(--primary);"></i> Siparişimi Nasıl Takip Ederim?
-            </h3>
-            <ul style="margin:0; padding-left:20px; display:flex; flex-direction:column; gap:8px;">
-                <li>Siparişinizi oluşturduktan sonra size verilen <strong>MOD...</strong> ile başlayan sipariş numarasını yukarıdaki kutucuğa girin.</li>
-                <li><strong>"Sorgula"</strong> butonuna tıklayarak siparişinizin anlık durumunu görüntüleyin.</li>
-                <li>Eğer sipariş kodunuzu bilmiyorsanız veya bulamıyorsanız WhatsApp destek hattımızdan bizimle iletişime geçebilirsiniz.</li>
-            </ul>
-        </div>
-
-        <div id="result-container">
-            <div class="order-info-header">
-                <div>
-                    <span class="order-id" id="display-order-id">#MOD-12345</span>
-                    <p id="display-date">22 Ocak 2026'da güncellendi</p>
-                </div>
-                <div id="status-text" style="font-weight: 800; text-transform: uppercase; color: var(--primary);">HAZIRLANIYOR</div>
+        <section id="tk-mine" class="tk-panel">
+            <div id="tk-list" class="tk-list"></div>
+            <div id="tk-empty" class="tk-empty" hidden>
+                <div class="tk-empty-ico"><i class="fas fa-box-open"></i></div>
+                <h3>Henüz aktif siparişiniz görünmüyor</h3>
+                <p>Bu cihazdan verdiğiniz siparişler burada otomatik listelenir. Başka cihazdan verdiyseniz sipariş numaranızla sorgulayabilirsiniz.</p>
+                <button class="tk-btn" data-goto="find">Numara ile sorgula</button>
             </div>
+            <details id="tk-done-box" class="tk-done" hidden>
+                <summary>Teslim edilen siparişler <b id="tk-done-count"></b></summary>
+                <div id="tk-done" class="tk-list"></div>
+            </details>
+        </section>
 
-            <div class="stepper">
-                <div class="step-progress" id="progress-bar"></div>
-                
-                <div class="step" id="step-1">
-                    <div class="step-icon"><i class="fas fa-clipboard-list"></i></div>
-                    <div class="step-label">Alındı</div>
-                </div>
-                <div class="step" id="step-2">
-                    <div class="step-icon"><i class="fas fa-box-open"></i></div>
-                    <div class="step-label">Hazırlanıyor</div>
-                </div>
-                <div class="step" id="step-3">
-                    <div class="step-icon"><i class="fas fa-truck"></i></div>
-                    <div class="step-label">Kargoda</div>
-                </div>
-                <div class="step" id="step-4">
-                    <div class="step-icon"><i class="fas fa-check-circle"></i></div>
-                    <div class="step-label">Teslim Edildi</div>
-                </div>
-            </div>
-
-            <div class="details-grid">
-                <div class="detail-item">
-                    <span>Müşteri</span>
-                    <p id="display-customer">-</p>
-                </div>
-                <div class="detail-item">
-                    <span>Tahmini Teslimat</span>
-                    <p id="display-delivery">-</p>
-                </div>
-                <div class="detail-item">
-                    <span>Toplam Tutar</span>
-                    <p id="display-price" style="color: #6366f1; font-size: 20px;">-</p>
-                </div>
-                <div class="detail-item" style="grid-column: span 2;">
-                    <span>İçerik</span>
-                    <p id="display-items">-</p>
-                </div>
-            </div>
-        </div>
-
-        <div id="not-found" class="empty-state" style="display: none;">
-            <i class="fas fa-search fa-3x" style="margin-bottom: 20px; opacity: 0.3;"></i>
-            <p>Sipariş bulunamadı. Lütfen numarayı kontrol edip tekrar deneyin.</p>
-        </div>
-    </div>
+        <section id="tk-find" class="tk-panel" hidden>
+            <form class="tk-search" onsubmit="trackOrder();return false;">
+                <i class="fas fa-hashtag"></i>
+                <input type="text" id="order-id-input" placeholder="Sipariş numaranız (Örn: ASM-1A2B3C)" autocomplete="off" autocapitalize="characters">
+                <button type="submit">Sorgula</button>
+            </form>
+            <div id="tk-result"></div>
+            <p class="tk-hint"><i class="fas fa-life-ring"></i> Numaranızı bulamıyor musunuz? WhatsApp hattımız: <a href="https://wa.me/905304640120">0530 464 01 20</a></p>
+        </section>
+    </main>
 
     <script src="js/pages/takip.js" defer></script>
     <script src="js/site/nav-active.js" defer></script>
