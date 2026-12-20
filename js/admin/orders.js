@@ -29,7 +29,7 @@ export async function createManualOrder() {
     } else {
         // Yeni Sipariş
         const randomID = Math.floor(10000 + Math.random() * 90000);
-        newCode = "MOD-" + randomID;
+        newCode = "ASM-" + randomID;
         isNew = true;
         
         const newOrder = { 
