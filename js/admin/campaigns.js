@@ -6,7 +6,7 @@ import { syncData } from './orders.js';
 export function openAddCampaign() {
     Admin.editCampaignIdx = -1;
     document.getElementById('c-modal-title').innerText = "Yeni Kampanya";
-    document.getElementById('c-name').value = "";
+    document.getElementById('c-name').value = ""; ['c-percent','c-start','c-end'].forEach(i => { document.getElementById(i).value = ''; });
     document.getElementById('c-theme').value = "premium";
     // Reset New Fields
     document.getElementById('c-top-text').value = "";
@@ -62,11 +62,15 @@ export function handleCampaignSave() {
     const c_buy = parseInt(document.getElementById('c-buy-x')?.value) || 0;
     const c_pay = parseInt(document.getElementById('c-pay-y')?.value) || 0;
 
+    const percent = parseFloat(document.getElementById('c-percent').value);
+    const start = document.getElementById('c-start').value, end = document.getElementById('c-end').value;
     if(!name) return alert("Kampanya adı gerekli!");
+    if(!(percent >= 1 && percent <= 90)) return alert("İndirim oranı 1 ile 90 arasında olmalı!");
+    if(start && end && end < start) return alert("Bitiş tarihi başlangıçtan önce olamaz!");
     
     const cmp = { 
         id: Admin.editCampaignIdx > -1 ? Admin.campaigns[Admin.editCampaignIdx].id : 'c-'+Date.now(), 
-        name, 
+        name, percent, start, end,
         theme,
         top_text,
         description,
@@ -93,6 +97,9 @@ export function openEditCampaign(i) {
     Admin.editCampaignIdx = i;
     document.getElementById('c-modal-title').innerText = "Kampanyayı Düzenle";
     document.getElementById('c-name').value = c.name || "";
+    document.getElementById('c-percent').value = c.percent || "";
+    document.getElementById('c-start').value = c.start || "";
+    document.getElementById('c-end').value = c.end || "";
     document.getElementById('c-theme').value = c.theme || "premium";
     document.getElementById('c-top-text').value = c.top_text || "";
     document.getElementById('c-desc').value = c.description || "";

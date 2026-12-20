@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { createMemoryDb } from '../helpers/memory-db.js';
 import { createMockReq, createMockRes } from '../helpers/mock-req-res.js';
-import { TEST_CART, TEST_USER, TEST_TOTAL } from '../helpers/paytr-fixtures.js';
+import { TEST_CART, TEST_USER, TEST_TOTAL, seedCatalog } from '../helpers/paytr-fixtures.js';
 
 const memoryDb = createMemoryDb();
 
@@ -10,6 +10,7 @@ vi.mock('../../lib/db.js', () => memoryDb.mockModule());
 describe('PayTR token — entegrasyon testleri', () => {
     beforeEach(() => {
         memoryDb.reset();
+        seedCatalog(memoryDb);
         vi.resetModules();
         process.env.PAYTR_MOCK = 'true';
         delete process.env.PAYTR_MERCHANT_ID;

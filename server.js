@@ -52,9 +52,9 @@ function createVercelRes(nodeRes) {
             nodeRes.statusCode = res.statusCode;
             nodeRes.end(typeof data === 'string' ? data : String(data));
         },
-        end() {
+        end(chunk) {
             nodeRes.statusCode = res.statusCode;
-            nodeRes.end();
+            nodeRes.end(chunk);
         },
     };
     return res;
@@ -90,57 +90,25 @@ const server = http.createServer(async (req, res) => {
         return;
     }
 
-    // ── Veri API'leri (JSON dosyalarından) ──────────────────────────────────
-
-    const dataRoutes = {
-        '/api/products':    'products',
-        '/api/packages':    'packages',
-        '/api/concepts':    'concepts',
-        '/api/campaigns':   'campaigns',
-        '/api/settings':    'settings',
-        '/api/orders':      'orders',
-        '/api/last-update': 'last-update',
-    };
-
-    const defaults = {
-        products:    [],
-        packages:    [],
-        concepts:    [],
-        campaigns:   [],
-        settings:    { minOrder: 500, freeShipping: 1000 },
-        orders:      [],
-        'last-update': { time: 'Henüz güncellenmedi' }
-    };
-
-        if (dataRoutes[url]) {
-            const key = dataRoutes[url];
-
-            if (req.method === 'GET') {
-                return json(res, await readData(key, defaults[key]));
-            }
-
-            if (req.method === 'POST') {
-                const body = await parseBody(req);
-                if (key === 'orders') {
-                    const { normalizeOrders, upsertOrder } = await import('./lib/orders.js');
-                    if (Array.isArray(body)) {
-                        await writeData('orders', normalizeOrders(body));
-                    } else if (body?.orderId) {
-                        const existing = await readData('orders', []);
-                        await writeData('orders', upsertOrder(existing, body));
-                    }
-                } else {
-                    await writeData(key, body);
-                }
-                return json(res, { success: true });
-            }
-
-            if (req.method === 'PUT') {
-                const body = await parseBody(req);
-                await writeData(key, body);
-                return json(res, { success: true });
-            }
+    // ── Veri API'leri: Vercel'deki api/data.js ile aynı kod (yetki, taslak, fiyat doğrulama dahil) ──
+    const RES = { products: 1, packages: 1, concepts: 1, campaigns: 1, settings: 1, orders: 1, slides: 1, references: 1, login: 1, publish: 1, img: 1, 'payment-hook': 1 };
+    const m = url.match(/^\/api\/([a-z-]+)$/);
+    const resource = m ? (m[1] === 'last-update' ? 'settings' : m[1]) : null;
+    if (resource && RES[resource]) {
+        try {
+            const handler = (await import('./api/data.js')).default;
+            const body = await parseBody(req);
+            const q = Object.fromEntries(new URL(req.url, 'http://localhost').searchParams);
+            if (m[1] === 'last-update') q.type = 'last-update';
+            const vercelReq = { method: req.method, headers: req.headers, body, query: { ...q, resource }, socket: { remoteAddress: req.socket.remoteAddress } };
+            const vres = createVercelRes(res);
+            vres.setHeader = (k, v) => res.setHeader(k, v);
+            await handler(vercelReq, vres);
+            return;
+        } catch (e) {
+            return json(res, { error: 'API hatası: ' + e.message }, 500);
         }
+    }
 
     // ── AI (Groq — api/chat.js, cart-chat.js) ──────────────────────────────
 
@@ -195,7 +163,11 @@ const server = http.createServer(async (req, res) => {
         '.webp': 'image/webp'
     };
 
-    const fullPath = path.join(__dirname, filePath);
+    // Güvenlik: klasör dışına çıkmayı ve gizli/sunucu dosyalarını engelle
+    const fullPath = path.resolve(__dirname, '.' + decodeURIComponent(filePath));
+    if (!fullPath.startsWith(__dirname + path.sep) || /^\/(\.|node_modules|lib|api|scripts|tests|e2e|templates|partials|server\.js|package|SECURITY|\.env)/i.test('/' + path.relative(__dirname, fullPath).replace(/\\/g, '/'))) {
+        res.writeHead(404); return res.end('Dosya bulunamadı');
+    }
     fs.readFile(fullPath, (err, content) => {
         if (err) {
             res.writeHead(err.code === 'ENOENT' ? 404 : 500);

@@ -1,3 +1,5 @@
+import { unitPrice } from '../../lib/pricing.js';
+
 // source of truth
 if (typeof window !== 'undefined') {
     if (!window.moderraCart) {
@@ -54,7 +56,19 @@ export async function fetchSettingsFromServer() {
         }
     } catch (e) { console.warn('Ayarlar sunucudan alınamadı:', e); }
 }
+/** Katalog (ürün + kampanya) yüklüyse sepet birim fiyatlarını sunucuyla aynı kuralla yeniden hesaplar. */
+export function repriceFromCatalog() {
+    const cat = typeof window !== 'undefined' && window.moderraCatalog;
+    if (!cat || !Array.isArray(cat.products)) return;
+    getCart().forEach((item) => {
+        if (item.isConcept || item.isPackage) return;
+        const p = cat.products.find((x) => String(x.id) === String(item.id));
+        if (p) item.price = unitPrice(p, item.quantity || 1, cat.campaigns || []);
+    });
+}
+
 export function calculateCartTotal() {
+    repriceFromCatalog();
     let subTotal = 0;
     let discountTotal = 0;
     getCart().forEach(item => {

@@ -6,29 +6,17 @@ async function trackOrder() {
     document.getElementById('not-found').style.display = 'none';
 
     try {
-        const response = await fetch('/api/orders?t=' + Date.now());
-        if (!response.ok) throw new Error("Veri çekilemedi (500)");
-        
-        const orders = await response.json();
-        
-        if (!Array.isArray(orders)) {
-            console.error("API hatası veya boş veri:", orders);
-            document.getElementById('not-found').style.display = 'block';
-            return;
-        }
-
-        const order = orders.find(o => o.orderId.trim().toUpperCase() === id);
-
-        if (order) {
-            showOrder(order);
-        } else {
-            document.getElementById('not-found').style.display = 'block';
-        }
+        const response = await fetch('/api/orders?id=' + encodeURIComponent(id));
+        if (response.status === 404) { document.getElementById('not-found').style.display = 'block'; return; }
+        if (!response.ok) throw new Error('Sunucu hatası');
+        showOrder(await response.json());
     } catch (e) {
         console.error("Tracking error", e);
         alert("Sipariş verileri şu an alınamıyor. Sunucu hatası (500).");
     }
 }
+
+function esc(t) { return String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 
 function showOrder(order) {
     const container = document.getElementById('result-container');
@@ -36,7 +24,7 @@ function showOrder(order) {
 
     document.getElementById('display-order-id').innerHTML = `
         <span style="color:var(--text-muted); font-size:14px; display:block; margin-bottom:5px;">Sipariş Sorgulama Sonucu</span>
-        #${order.orderId} nolu ${order.customerName} siparişi:
+        #${esc(order.orderId)} nolu ${esc(order.customerName)} siparişi:
     `;
     document.getElementById('display-customer').textContent = order.customerName;
     document.getElementById('display-delivery').textContent = order.estimatedDelivery || "Bilgi Bekleniyor";

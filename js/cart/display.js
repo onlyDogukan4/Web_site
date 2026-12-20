@@ -1,5 +1,6 @@
 import { getCart, getSettings, calculateCartTotal } from './store.js';
 import { getShippingFee } from './store.js';
+import { renderUpsell } from './upsell.js';
 
 export function updateCartDisplay() {
     const list = document.getElementById('cart-items-list');
@@ -8,6 +9,8 @@ export function updateCartDisplay() {
 
     const { minOrder, freeShipping } = getSettings();
     const { subTotal, discountTotal, total } = calculateCartTotal();
+
+    setTimeout(renderUpsell, 0);
 
     // İlerleme çubuğu
     const sticky = document.getElementById('cart-progress-sticky');

@@ -8,6 +8,12 @@ import concepts from '../lib/routes/concepts.js';
 import campaigns from '../lib/routes/campaigns.js';
 import settings from '../lib/routes/settings.js';
 import orders from '../lib/routes/orders.js';
+import slides from '../lib/routes/slides.js';
+import references from '../lib/routes/references.js';
+import login from '../lib/routes/login.js';
+import publish from '../lib/routes/publish.js';
+import img from '../lib/routes/img.js';
+import paymentHook from '../lib/routes/payment-hook.js';
 import { corsHeaders } from '../lib/db.js';
 
 const HANDLERS = {
@@ -17,6 +23,12 @@ const HANDLERS = {
     campaigns,
     settings,
     orders,
+    slides,
+    references,
+    login,
+    publish,
+    img,
+    'payment-hook': paymentHook,
 };
 
 export default async function handler(req, res) {

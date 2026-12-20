@@ -1,3 +1,4 @@
+import { publishAll, refreshPub, mountPubBar, getToken } from './net.js';
 import { Admin } from './state.js';
 import * as auth from './auth.js';
 import * as core from './core.js';
@@ -18,7 +19,10 @@ for (const mod of modules) {
     }
 }
 
-if (sessionStorage.getItem('adm_logged')) {
+window.publishAll = publishAll; window.refreshPub = refreshPub;
+
+if (sessionStorage.getItem('adm_logged') && getToken()) {
+    mountPubBar();
     document.getElementById('login-overlay').style.display = 'none';
     core.init();
 }

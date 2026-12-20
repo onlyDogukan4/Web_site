@@ -1,7 +1,7 @@
 import { getCart, getSettings, calculateCartTotal } from './store.js';
 import { getShippingFee } from './store.js';
 
-export function whatsappCheckout() {
+export async function whatsappCheckout() {
     const { minOrder } = getSettings();
     const { total } = calculateCartTotal();
 
@@ -18,24 +18,40 @@ export function whatsappCheckout() {
         return;
     }
 
-    const shipping   = getShippingFee(total);
-    const grandTotal = total + shipping;
+    // Sipariş önce sunucuda oluşur (fiyatlar sunucuda yeniden hesaplanır), sonra WhatsApp açılır
+    const win = window.open('', '_blank');
+    let result;
+    try {
+        const r = await fetch('/api/orders', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                payment: 'havale',
+                customer: { name: user.name, phone: user.phone, address: user.address },
+                items: getCart().map((i) => ({ id: i.id, name: i.name, quantity: i.quantity, price: i.price, isConcept: !!i.isConcept, isPackage: !!i.isPackage,
+                    packageItems: i.isPackage ? (i.packageItems || []).map((p) => ({ id: p.id, quantity: p.quantity })) : undefined })),
+            }),
+        });
+        result = await r.json();
+        if (!r.ok || !result.success) throw new Error(result.error || 'Sipariş oluşturulamadı');
+    } catch (e) {
+        if (win) win.close();
+        alert('Sipariş oluşturulamadı: ' + e.message);
+        return;
+    }
 
-    let msg = '*Moderra — Yeni Sipariş*\n\n';
-    getCart().forEach(item => {
-        const itemQty = item.quantity || 1;
-        const lineTotal = item.isPackage
-            ? item.packageItems.reduce((a, si) => a + (parseFloat(si.price) || 0) * (si.quantity || 1), 0)
-              * (1 - (parseFloat(item.discount) || 0) / 100) * itemQty
-            : (parseFloat(item.price) || 0) * itemQty;
-        msg += `📦 ${item.quantity}× ${item.name} — ₺${lineTotal.toLocaleString('tr-TR', {minimumFractionDigits:2})}\n`;
+    const grandTotal = result.total;
+    let msg = `*Moderra — Yeni Sipariş*\nSipariş No: ${result.orderId}\n\n`;
+    getCart().forEach((item) => {
+        msg += `📦 ${item.quantity}× ${item.name}\n`;
         if (item.note) msg += `   └ 📝 Not: ${item.note}\n`;
         if (item.isConcept) msg += `   └ 👑 VIP Premium Özel Tasarım\n`;
         if (item.logo) msg += `   └ 🖼️ Logo yüklendi (WhatsApp üzerinden iletilecek)\n`;
     });
-    if (shipping > 0) msg += `\n🚚 Kargo: ₺${shipping.toLocaleString('tr-TR')}\n`;
-    msg += `\n*💰 Toplam: ₺${grandTotal.toLocaleString('tr-TR', {minimumFractionDigits:2})}*\n\n`;
+    msg += `\n*💰 Toplam (kargo dahil): ₺${grandTotal.toLocaleString('tr-TR', {minimumFractionDigits:2})}*\n`;
+    msg += `Havale açıklamasına sipariş numarasını yazınız: ${result.orderId}\n\n`;
     msg += `👤 ${user.name}\n📞 ${user.phone}\n🏠 ${user.address}`;
 
-    window.open(`https://wa.me/905304640120?text=${encodeURIComponent(msg)}`, '_blank');
+    const url = `https://wa.me/905304640120?text=${encodeURIComponent(msg)}`;
+    if (win) win.location.href = url; else window.location.href = url;
+    alert(`Siparişiniz alındı. Sipariş numaranız: ${result.orderId}\nDurumu "Sipariş Takip" sayfasından izleyebilirsiniz.`);
 }

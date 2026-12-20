@@ -3,6 +3,7 @@ import cartChat from '../lib/routes/cart-chat.js';
 import { groqChat, getGroqApiKey } from '../lib/groq.js';
 import { buildSiteKnowledge, resolveConceptPrice } from '../lib/site-knowledge.js';
 import { parseAgentCommands } from '../lib/agent-commands.js';
+import { rateLimit } from '../lib/auth.js';
 import { buildMrKartonSystemPrompt } from '../lib/mr-karton-prompt.js';
 
 function mergeAgentSession(prev, update) {
@@ -69,7 +70,8 @@ export default async function handler(req, res) {
 
     const { prompt, chatHistory = [], agentSession: clientAgent } = req.body || {};
 
-    if (!prompt?.trim()) {
+    if (!rateLimit(req, 'ai', 20, 60000)) return res.status(429).json({ error: 'Çok fazla istek' });
+    if (!prompt?.trim() || prompt.length > 1000) {
         return res.status(400).json({ error: 'prompt gerekli' });
     }
 

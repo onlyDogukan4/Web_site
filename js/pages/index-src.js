@@ -7,6 +7,7 @@ import { adjustPkgQty, renderPackages } from './packages.js';
 import { initDetailModal, openProductDetail } from './product-detail.js';
 import { initProfile } from './profile.js';
 import { filterCategory, renderProducts } from './products.js';
+import { initReferences } from './references.js';
 import { initSearch } from './search.js';
 import { initSlider } from './slider.js';
 import { state } from './state.js';
@@ -20,6 +21,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         renderPackages();
     });
     initSlider();
+    initReferences();
     initActiveNav();
     initCart();
     initProfile();

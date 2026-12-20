@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#6366f1">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Moderra Yönetim</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:#f1f5f9;color:#0f172a;padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+header{background:#6366f1;color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 12px;position:sticky;top:0;z-index:20}
+header h1{font-size:18px}header small{opacity:.85}
+nav{display:flex;background:#fff;position:sticky;top:62px;z-index:19;border-bottom:1px solid #e2e8f0}
+nav button{flex:1;padding:14px 4px;border:0;background:none;font-size:14px;font-weight:700;color:#64748b;border-bottom:3px solid transparent}
+nav button.on{color:#6366f1;border-color:#6366f1}
+main{padding:12px;max-width:700px;margin:auto}
+.card{background:#fff;border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.grow{flex:1;min-width:0}
+.badge{font-size:11px;font-weight:800;padding:3px 9px;border-radius:99px}
+.ok{background:#dcfce7;color:#166534}.wait{background:#fee2e2;color:#991b1b}.info{background:#e0e7ff;color:#3730a3}.warn{background:#fef3c7;color:#92400e}
+button.b{border:0;border-radius:12px;padding:12px 14px;font-weight:800;font-size:14px;background:#6366f1;color:#fff}
+button.b.sec{background:#e2e8f0;color:#0f172a}
+input{width:100%;padding:12px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:16px}
+label{font-size:12px;color:#64748b;font-weight:700}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e2e8f0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));z-index:30;box-shadow:0 -4px 16px rgba(0,0,0,.08)}
+.bar .row{max-width:700px;margin:auto}
+#login{position:fixed;inset:0;background:#6366f1;display:flex;align-items:center;justify-content:center;z-index:50;padding:20px}
+#login .card{width:100%;max-width:340px;text-align:center}
+.hide{display:none!important}
+img.t{width:52px;height:52px;object-fit:contain;border-radius:10px;background:#f8fafc}
+.big{font-size:20px;font-weight:900}
+.empty{text-align:center;color:#94a3b8;padding:40px 10px}
+</style>
+</head>
+<body>
+<div id="login"><div class="card"><div style="font-size:42px">🔐</div><h2 style="margin:6px 0 14px">Moderra Yönetim</h2>
+<input id="pw" type="password" placeholder="Şifre" autocomplete="current-password">
+<button class="b" style="width:100%;margin-top:12px" onclick="login()">Giriş</button><p id="lerr" style="color:#b91c1c;margin-top:8px;font-size:13px"></p></div></div>
+
+<header><div class="row"><div class="grow"><h1>Moderra</h1><small id="sub">Yükleniyor…</small></div><button class="b sec" onclick="enableNotif()" id="nbtn">🔔 Bildirim</button></div></header>
+<nav><button data-t="o" class="on">Siparişler</button><button data-t="c">İndirimler</button><button data-t="p">Fiyatlar</button><button data-t="s">Hikaye</button><button data-t="r">Referans</button></nav>
+<main id="view"></main>
+
+<div class="bar"><div class="row"><div class="grow"><b id="pub">…</b></div>
+<button class="b" style="background:#f59e0b;color:#111" onclick="window.open('/?preview=1','_blank')">👀 Önizle</button>
+<button class="b" id="pbtn" onclick="publish()">🚀 Yayınla</button></div></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const isPaid=o=>o.paid===true||!!o.paymentReceivedAt||['onay-bekliyor','odeme-alindi'].includes(o.status);
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let TOK=localStorage.getItem('app_tok')||'', tab='o', orders=[], products=[], campaigns=[],slides=[],refs=[], seen=new Set(JSON.parse(localStorage.getItem('seen_orders')||'null')||[]), first=!localStorage.getItem('seen_orders');
+const api=async(u,o={})=>{o.headers=Object.assign({Authorization:'Bearer '+TOK},o.headers||{});if(o.body&&typeof o.body!=='string'){o.body=JSON.stringify(o.body);o.headers['Content-Type']='application/json';}
+  const r=await fetch(u,o);if(r.status===401){logout();throw new Error('401');}return r;};
+const j=async(u,o)=>(await api(u,o)).json();
+
+async function login(){
+  $('#lerr').textContent='';
+  const r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:$('#pw').value})});
+  const d=await r.json(); if(!r.ok){$('#lerr').textContent=d.error||'Hatalı şifre';return;}
+  TOK=d.token; localStorage.setItem('app_tok',TOK); sessionStorage.setItem('adm_token',TOK); start();
+}
+function logout(){TOK='';localStorage.removeItem('app_tok');$('#login').classList.remove('hide');}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));render();});
+
+async function loadAll(){
+  [orders,products,campaigns,slides,refs]=await Promise.all([j('/api/orders'),j('/api/products?draft=1'),j('/api/campaigns?draft=1'),j('/api/slides?draft=1'),j('/api/references?draft=1')]);
+  slides=Array.isArray(slides)?slides:[];refs=Array.isArray(refs)?refs:[];
+  orders=(Array.isArray(orders)?orders:[]).slice().reverse();
+  checkNew(); render(); pending();
+}
+function checkNew(){
+  const fresh=orders.filter(o=>!seen.has(o.orderId));
+  if(fresh.length&&!first){ if(navigator.vibrate)navigator.vibrate([200,100,200]); beep();
+    if('Notification' in window&&Notification.permission==='granted')new Notification('🛒 Yeni sipariş',{body:fresh.map(o=>o.orderId+' ₺'+(o.totalPrice||'')).join(', ')}); }
+  orders.forEach(o=>seen.add(o.orderId)); first=false; localStorage.setItem('seen_orders',JSON.stringify([...seen].slice(-300)));
+}
+function beep(){try{const c=new (window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator();o.connect(c.destination);o.frequency.value=880;o.start();setTimeout(()=>{o.stop();c.close()},350);}catch(e){}}
+async function enableNotif(){ if('Notification' in window){const p=await Notification.requestPermission();$('#nbtn').textContent=p==='granted'?'🔔 Açık':'🔕 Kapalı';}
+  alert('Uygulama kapalıyken de bildirim almak için telefona "ntfy" uygulamasını kurup site yöneticinizin verdiği konuya abone olun (KURULUM.md).'); }
+
+function render(){
+  const v=$('#view'); let h='';
+  if(tab==='o'){
+    const nPaid=orders.filter(o=>!isPaid(o)).length;
+    h=`<div class="card row"><div class="grow"><div class="big">${orders.length}</div><small>toplam sipariş</small></div><div><span class="badge wait">${nPaid} ödeme bekliyor</span></div></div>`;
+    h+=orders.length?orders.slice(0,60).map(o=>`<div class="card"><div class="row"><b class="grow">${esc(o.orderId)}</b><span class="badge ${isPaid(o)?'ok':'wait'}">${isPaid(o)?'💰 ÖDENDİ':'ödeme bekliyor'}</span></div>
+      <div style="margin:6px 0;font-size:14px">${esc(o.customerName)} · ${esc(o.customerPhone||'')}</div><div style="font-size:13px;color:#64748b">${esc(o.items)}</div>
+      <div class="row" style="margin-top:8px"><b class="grow big">₺${Number(o.totalPrice||0).toLocaleString('tr-TR')}</b><span class="badge info">${esc(o.status)}</span></div>
+      <div class="row" style="margin-top:10px">${[['hazirlaniyor','Hazırlanıyor'],['kargoda','Kargoda'],['teslim','Teslim']].map(([s,l])=>`<button class="b sec" onclick="setStatus('${esc(o.orderId)}','${s}')">${l}</button>`).join('')}
+      ${isPaid(o)?'':`<button class="b" onclick="markPaid('${esc(o.orderId)}')">Ödeme geldi</button>`}${o.customerPhone?`<a class="b" style="text-decoration:none;background:#16a34a" href="tel:${esc(o.customerPhone)}">📞</a>`:''}</div></div>`).join(''):'<div class="empty">Henüz sipariş yok</div>';
+  } else if(tab==='c'){
+    const today=new Date().toISOString().slice(0,10);
+    h=campaigns.length?campaigns.map((c,i)=>{const st=c.end&&c.end<today?['bitti','wait']:(c.start&&c.start>today?['yakında','warn']:['AKTİF','ok']);
+      const n=products.filter(p=>p.campaign_id===c.id).length;
+      return `<div class="card"><div class="row"><b class="grow">${esc(c.name)}</b><span class="badge ${st[1]}">${st[0]}</span></div>
+      <div style="font-size:13px;color:#64748b;margin:4px 0 10px">${n} üründe uygulanıyor</div>
+      <div class="row"><div class="grow"><label>İndirim %</label><input type="number" inputmode="numeric" id="cp${i}" value="${c.percent||''}"></div>
+      <div class="grow"><label>Başlangıç</label><input type="date" id="cs${i}" value="${esc(c.start||'')}"></div><div class="grow"><label>Bitiş</label><input type="date" id="ce${i}" value="${esc(c.end||'')}"></div></div>
+      <button class="b" style="margin-top:10px;width:100%" onclick="saveCamp(${i})">Kaydet (taslak)</button></div>`}).join(''):'<div class="empty">Kampanya yok. Yeni kampanyayı bilgisayardaki panelden oluşturabilirsiniz.</div>';
+  } else if(tab==='s'||tab==='r'){
+    const L=tab==='s'?slides:refs, isS=tab==='s';
+    h=`<button class="b" style="width:100%;margin-bottom:12px" onclick="pick('${tab}')">➕ ${isS?'Yeni hikaye':'Yeni referans'} (fotoğraf seç)</button><input type="file" id="fi" accept="image/*" class="hide" onchange="addImg(this.files[0])">`+
+      (L.length?L.map((x,i)=>`<div class="card"><div class="row"><img class="t" style="width:64px;height:84px;object-fit:cover" src="${esc(x.image)}" alt=""><div class="grow"><b>${esc(isS?x.title||'(başlıksız)':x.name)}</b><br><small>${isS?'📅 '+esc(x.date||'-')+(x.end?' → '+esc(x.end):''):esc(x.note||'')}</small></div></div>
+      <div style="margin-top:10px"><label>${isS?'Başlık':'Marka adı'}</label><input id="a${i}" value="${esc(isS?x.title:x.name)}"></div>
+      <div class="row" style="margin-top:8px"><div class="grow"><label>${isS?'Tarih (görselde yazar)':'Tarih'}</label><input type="date" id="d${i}" value="${esc(x.date||'')}"></div>${isS?`<div class="grow"><label>Bu tarihte kalksın</label><input type="date" id="e${i}" value="${esc(x.end||'')}"></div>`:''}</div>
+      <div style="margin-top:8px"><label>${isS?'Kısa yazı':'Not'}</label><input id="n${i}" value="${esc(isS?x.text:x.note)}"></div>
+      <div class="row" style="margin-top:10px"><button class="b grow" onclick="saveItem(${i})">Kaydet (taslak)</button><button class="b sec" onclick="delItem(${i})">🗑</button></div></div>`).join(''):'<div class="empty">Henüz yok</div>');
+  } else {
+    h=products.map((p,i)=>{const c=campaigns.find(x=>x.id===p.campaign_id);return `<div class="card"><div class="row"><img class="t" src="${esc(p.image||'')}" alt=""><div class="grow"><b style="font-size:14px">${esc(p.name_tr)}</b>${c?`<br><span class="badge info">${esc(c.name)} %${c.percent||0}</span>`:''}</div></div>
+      <div class="row" style="margin-top:10px"><div class="grow"><label>Fiyat (₺)</label><input type="number" inputmode="decimal" step="0.01" id="pr${i}" value="${p.price}"></div>
+      <button class="b" style="align-self:flex-end" onclick="savePrice(${i})">Kaydet</button></div></div>`}).join('')||'<div class="empty">Ürün yok</div>';
+  }
+  v.innerHTML=h; $('#sub').textContent=new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})+' güncellendi';
+}
+let pickTab='s';
+function pick(t){pickTab=t;$('#fi').click();}
+function compress(file,max){return new Promise(ok=>{const r=new FileReader();r.onload=e=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.8));};im.src=e.target.result;};r.readAsDataURL(file);});}
+async function addImg(file){if(!file)return;const img=await compress(file,1280),today=new Date().toISOString().slice(0,10);
+  if(pickTab==='s')slides.unshift({id:'s-'+Date.now(),image:img,title:'',text:'',date:today,active:true});else refs.unshift({id:'r-'+Date.now(),image:img,name:'',note:'',date:today,active:true});
+  await persist(); render();}
+async function persist(){const isS=tab==='s';const r=await api(isS?'/api/slides?draft=1':'/api/references?draft=1',{method:'POST',body:isS?slides:refs});if(!r.ok)alert('Kaydedilemedi: '+((await r.json()).error||r.status));pending();}
+async function saveItem(i){const isS=tab==='s',x=(isS?slides:refs)[i];
+  if(isS){x.title=$('#a'+i).value.trim();x.text=$('#n'+i).value.trim();x.date=$('#d'+i).value;x.end=$('#e'+i).value;}else{x.name=$('#a'+i).value.trim();x.note=$('#n'+i).value.trim();x.date=$('#d'+i).value;if(!x.name)return alert('Marka adı yazın');}
+  await persist();alert('Taslağa kaydedildi. YAYINLA’ya basınca sitede görünür.');}
+async function delItem(i){if(!confirm('Silinsin mi?'))return;(tab==='s'?slides:refs).splice(i,1);await persist();render();}
+async function setStatus(id,s){await api('/api/orders',{method:'PATCH',body:{orderId:id,status:s}});await loadAll();}
+async function markPaid(id){if(!confirm('Para hesaba geçti mi?'))return;await api('/api/orders',{method:'PATCH',body:{orderId:id,paid:true,status:'hazirlaniyor'}});await loadAll();}
+async function savePrice(i){const v=parseFloat($('#pr'+i).value);if(!(v>0&&v<1e7))return alert('Geçerli bir fiyat girin');
+  const old=products[i].price; if(old&&(v>old*3||v<old/3)&&!confirm(`Fiyat ₺${old} → ₺${v} olacak. Emin misiniz?`))return;
+  products[i].price=v; const r=await api('/api/products?draft=1',{method:'POST',body:products}); alert(r.ok?'Taslağa kaydedildi. Altta YAYINLA’ya basınca sitede değişir.':'Kaydedilemedi'); pending();}
+async function saveCamp(i){const p=parseFloat($('#cp'+i).value),s=$('#cs'+i).value,e=$('#ce'+i).value;if(!(p>=1&&p<=90))return alert('İndirim 1-90 arası olmalı');if(s&&e&&e<s)return alert('Bitiş başlangıçtan önce olamaz');
+  Object.assign(campaigns[i],{percent:p,start:s,end:e}); const r=await api('/api/campaigns?draft=1',{method:'POST',body:campaigns}); alert(r.ok?'Taslağa kaydedildi. YAYINLA’ya basın.':'Kaydedilemedi'); pending(); render();}
+async function pending(){try{const d=await j('/api/publish'),n=(d.pending||[]).length;$('#pub').textContent=n?'⏳ Yayınlanmamış değişiklik var':'✅ Her şey yayında';$('#pbtn').disabled=!n;$('#pbtn').style.opacity=n?1:.5;}catch(e){}}
+async function publish(){if(!confirm('Değişiklikler sitede HERKESE görünür olacak. Önizlediniz mi?'))return;const r=await api('/api/publish',{method:'POST'});alert(r.ok?'✅ Yayınlandı':'Yayınlanamadı');pending();}
+async function start(){ $('#login').classList.add('hide'); try{await loadAll();}catch(e){} clearInterval(window._t); window._t=setInterval(()=>{if(!document.hidden&&tab==='o')loadAll().catch(()=>{});},20000); }
+$('#pw').addEventListener('keydown',e=>{if(e.key==='Enter')login();});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js');
+if(TOK){sessionStorage.setItem('adm_token',TOK);start();}
+if('Notification' in window&&Notification.permission==='granted')$('#nbtn').textContent='🔔 Açık';
+</script>
+</body>
+</html>

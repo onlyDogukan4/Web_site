@@ -1,7 +1,7 @@
 import { buildCallbackHash, getPaytrConfig } from '../../lib/paytr.js';
 
 export const TEST_CART = [
-    { name: 'Test Bardak', price: 25.5, quantity: 2 },
+    { id: 't1', name: 'Test Bardak', price: 1, quantity: 40 }  // istemci fiyatı (1) önemsiz: sunucu katalog fiyatını kullanır,
 ];
 
 export const TEST_USER = {
@@ -11,7 +11,19 @@ export const TEST_USER = {
     address: 'Test Adres 1',
 };
 
-export const TEST_TOTAL = 51.0;
+export const TEST_TOTAL = 1020.0; // 40 x 25.5 (>= ücretsiz kargo eşiği)
+
+/** Sunucu fiyat doğrulaması için test kataloğu */
+export function seedCatalog(memoryDb) {
+    memoryDb.seed('products', [{ id: 't1', name_tr: 'Test Bardak', price: 25.5 }]);
+}
+
+/** Admin yetkisi */
+export async function adminHeaders() {
+    process.env.ADMIN_PASSWORD = 'test-pass';
+    const { makeToken } = await import('../../lib/auth.js');
+    return { authorization: 'Bearer ' + makeToken() };
+}
 
 /** Başarılı PayTR callback gövdesi (hash dahil) */
 export function buildSuccessCallbackBody(merchantOid, totalPrice, totalAmountKurusOverride) {

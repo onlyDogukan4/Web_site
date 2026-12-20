@@ -1,5 +1,6 @@
 import { getCart, setCart } from '../cart/store.js';
 import { updateCartDisplay } from '../cart/display.js';
+import { unitPrice } from '../../lib/pricing.js';
 import { state } from './state.js';
 
 export function syncCartPrices() {
@@ -8,7 +9,7 @@ export function syncCartPrices() {
         if (item.isConcept || item.isPackage) return item;
         const product = state.products.find((p) => String(p.id) === String(item.id));
         if (product) {
-            const newPrice = parseFloat(product.price);
+            const newPrice = unitPrice(product, item.quantity || 1, state.campaigns);
             if (!isNaN(newPrice) && newPrice !== parseFloat(item.price)) {
                 changed = true;
                 return { ...item, price: newPrice };

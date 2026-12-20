@@ -2,16 +2,16 @@ import { state } from './state.js';
 
 export async function loadData() {
     try {
-        const t = Date.now();
         const [pr, pkr, cr] = await Promise.all([
-            fetch(`/api/products?t=${t}`),
-            fetch(`/api/packages?t=${t}`),
-            fetch(`/api/campaigns?t=${t}`),
+            fetch('/api/products'),
+            fetch('/api/packages'),
+            fetch('/api/campaigns'),
         ]);
         const [prods, pkgs, camps] = await Promise.all([pr.json(), pkr.json(), cr.json()]);
         if (Array.isArray(prods) && prods.length) state.products = prods;
         if (Array.isArray(pkgs)) state.packages = pkgs;
         if (Array.isArray(camps)) state.campaigns = camps;
+        window.moderraCatalog = { products: state.products, campaigns: state.campaigns };
     } catch (e) {
         console.warn('Veri yükleme hatası:', e.message);
     }

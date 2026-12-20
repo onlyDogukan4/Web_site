@@ -1,3 +1,4 @@
+import { unitPrice } from '../../lib/pricing.js';
 import { isEnglish } from './lang.js';
 import { state, PER_PAGE } from './state.js';
 
@@ -53,8 +54,8 @@ export function renderProducts() {
                     <h3 class="product-title" style="${isOOS ? '' : 'cursor:pointer;'}"
                         onclick="${isOOS ? '' : `openProductDetail('${p.id}')`}">${name}</h3>
                     <div class="product-price">
-                        ${p.old_price ? `<span style="text-decoration:line-through;font-size:14px;color:#94a3b8;margin-right:5px;">₺${parseFloat(p.old_price).toLocaleString('tr-TR')}</span>` : ''}
-                        ₺${parseFloat(p.price).toLocaleString('tr-TR', { minimumFractionDigits: 2 })}
+                        ${(() => { const eff = unitPrice(p, 1, state.campaigns), base = parseFloat(p.price), was = Math.max(parseFloat(p.old_price) || 0, eff < base ? base : 0);
+                            return (was > eff ? `<span style="text-decoration:line-through;font-size:14px;color:#94a3b8;margin-right:5px;">₺${was.toLocaleString('tr-TR')}</span>` : '') + '₺' + eff.toLocaleString('tr-TR', { minimumFractionDigits: 2 }); })()}
                     </div>
                     <div class="product-actions" style="${isOOS ? 'pointer-events:none;opacity:.5;' : ''}">
                         <button class="add-to-cart" ${isOOS ? 'disabled' : ''}
