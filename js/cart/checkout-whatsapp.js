@@ -40,7 +40,7 @@ export async function whatsappCheckout() {
     }
 
     const grandTotal = result.total;
-    let msg = `*Moderra — Yeni Sipariş*\nSipariş No: ${result.orderId}\n\n`;
+    let msg = `*Asmalı Ambalaj — Yeni Sipariş*\nSipariş No: ${result.orderId}\n\n`;
     getCart().forEach((item) => {
         msg += `📦 ${item.quantity}× ${item.name}\n`;
         if (item.note) msg += `   └ 📝 Not: ${item.note}\n`;

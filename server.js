@@ -180,7 +180,7 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(PORT, () => {
-    console.log(`\n Moderra Sunucu Başlatıldı`);
+    console.log(`\n Asmalı Ambalaj Sunucu Başlatıldı`);
     console.log(`---------------------------`);
     console.log(` http://localhost:${PORT}`);
     console.log(`---------------------------\n`);

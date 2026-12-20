@@ -17,7 +17,7 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.EditText;
 
-/** Moderra yönetim paneli (/app) için hafif WebView kabuğu. İlk açılışta site adresi sorulur. */
+/** Asmalı Ambalaj yönetim paneli (/app) için hafif WebView kabuğu. İlk açılışta site adresi sorulur. */
 public class MainActivity extends Activity {
     private WebView web;
     private ValueCallback<Uri[]> chooser;
@@ -58,7 +58,7 @@ public class MainActivity extends Activity {
     private void askSite(final SharedPreferences sp) {
         final EditText et = new EditText(this);
         et.setHint("https://siteadresiniz.com"); et.setInputType(InputType.TYPE_TEXT_VARIATION_URI);
-        new AlertDialog.Builder(this).setTitle("Site adresi").setMessage("Moderra sitenizin adresini yazın (bir kez sorulur).")
+        new AlertDialog.Builder(this).setTitle("Site adresi").setMessage("Asmalı Ambalaj sitenizin adresini yazın (bir kez sorulur).")
             .setView(et).setCancelable(false).setPositiveButton("Tamam", new android.content.DialogInterface.OnClickListener() { public void onClick(android.content.DialogInterface d, int i) {
                 String u = et.getText().toString().trim().replaceAll("/+$", "");
                 if (!u.startsWith("http")) u = "https://" + u;

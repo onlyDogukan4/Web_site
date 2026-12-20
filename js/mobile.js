@@ -1,5 +1,5 @@
 /**
- * Moderra — mobil UX (menü çekmecesi, viewport, dokunmatik)
+ * Asmalı Ambalaj — mobil UX (menü çekmecesi, viewport, dokunmatik)
  */
 (function initModerraMobile() {
     'use strict';

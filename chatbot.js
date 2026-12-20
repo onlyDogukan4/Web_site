@@ -1,5 +1,5 @@
 /**
- * Mr. Karton — Moderra agentic AI (Groq /api/chat)
+ * Mr. Karton — Asmalı Ambalaj agentic AI (Groq /api/chat)
  */
 
 class ModerraAI {
@@ -70,7 +70,7 @@ class ModerraAI {
             console.warn('site-context:', e);
         }
         this.siteContext =
-            'Moderra premium karton bardak, özel konsept baskı, WhatsApp 0530 464 01 20.';
+            'Asmalı Ambalaj premium karton bardak, özel konsept baskı, WhatsApp 0530 464 01 20.';
     }
 
     render() {
@@ -87,7 +87,7 @@ class ModerraAI {
                         <img src="images/profesor.png" alt="Mr. Karton" class="header-avatar-mini">
                         <div class="chatbot-header-text">
                             <h3>Mr. Karton</h3>
-                            <p>Moderra AI Danışman ✨</p>
+                            <p>Asmalı Ambalaj AI Danışman ✨</p>
                         </div>
                     </div>
                     <button type="button" class="chatbot-close" id="chatbot-close" aria-label="Sohbeti kapat">
@@ -259,7 +259,7 @@ class ModerraAI {
 
     welcomeUser() {
         const messages = [
-            'Hoş geldiniz. ✨ Ben **Mr. Karton** — Moderra\'nın AI danışmanıyım. Ürünler, özel logolu bardak siparişi veya konsept tasarım — ne isterseniz adım adım yardımcı olurum.',
+            'Hoş geldiniz. ✨ Ben **Mr. Karton** — Asmalı Ambalaj\'nın AI danışmanıyım. Ürünler, özel logolu bardak siparişi veya konsept tasarım — ne isterseniz adım adım yardımcı olurum.',
             'Merhaba. 👑 **Mr. Karton** hizmetinizde. Özellikle özel logolu bardak siparişlerinde size tek tek rehberlik edebilirim.',
         ];
         this.addBotMessage(messages[Math.floor(Math.random() * messages.length)]);

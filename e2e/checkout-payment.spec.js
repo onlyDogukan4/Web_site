@@ -47,7 +47,7 @@ test.describe('Ödeme E2E', () => {
         });
         const cartLen = await page.evaluate(() => JSON.parse(localStorage.getItem('cart')).length);
         expect(cartLen).toBe(1);
-        await expect(page).toHaveTitle(/moderra|Moderra/i);
+        await expect(page).toHaveTitle(/moderra|Asmalı Ambalaj/i);
     });
 
     test('manuel ödeme linki akışı', async ({ request }) => {

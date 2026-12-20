@@ -28,7 +28,7 @@ for (const s of sections) {
 const imports = sections.map((s) => `@import url('css/${s.name}.css');`).join('\n');
 fs.writeFileSync(
     path.join(root, 'style.css'),
-    '/* Moderra — ana stil dosyası (parçalı yapı, css/ klasörü) */\n' + imports + '\n'
+    '/* Asmalı Ambalaj — ana stil dosyası (parçalı yapı, css/ klasörü) */\n' + imports + '\n'
 );
 
 console.log('CSS bölündü:', sections.map((s) => s.name).join(', '));

@@ -13,5 +13,5 @@ rm -rf build && mkdir -p build/gen build/classes build/dex
 cp build/base.apk build/app.apk && (cd build/dex && "$JDK/jar" uf ../app.apk classes.dex)
 [ -f "$KS" ] || "$JDK/keytool" -genkeypair -keystore "$KS" -alias moderra -keyalg RSA -keysize 2048 -validity 10000 -storepass moderra123 -keypass moderra123 -dname "CN=Moderra" 
 "$BT/zipalign.exe" -f 4 build/app.apk build/aligned.apk
-"$BT/apksigner.bat" sign --ks "$KS" --ks-pass pass:moderra123 --key-pass pass:moderra123 --out moderra-yonetim.apk build/aligned.apk
-echo "APK hazır: android-app/moderra-yonetim.apk"
+"$BT/apksigner.bat" sign --ks "$KS" --ks-pass pass:moderra123 --key-pass pass:moderra123 --out asmali-yonetim.apk build/aligned.apk
+echo "APK hazır: android-app/asmali-yonetim.apk"

@@ -1,4 +1,4 @@
-# Moderra — Yönetim kurulumu (bir kez)
+# Asmalı Ambalaj — Yönetim kurulumu (bir kez)
 
 ## 1. Vercel → Settings → Environment Variables
 | Ad | Değer |

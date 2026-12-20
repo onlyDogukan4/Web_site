@@ -81,7 +81,7 @@ export default async function handler(req, res) {
     } catch (e) {
         console.error('buildSiteKnowledge:', e);
         knowledge = {
-            text: 'Moderra premium karton bardak satar.',
+            text: 'Asmalı Ambalaj premium karton bardak satar.',
             concepts: [],
             products: [],
             settings: { minOrder: 500, freeShipping: 1000 },
