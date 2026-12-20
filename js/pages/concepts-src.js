@@ -1,3 +1,4 @@
+import { initReferences } from './references.js';
 const root = document.documentElement;
 let concepts = [];
 const itemsPerPage = 2;
@@ -425,6 +426,7 @@ function updateLanguage() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+    initReferences({ before: '#concepts-wrapper', id: 'konsept-vitrini', title: 'Daha Önce Hazırladığımız Konsept Bardaklar', subtitle: 'Düğünden fuara, markalardan özel günlere — özenle üretilmiş işlerimizden bir seçki. İlham alın, sıra sizin tasarımınızda.' });
     initConcepts().then(() => syncConceptCartPrices());
     window.updateCartDisplay();
     

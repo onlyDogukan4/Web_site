@@ -145,6 +145,7 @@ export function updateCartDisplay() {
                     <span style="margin-left:auto;font-size:10px;color:rgba(26,14,0,0.7);">✦</span>
                 </div>
 
+                <div class="vip-perks"><span>👑 KİŞİYE ÖZEL TASARIM</span><span>✦ PREMİUM BASKI</span><span>🔍 ÜRETİM ÖNCESİ KONTROL</span></div>
                 <!-- İçerik -->
                 <div style="padding:14px 16px 16px;">
                     <div style="display:flex;align-items:flex-start;gap:14px;">

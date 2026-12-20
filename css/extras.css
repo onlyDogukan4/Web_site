@@ -37,3 +37,30 @@
 .upsell-card b { font-size: 12px; line-height: 1.25; max-height: 30px; overflow: hidden; }
 .upsell-card small { font-size: 11px; color: #64748b; min-height: 28px; }
 .upsell-card button { border: 0; border-radius: 10px; background: #6366f1; color: #fff; font-weight: 800; padding: 8px; cursor: pointer; }
+
+
+/* === Referans / konsept vitrini (masonry + lightbox) === */
+.ref-section { margin-top: 70px; }
+.ref-head { text-align: center; margin-bottom: 28px; }
+.ref-head p { color: #64748b; max-width: 620px; margin: 6px auto 0; }
+.ref-eyebrow { display: inline-block; font-size: 12px; letter-spacing: 3px; font-weight: 800; color: #b8860b; margin-bottom: 6px; }
+.ref-masonry { column-count: 4; column-gap: 16px; }
+.ref-tile { position: relative; margin: 0 0 16px; break-inside: avoid; border-radius: 18px; overflow: hidden; cursor: zoom-in; box-shadow: 0 6px 22px rgba(15,23,42,.1); background: #f8fafc; outline-offset: 3px; }
+.ref-tile img { width: 100%; display: block; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.ref-tile:hover img, .ref-tile:focus img { transform: scale(1.06); }
+.ref-tile figcaption { position: absolute; inset: auto 0 0 0; padding: 40px 14px 12px; color: #fff; background: linear-gradient(transparent, rgba(0,0,0,.75)); display: flex; flex-direction: column; gap: 2px; opacity: 0; transform: translateY(8px); transition: .3s; }
+.ref-tile:hover figcaption, .ref-tile:focus figcaption { opacity: 1; transform: none; }
+.ref-tile figcaption span { font-size: 13px; opacity: .9; } .ref-tile figcaption small { opacity: .7; }
+.ref-lightbox { position: fixed; inset: 0; z-index: 999998; background: rgba(8,8,16,.92); display: flex; align-items: center; justify-content: center; padding: 20px; }
+.ref-lightbox figure { margin: 0; max-width: min(92vw, 900px); text-align: center; color: #fff; }
+.ref-lightbox img { max-width: 100%; max-height: 80vh; border-radius: 14px; box-shadow: 0 20px 60px rgba(0,0,0,.6); }
+.ref-lightbox figcaption { margin-top: 12px; font-size: 15px; }
+.ref-x, .ref-nav { position: absolute; background: rgba(255,255,255,.12); color: #fff; border: 0; width: 46px; height: 46px; border-radius: 50%; font-size: 28px; cursor: pointer; }
+.ref-x { top: 16px; right: 16px; } .ref-prev { left: 14px; top: 50%; } .ref-next { right: 14px; top: 50%; }
+@media (max-width: 1000px) { .ref-masonry { column-count: 3; } }
+@media (max-width: 640px) { .ref-masonry { column-count: 2; column-gap: 10px; } .ref-tile { margin-bottom: 10px; border-radius: 12px; } .ref-tile figcaption { opacity: 1; transform: none; padding-top: 28px; font-size: 12px; } .ref-tile figcaption span, .ref-tile figcaption small { display: none; } }
+.ref-card { display: none; }
+
+/* === Konsept sepet satırı: premium ayrıcalık şeridi === */
+.vip-perks { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 16px 0; }
+.vip-perks span { font-size: 10px; font-weight: 800; letter-spacing: .5px; color: #7c5f00; background: linear-gradient(135deg,#fffbeb,#fef3c7); border: 1px solid rgba(212,175,55,.5); border-radius: 99px; padding: 4px 10px; }
