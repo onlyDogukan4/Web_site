@@ -8,6 +8,7 @@ export function saveCustomer(c) { localStorage.setItem(KEY, JSON.stringify(c)); 
 export function clearCustomer() { localStorage.removeItem(KEY); window.dispatchEvent(new Event('asmali:customer')); }
 const digits = (p) => String(p || '').replace(/\D/g, '').replace(/^90(?=5)/, '').replace(/^0/, '').slice(0, 10);
 export const formatPhone = (p) => { const d = digits(p); return d ? ('0' + d).replace(/^(\d{4})(\d{0,3})(\d{0,2})(\d{0,2}).*/, (_, a, b, c, e) => [a, b, c, e].filter(Boolean).join(' ')) : ''; };
+export const validPhone = (p) => /^5\d{9}$/.test(digits(p));
 export const isComplete = (c) => !!(c.name && /^[2-5]\d{9}$/.test(digits(c.phone)) && c.city && String(c.address || '').length >= 10);
 
 export function customerForm(c, p) {

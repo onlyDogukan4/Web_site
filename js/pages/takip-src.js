@@ -45,11 +45,13 @@ function card(o, open) {
             <div class="tk-meta"><span>${money(o.totalPrice)}</span><span>${o.lastUpdate ? 'Güncelleme: ' + ago(o.lastUpdate) : ''}</span><i class="fas fa-chevron-down"></i></div>
         </button>
         <div class="tk-card-body">${stepper(o)}
+            ${o.cargo ? `<div class="tk-cargo"><div><small>${esc(o.cargo.label)} takip numarası</small><b>${esc(o.cargo.no)}</b></div><button type="button" data-copy="${esc(o.cargo.no)}">Kopyala</button>${o.cargo.url ? `<a href="${esc(o.cargo.url)}" target="_blank" rel="noopener">Kargom nerede?</a>` : ''}</div>` : ''}
             <dl class="tk-dl"><div><dt>Tahmini teslimat</dt><dd>${esc(o.estimatedDelivery || 'Bilgi bekleniyor')}</dd></div><div><dt>Sipariş sahibi</dt><dd>${esc(o.customerName || '-')}</dd></div></dl>
         </div></article>`;
 }
 
 function bindCards(root) {
+    root.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', async () => { try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Kopyalandı'; } catch { /* elle kopyalanır */ } }));
     root.querySelectorAll('.tk-card-head').forEach((b) => b.addEventListener('click', () => {
         const c = b.closest('.tk-card'); const on = c.classList.toggle('open'); b.setAttribute('aria-expanded', on);
     }));

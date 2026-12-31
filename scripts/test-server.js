@@ -27,6 +27,7 @@ const routes = {
     '/api/slides': { mod: () => import('../api/data.js'), query: { resource: 'slides' } },
     '/api/references': { mod: () => import('../api/data.js'), query: { resource: 'references' } },
     '/api/stories': { mod: () => import('../api/data.js'), query: { resource: 'stories' } },
+    '/api/push': { mod: () => import('../api/data.js'), query: { resource: 'push' } },
     '/api/upload': { mod: () => import('../api/data.js'), query: { resource: 'upload' } },
     '/api/publish': { mod: () => import('../api/data.js'), query: { resource: 'publish' } },
     '/api/img': { mod: () => import('../api/data.js'), query: { resource: 'img' } },

@@ -6,6 +6,10 @@
             "destination": "/api/data?resource=stories"
         },
         {
+            "source": "/api/push",
+            "destination": "/api/data?resource=push"
+        },
+        {
             "source": "/api/upload",
             "destination": "/api/data?resource=upload"
         },

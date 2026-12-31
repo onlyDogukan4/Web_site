@@ -37,8 +37,8 @@ export function saveCart() {
     const activeCart = getCart();
     if (typeof window !== 'undefined') {
         try { localStorage.setItem('cart', JSON.stringify(activeCart)); }
-        catch { /* depolama dolu: logolar olmadan sakla, bu oturumda bellekte kalır */
-            try { localStorage.setItem('cart', JSON.stringify(activeCart.map((i) => ({ ...i, logo: '' })))); } catch { /* yok say */ }
+        catch { /* depolama dolu: önizleme görselleri olmadan sakla, bu oturumda bellekte kalır */
+            try { localStorage.setItem('cart', JSON.stringify(activeCart.map((i) => ({ ...i, preview: '' })))); } catch { /* yok say */ }
         }
     }
 }

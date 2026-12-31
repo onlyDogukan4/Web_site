@@ -16,6 +16,7 @@ import login from '../lib/routes/login.js';
 import publish from '../lib/routes/publish.js';
 import img from '../lib/routes/img.js';
 import paymentHook from '../lib/routes/payment-hook.js';
+import push from '../lib/routes/push.js';
 import { corsHeaders } from '../lib/db.js';
 
 const HANDLERS = {
@@ -32,6 +33,7 @@ const HANDLERS = {
     login,
     publish,
     img,
+    push,
     'payment-hook': paymentHook,
 };
 

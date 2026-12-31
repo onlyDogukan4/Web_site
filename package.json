@@ -13,7 +13,7 @@
     "test:server": "node scripts/test-server.js",
     "test:all": "npm run test && npm run test:e2e",
     "build:css": "node scripts/build-css.js",
-    "build:js": "npx -y esbuild js/cart/index-src.js --bundle --minify --target=es2020 --outfile=js/cart/index.js --format=esm && npx -y esbuild js/pages/index-src.js --bundle --minify --target=es2020 --outfile=js/pages/index.js && npx -y esbuild js/pages/concepts-src.js --bundle --minify --target=es2020 --outfile=js/pages/concepts.js && npx -y esbuild js/pages/takip-src.js --bundle --minify --target=es2020 --outfile=js/pages/takip.js && npx -y esbuild js/chat/chatbot-src.js --bundle --minify --target=es2020 --outfile=chatbot.js",
+    "build:js": "npx -y esbuild js/site/cup3d-src.js --bundle --minify --target=es2020 --format=esm --outfile=js/site/cup3d.js && npx -y esbuild js/cart/index-src.js --bundle --minify --target=es2020 --outfile=js/cart/index.js --format=esm && npx -y esbuild js/pages/index-src.js --bundle --minify --target=es2020 --outfile=js/pages/index.js && npx -y esbuild js/pages/concepts-src.js --bundle --minify --target=es2020 --outfile=js/pages/concepts.js && npx -y esbuild js/pages/takip-src.js --bundle --minify --target=es2020 --outfile=js/pages/takip.js && npx -y esbuild js/chat/chatbot-src.js --bundle --minify --target=es2020 --outfile=chatbot.js",
     "build:html": "node scripts/build-html.js",
     "verify:api": "node scripts/verify-api-count.js",
     "install:sharp": "npm install -D sharp",
@@ -23,7 +23,9 @@
   },
   "dependencies": {
     "dotenv": "^17.2.3",
-    "mongodb": "^7.1.1"
+    "mongodb": "^7.1.1",
+    "three": "^0.170.0",
+    "web-push": "^3.6.7"
   },
   "devDependencies": {
     "@playwright/test": "^1.52.0",

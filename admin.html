@@ -7,9 +7,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Asmalı Ambalaj | Yönetim</title>
     <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
-    <link rel="stylesheet" href="css/admin.css?v=20261231c">
-    <link rel="stylesheet" href="css/admin-mobile.css?v=20261231c">
-    <link rel="stylesheet" href="css/admin-brand.css?v=20261231c">
+    <link rel="stylesheet" href="css/admin.css?v=20261231d">
+    <link rel="stylesheet" href="css/admin-mobile.css?v=20261231d">
+    <link rel="stylesheet" href="css/admin-brand.css?v=20261231d">
 </head>
 <body>
     <button type="button" class="admin-mobile-toggle" id="admin-sidebar-toggle" aria-label="Menü">
@@ -481,6 +481,7 @@
                 <div><h1>Siparişler</h1><p class="muted">Yeni siparişler kendiliğinden gelir. Durum değişikliği müşterinin takip ekranında hemen görünür.</p></div>
                 <button class="btn btn-secondary" onclick="openNewOrder()"><i class="fas fa-plus"></i> Elle sipariş ekle</button>
             </div>
+            <div class="push-box" id="push-box"></div>
             <div class="o-tabs" id="o-tabs" role="tablist"></div>
             <input type="search" id="o-search" class="editable-input" placeholder="Ad, telefon veya sipariş numarası ara" aria-label="Sipariş ara">
             <div id="o-list"></div>
@@ -604,7 +605,8 @@
 
     <div id="toast" class="toast">Kaydedildi</div>
 
-    <script src="js/admin/mobile.js?v=20261231c" defer></script>
-    <script type="module" src="js/admin/index.js?v=20261231c"></script>
+    <script src="js/admin/mobile.js?v=20261231d" defer></script>
+    <script src="js/push-client.js?v=20261231d"></script>
+    <script type="module" src="js/admin/index.js?v=20261231d"></script>
 </body>
 </html>

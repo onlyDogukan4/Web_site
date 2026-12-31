@@ -10,22 +10,25 @@
     <!-- @include partials/site/search-overlay.html -->
 
     <main class="concept-page container">
-        <header class="st-top"><h1>Bardağınızı tasarlayın</h1><p>Aşağıdaki altı adımı yukarıdan aşağı izleyin. Takılırsanız <button type="button" class="st-link" data-story="nasil">nasıl yapıldığını izleyin</button> ya da <button type="button" class="st-link" onclick="asmaliChat.startCup()">Mr. Karton sizin için hazırlasın</button>.</p></header>
+        <header class="st-top"><h1>Bardağınızı tasarlayın</h1><p>Logonuzu yükleyin, bardağı çevirip inceleyin. <button type="button" class="st-link" data-story="nasil">Nasıl yapılır?</button></p></header>
         <section class="studio" id="studio" aria-label="Bardak tasarımı">
             <div class="st-view">
-                <div class="st-stage"><div class="st-cupwrap" id="st-cupwrap"><img id="st-cup" src="images/special-acik.png" alt="" width="668" height="673"><img id="st-logo-cup" class="cup-logo" alt="Yüklediğiniz logo" hidden></div></div>
+                <div class="st-stage">
+                    <div class="st-3d" id="st-3d" role="img" aria-label="Bardağınızın üç boyutlu görünümü" hidden></div>
+                    <div class="st-cupwrap" id="st-cupwrap"><img id="st-cup" src="images/special-acik.png" alt="" width="668" height="673"><img id="st-logo-cup" class="cup-logo" alt="Yüklediğiniz logo" hidden></div>
+                    <div class="st-turn" id="st-turn" hidden><button type="button" data-turn="-1" aria-label="Bardağı sola çevir"><i class="fas fa-rotate-left" aria-hidden="true"></i></button><span>Çevirmek için sürükleyin</span><button type="button" data-turn="1" aria-label="Bardağı sağa çevir"><i class="fas fa-rotate-right" aria-hidden="true"></i></button></div>
+                </div>
                 <p class="st-hint" id="st-hint" aria-live="polite"></p>
             </div>
             <div class="st-form">
-                <div class="st-group"><h2 id="l-con">Tasarımı seçin</h2><p class="st-help">Kendi logonuz için “Kurumsal &amp; Özel Tasarım”ı seçin.</p><div class="st-concepts" id="st-concepts" role="radiogroup" aria-labelledby="l-con"></div>
-                    <p class="st-desc"><b id="st-name"></b> <span id="st-desc"></span></p></div>
-                <div class="st-group"><h2 id="l-size">Boyu seçin</h2><p class="st-help">Çay ikramı için 6.5 oz, kahve için 8 oz uygundur.</p><div class="st-sizes" id="st-sizes" role="radiogroup" aria-labelledby="l-size"></div></div>
-                <div class="st-group"><h2 id="l-lid">Kapak ister misiniz?</h2><div class="st-seg" role="radiogroup" aria-labelledby="l-lid"><button type="button" role="radio" data-lid="nolid">Kapaksız</button><button type="button" role="radio" data-lid="lid">Kapaklı</button></div></div>
-                <div class="st-group"><h2><label for="st-qty">Kaç adet?</label></h2><div class="st-qtyrow"><div class="qty"><button type="button" data-step="-10" aria-label="10 azalt">−</button><input type="number" inputmode="numeric" id="st-qty" min="1" max="10000" value="100"><button type="button" data-step="10" aria-label="10 artır">+</button></div><div class="line-presets" id="st-qtys"></div></div></div>
-                <div class="st-group"><h2>Logonuzu yükleyin <small>varsa</small></h2><p class="st-help">Logonun net bir resmi yeterli. PNG, JPG veya PDF olabilir.</p>
+                <div class="st-group"><h2 id="l-con">Tasarımınızı ekleyin</h2><div class="st-concepts" id="st-concepts" role="radiogroup" aria-labelledby="l-con"></div>
                     <label class="st-drop" id="st-drop" for="st-input"><span class="st-file" id="st-file"></span><input type="file" id="st-input" accept="image/*,.pdf"></label>
-                    <button type="button" class="st-link" id="st-file-del" hidden>Dosyayı kaldır</button><p class="st-msg" id="st-file-err" role="status" hidden></p></div>
-                <div class="st-group"><h2><label for="st-note">Bardakta ne yazsın?</label> <small>varsa</small></h2><p class="st-help">Logonuz yoksa işletme adınızı ve telefonunuzu yazın.</p><textarea id="st-note" class="cf-input" rows="2" maxlength="500" placeholder="Örn. Ayşe ve Mehmet, 14.02.2027"></textarea></div>
+                    <button type="button" class="st-link" id="st-file-del" hidden>Dosyayı kaldır</button><p class="st-msg" id="st-file-err" role="status" hidden></p>
+                    <div class="st-place" id="st-place" hidden><div class="st-chips" role="radiogroup" aria-label="Logo boyutu"><button type="button" role="radio" data-ls="s">Küçük</button><button type="button" role="radio" data-ls="m">Orta</button><button type="button" role="radio" data-ls="l">Büyük</button></div><div class="st-chips" role="radiogroup" aria-label="Logonun yeri"><button type="button" role="radio" data-sides="1">Tek yüz</button><button type="button" role="radio" data-sides="2">İki yüz</button></div></div>
+                    <label class="st-label" for="st-note">Bardakta yazı olsun mu? <small>isteğe bağlı</small></label><textarea id="st-note" class="cf-input" rows="2" maxlength="160" placeholder="Örn. işletme adınız, isim veya tarih"></textarea></div>
+                <div class="st-group"><h2 id="l-size">Bardağı seçin</h2><div class="st-sizes" id="st-sizes" role="radiogroup" aria-labelledby="l-size"></div><div class="st-seg" role="radiogroup" aria-label="Kapak"><button type="button" role="radio" data-lid="nolid">Kapaksız</button><button type="button" role="radio" data-lid="lid">Kapaklı</button></div></div>
+                <div class="st-group"><h2><label for="st-qty">Kaç adet?</label></h2><div class="st-qtyrow"><div class="qty"><button type="button" data-step="-10" aria-label="10 azalt">−</button><input type="number" inputmode="numeric" id="st-qty" min="1" max="10000" value="100"><button type="button" data-step="10" aria-label="10 artır">+</button></div><div class="line-presets" id="st-qtys"></div></div></div>
+                <div class="st-group"><h2><label for="st-phone">Size nereden ulaşalım?</label></h2><input type="tel" id="st-phone" class="cf-input" inputmode="tel" autocomplete="tel" maxlength="17" placeholder="Cep telefonunuz, 05XX XXX XX XX" aria-describedby="st-phone-help st-phone-err"><p class="cf-err" id="st-phone-err" role="alert" hidden></p><p class="st-help" id="st-phone-help">Tasarımı onayınıza sunmak için bu numaradan arayacağız ya da WhatsApp'tan yazacağız. <a href="kvkk.html" target="_blank">KVKK</a></p></div>
                 <div class="st-buy"><div><span id="st-unit"></span><b id="st-total" aria-live="polite"></b></div><button type="button" class="btn" id="st-add">Sepete ekle</button></div>
             </div>
         </section>

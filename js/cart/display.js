@@ -76,7 +76,7 @@ function row(i) {
         const [size, lid] = String(i.variantKey || '').split('-');
         return `<article class="line line--custom" data-cart-item-id="${esc(i.id)}">
             <div class="line-ribbon"><i class="fas fa-pen-nib" aria-hidden="true"></i> Size özel üretilecek</div>
-            <div class="line-main"><div class="line-cup"><img src="${esc(i.image || 'images/special.png')}" alt=""></div>
+            <div class="line-main"><div class="line-cup"><img src="${esc(i.preview || i.image || 'images/special.png')}" alt=""></div>
             <div class="line-info"><h3>${esc(i.conceptName || i.name)}</h3>
                 <p class="line-specs"><span>${esc(sizeLabel(size))}</span><span>${lid === 'lid' ? 'Kapaklı' : 'Kapaksız'}</span><span>${formatMoney(i.price)} / adet</span></p>
                 ${i.note ? `<p class="line-note">“${esc(i.note)}”</p>` : ''}

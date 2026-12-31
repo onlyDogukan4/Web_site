@@ -3,7 +3,7 @@ import { loadData, startUpdatePolling } from './data.js';
 import { initLang } from './lang.js';
 import { adjustPkgQty, renderPackages } from './packages.js';
 import { initDetailModal, openProductDetail } from './product-detail.js';
-import { filterCategory, renderProducts, syncCardSteppers } from './products.js';
+import { renderProducts, syncCardSteppers } from './products.js';
 import { initReferences } from './references.js';
 import { initSearch } from './search.js';
 import { initSlider } from './slider.js';
@@ -51,7 +51,6 @@ window.addEventListener('asmali:cart', syncCardSteppers);
 Object.assign(window, {
     addPackageToCart,
     openProductDetail,
-    filterCategory,
     adjustPkgQty,
     renderProducts,
 });

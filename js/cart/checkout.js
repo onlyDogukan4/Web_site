@@ -54,7 +54,7 @@ async function post(url, body) {
     } finally { clearTimeout(t); }
 }
 const lines = () => getCart().map((i) => ({ id: i.id, quantity: i.quantity, isConcept: !!i.isConcept, isPackage: !!i.isPackage,
-    ...(i.isConcept ? { conceptId: i.conceptId, variantKey: i.variantKey, note: i.note || '', logo: i.logo || '', logoName: i.logoName || '' } : {}),
+    ...(i.isConcept ? { conceptId: i.conceptId, variantKey: i.variantKey, note: i.note || '', logo: i.logo || '', logoName: i.logoName || '', sides: i.sides, logoSize: i.logoSize } : {}),
     ...(i.isPackage ? { packageItems: (i.packageItems || []).map((p) => ({ id: p.id, quantity: p.quantity })) } : {}) }));
 
 function remember(id) {
