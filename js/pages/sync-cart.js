@@ -1,7 +1,7 @@
-import { getCart, setCart } from '../cart/store.js';
-import { updateCartDisplay } from '../cart/display.js';
 import { unitPrice } from '../../lib/pricing.js';
 import { state } from './state.js';
+
+const getCart = () => window.asmaliCart || [];
 
 export function syncCartPrices() {
     let changed = false;
@@ -40,7 +40,8 @@ export function syncCartPrices() {
     });
 
     if (changed) {
-        setCart(next);
-        updateCartDisplay();
+        window.asmaliCart = next;
+        window.asmaliSaveCart?.();
+        window.updateCartDisplay?.();
     }
 }

@@ -1,12 +1,9 @@
-import { addToCart, addPackageToCart, registerChatbotBridge } from './cart-actions.js';
-import { initCart } from './cart-ui.js';
+import { addPackageToCart } from './cart-actions.js';
 import { loadData, startUpdatePolling } from './data.js';
 import { initLang } from './lang.js';
-import { initActiveNav } from './nav-active.js';
 import { adjustPkgQty, renderPackages } from './packages.js';
 import { initDetailModal, openProductDetail } from './product-detail.js';
-import { initProfile } from './profile.js';
-import { filterCategory, renderProducts } from './products.js';
+import { filterCategory, renderProducts, syncCardSteppers } from './products.js';
 import { initReferences } from './references.js';
 import { initSearch } from './search.js';
 import { initSlider } from './slider.js';
@@ -31,13 +28,10 @@ document.addEventListener('DOMContentLoaded', async () => {
         renderPackages();
     });
     initSlider();
-    initReferences();
-    initActiveNav();
-    initCart();
-    initProfile();
+    initReferences({ slot: '#ref-slot' });
+    window.mountStories?.(document.getElementById('stories'));
     initSearch();
     initDetailModal();
-    registerChatbotBridge();
 
     await loadData();
     renderProducts();
@@ -52,8 +46,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
 });
 
+window.addEventListener('asmali:cart', syncCardSteppers);
+
 Object.assign(window, {
-    addToCart,
     addPackageToCart,
     openProductDetail,
     filterCategory,

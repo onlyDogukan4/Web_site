@@ -36,7 +36,10 @@ export function setCart(next) {
 export function saveCart() {
     const activeCart = getCart();
     if (typeof window !== 'undefined') {
-        localStorage.setItem('cart', JSON.stringify(activeCart));
+        try { localStorage.setItem('cart', JSON.stringify(activeCart)); }
+        catch { /* depolama dolu: logolar olmadan sakla, bu oturumda bellekte kalır */
+            try { localStorage.setItem('cart', JSON.stringify(activeCart.map((i) => ({ ...i, logo: '' })))); } catch { /* yok say */ }
+        }
     }
 }
 export function getSettings() {
@@ -52,7 +55,7 @@ export async function fetchSettingsFromServer() {
         if (res.ok) {
             const data = await res.json();
             localStorage.setItem('asmali_settings', JSON.stringify(data));
-            if (typeof updateCartDisplay === 'function') updateCartDisplay();
+            if (window.updateCartDisplay) window.updateCartDisplay();
         }
     } catch (e) { console.warn('Ayarlar sunucudan alınamadı:', e); }
 }

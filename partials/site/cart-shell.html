@@ -1,15 +1,13 @@
-<!-- Sepet (tum sayfalarda ortak) -->
-    <div id="cart-modal" class="cart-drawer">
+<!-- Sepet (tüm sayfalarda ortak) -->
+    <div id="cart-modal" class="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title">
         <div class="cart-header">
-            <h2 class="cart-header-title">
-                <i class="fas fa-shopping-basket" aria-hidden="true"></i> Sepetim
-            </h2>
-            <button type="button" class="cart-close-btn" id="cart-close-btn" aria-label="Sepeti kapat">&times;</button>
+            <button type="button" class="cart-icon-btn" id="cart-back" aria-label="Geri" hidden><i class="fas fa-arrow-left" aria-hidden="true"></i></button>
+            <h2 class="cart-header-title" id="cart-title">Sepetim</h2>
+            <button type="button" class="cart-icon-btn" id="cart-close-btn" aria-label="Sepeti kapat"><i class="fas fa-times" aria-hidden="true"></i></button>
         </div>
-        <div id="cart-progress-sticky"></div>
+        <div class="cart-steps" id="cart-steps" aria-hidden="true"><i></i><i></i><i></i></div>
         <div id="cart-items-list"></div>
-        <div class="cart-drawer-footer">
-            <div id="cart-total-price-area"></div>
-        </div>
+        <div class="cart-drawer-footer" id="cart-foot"></div>
     </div>
     <div class="cart-overlay" id="cart-overlay" aria-hidden="true"></div>
+    <button type="button" id="cart-bar" class="cart-bar" hidden><span id="cart-bar-count"></span><b id="cart-bar-total"></b><span>Sepeti gör <i class="fas fa-arrow-right" aria-hidden="true"></i></span></button>

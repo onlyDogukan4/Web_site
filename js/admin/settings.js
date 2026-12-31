@@ -19,7 +19,12 @@ export async function saveSettings() {
         }
         
         // Global nesneyi güncelle
+        const bv = (k) => document.getElementById('s-bank-' + k)?.value.trim() || '';
+        const iban = bv('iban').replace(/\s+/g, '').toUpperCase();
+        if (iban && !/^TR\d{24}$/.test(iban)) { alert('IBAN TR ile başlamalı ve 26 karakter olmalı.'); return; }
         Admin.settings = {
+            ...Admin.settings,
+            bank: { name: bv('name'), owner: bv('owner'), iban },
             minOrder: minOrderVal,
             freeShipping: freeShipVal
         };

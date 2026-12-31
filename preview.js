@@ -5,7 +5,7 @@
     if (q.get('preview') === '0') sessionStorage.removeItem('asmali_preview');
     var tok = sessionStorage.getItem('adm_token');
     if (!sessionStorage.getItem('asmali_preview') || !tok) return;
-    var DRAFTS = /^\/api\/(products|campaigns|packages|concepts|settings|slides|references)(\?|$)/;
+    var DRAFTS = /^\/api\/(products|campaigns|packages|concepts|settings|slides|references|stories)(\?|$)/;
     var _f = window.fetch.bind(window);
     window.fetch = function (u, o) {
         if (typeof u === 'string' && DRAFTS.test(u)) {

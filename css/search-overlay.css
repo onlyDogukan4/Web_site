@@ -1,4 +1,4 @@
-/* Modernized Search Bar for SSS Page */
+/* Modernized Search Bar from Index */
 .search-container {
     position: fixed;
     top: 0; left: 0; width: 100%; height: 100%;
@@ -15,9 +15,10 @@
 .search-container.active .search-wrapper { transform: scale(1); }
 .search-wrapper input {
     width: 100%; background: white; border: 1px solid rgba(0,0,0,0.05);
-    color: #1e293b; font-size: 32px; font-weight: 800; padding: 30px 40px; border-radius: 30px;
+    color: #1e293b; font-size: 32px; font-weight: 800; padding: 30px 40px 30px 80px; border-radius: 30px;
     box-shadow: 0 30px 60px rgba(0,0,0,0.1); outline: none; transition: 0.4s;
     letter-spacing: -0.5px;
 }
-.search-close { position: absolute; top: -80px; right: 40px; font-size: 40px; color: #1e293b; cursor: pointer; opacity: 0.4; transition: 0.3s; }
+.search-close { position: absolute; top: 50%; right: 24px; transform: translateY(-50%); font-size: 40px; color: #1e293b; cursor: pointer; opacity: 0.4; transition: 0.3s; }
 .search-close:hover { opacity: 1; transform: rotate(90deg); }
+

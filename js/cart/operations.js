@@ -1,116 +1,54 @@
 import { getCart, setCart, saveCart } from './store.js';
-import { updateCartDisplay } from './display.js';
-import { flyToCart } from './animation.js';
-import { showVIPToast } from './toast.js';
+import { loadCatalog } from './catalog.js';
+import { updateCartDisplay, openCart, bump } from './display.js';
 
-export function addToCart(idOrItem, name, price, isConcept = false) {
+const MAX = 10000;
+
+/** Standart ürün (id) ya da hazır satır (özel bardak, paket) ekler. */
+export function addToCart(idOrItem, name, price) {
     let item = idOrItem;
-    if (typeof idOrItem === 'string' || typeof idOrItem === 'number') {
-        item = { id: String(idOrItem), name, price: parseFloat(price), quantity: 1, isConcept };
-    } else {
-        item = { ...item };
-        if (isConcept) item.isConcept = true;
-        if (!item.quantity) item.quantity = 1;
+    if (typeof idOrItem !== 'object') {
+        const p = (window.asmaliCatalog?.products || []).find((x) => String(x.id) === String(idOrItem));
+        item = { id: String(idOrItem), name: p?.name_tr || name || 'Ürün', image: p?.image || 'images/bardak.png', price: parseFloat(p?.price ?? price) || 0, quantity: 1 };
     }
-
-    let img = null;
-    const modal = document.getElementById('product-detail-modal');
-    if (modal && modal.style.display === 'block') {
-        img = document.getElementById('detail-img');
-    }
-    if (!img) {
-        const btn = document.querySelector(`.add-to-cart[onclick*="'${item.id}'"]`);
-        img = btn?.closest('.product-card')?.querySelector('img');
-    }
-    if (img) flyToCart(img);
-
-    const existing = getCart().find(x => x.id === item.id);
-    if (existing) {
-        existing.quantity += (item.quantity || 1);
-    } else {
-        getCart().push(item);
-    }
-
-    saveCart();
-    
-    setTimeout(() => {
-        updateCartDisplay();
-        document.body.classList.add('cart-open');
-    }, 800);
-
-    if (item.isConcept) {
-        if (typeof showVIPToast === 'function') showVIPToast(item.name);
-    }
-}
-
-export async function addPackageToCart(packageId) {
-    try {
-        const [pkgRes, prodRes] = await Promise.all([
-            fetch('/api/packages'),
-            fetch('/api/products')
-        ]);
-        const packages = await pkgRes.json();
-        const products = await prodRes.json();
-
-        const pkg = packages.find(p => String(p.id) === String(packageId));
-        if (!pkg) return;
-
-        const itemIds = (pkg.items || '').split(',').map(id => id.trim()).filter(Boolean);
-        const packageItems = itemIds.reduce((acc, id) => {
-            const p = products.find(x => String(x.id) === id);
-            if (p) {
-                const qty = (window.onCardQuantities || {})[`${packageId}-${p.id}`] || 1;
-                acc.push({ id: p.id, name: p.name_tr, price: p.price, image: p.image, quantity: qty });
-            }
-            return acc;
-        }, []);
-
-        const card = document.querySelector(`button[onclick*="addPackageToCart('${packageId}')"]`)?.closest('.package-card');
-        const img = card ? card.querySelector('img') : null;
-        if (img) flyToCart(img);
-
-        const existingIdx = getCart().findIndex(x => String(x.id) === String(pkg.id));
-        const isUnique = (pkg.name || '').toLowerCase().includes('süper');
-
-        if (existingIdx > -1) {
-            if (isUnique) {
-                getCart()[existingIdx].packageItems = packageItems;
-                getCart()[existingIdx].quantity = 1;
-            } else {
-                getCart()[existingIdx].quantity++;
-            }
-        } else {
-            getCart().push({
-                id: String(pkg.id), name: pkg.name,
-                image: pkg.image || 'images/bardak.png',
-                discount: pkg.discount || 0,
-                quantity: 1, isPackage: true, packageItems
-            });
-        }
-
-        saveCart();
-        setTimeout(() => {
-            updateCartDisplay();
-            document.body.classList.add('cart-open');
-        }, 800);
-    } catch (e) {
-        console.error('addPackageToCart hatası:', e);
-    }
+    const cart = getCart(), found = cart.find((x) => String(x.id) === String(item.id));
+    const qty = Math.min(MAX, Math.max(1, Math.floor(item.quantity) || 1));
+    if (found) found.quantity = Math.min(MAX, found.quantity + qty);
+    else cart.push({ ...item, id: String(item.id), quantity: qty });
+    saveCart(); updateCartDisplay(); bump();
+    // Geniş ekranda sepet açılır; telefonda alttaki sepet çubuğu alışverişi bölmez.
+    if (!item.isConcept && !item.silent && matchMedia('(min-width: 769px)').matches) openCart();
+    return item;
 }
 
 export function removeFromCart(id) {
-    setCart(getCart().filter((item) => item.id !== id));
-    updateCartDisplay();
+    const cart = getCart(), i = cart.findIndex((x) => String(x.id) === String(id));
+    if (i < 0) return;
+    const [gone] = cart.splice(i, 1);
+    setCart(cart);
+    updateCartDisplay({ undo: { item: gone, index: i } });
+}
+export function undoRemove({ item, index }) {
+    const cart = getCart(); cart.splice(index, 0, item); setCart(cart); updateCartDisplay();
+}
+export function setItemQuantity(id, value) {
+    const item = getCart().find((x) => String(x.id) === String(id));
+    if (!item) return;
+    const q = Math.floor(Number(value));
+    if (!(q > 0)) return removeFromCart(id);
+    item.quantity = Math.min(MAX, q); saveCart(); updateCartDisplay();
+}
+export function updateItemQuantity(id, change) {
+    const item = getCart().find((x) => String(x.id) === String(id));
+    if (item) setItemQuantity(id, item.quantity + change);
 }
 
-export function updateItemQuantity(id, change) {
-    const item = getCart().find(x => x.id === id);
-    if (!item) return;
-    item.quantity = Math.max(0, item.quantity + change);
-    if (item.quantity === 0) {
-        removeFromCart(id);
-    } else {
-        saveCart();
-        updateCartDisplay();
-    }
+/** Sohbet danışmanı ürünü adıyla ekler (her sayfada çalışır). */
+export async function addToCartByMatch(keyword) {
+    const { products } = await loadCatalog();
+    const n = (t) => String(t || '').toLocaleLowerCase('tr').replace(/\s+/g, ' ').trim(), k = n(keyword);
+    const p = k && (products.find((x) => n(x.name_tr) === k) || products.find((x) => n(x.name_tr).includes(k)));
+    if (!p || p.status === 'oos') return { success: false };
+    addToCart({ id: String(p.id), name: p.name_tr, image: p.image, price: p.price, quantity: 1, silent: true });
+    return { success: true, name: p.name_tr, id: String(p.id) };
 }

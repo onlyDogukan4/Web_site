@@ -1,6 +1,5 @@
 /** Admin panel paylaşılan durum */
 export const Admin = {
-    PASS: '123456',
     categories: [],
     products: [],
     orders: [],

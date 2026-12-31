@@ -9,47 +9,28 @@
     <!-- @include partials/site/navbar.html -->
     <!-- @include partials/site/search-overlay.html -->
 
-    <main class="concept-page">
-    <div class="category-nav" id="category-nav"></div>
-    <div id="concepts-wrapper"></div>
-    <div class="pagination-container" id="pagination"></div>
+    <main class="concept-page container">
+        <header class="st-top"><h1>Bardağınızı tasarlayın</h1><p>Aşağıdaki altı adımı yukarıdan aşağı izleyin. Takılırsanız <button type="button" class="st-link" data-story="nasil">nasıl yapıldığını izleyin</button> ya da <button type="button" class="st-link" onclick="asmaliChat.startCup()">Mr. Karton sizin için hazırlasın</button>.</p></header>
+        <section class="studio" id="studio" aria-label="Bardak tasarımı">
+            <div class="st-view">
+                <div class="st-stage"><div class="st-cupwrap" id="st-cupwrap"><img id="st-cup" src="images/special-acik.png" alt="" width="668" height="673"><img id="st-logo-cup" class="cup-logo" alt="Yüklediğiniz logo" hidden></div></div>
+                <p class="st-hint" id="st-hint" aria-live="polite"></p>
+            </div>
+            <div class="st-form">
+                <div class="st-group"><h2 id="l-con">Tasarımı seçin</h2><p class="st-help">Kendi logonuz için “Kurumsal &amp; Özel Tasarım”ı seçin.</p><div class="st-concepts" id="st-concepts" role="radiogroup" aria-labelledby="l-con"></div>
+                    <p class="st-desc"><b id="st-name"></b> <span id="st-desc"></span></p></div>
+                <div class="st-group"><h2 id="l-size">Boyu seçin</h2><p class="st-help">Çay ikramı için 6.5 oz, kahve için 8 oz uygundur.</p><div class="st-sizes" id="st-sizes" role="radiogroup" aria-labelledby="l-size"></div></div>
+                <div class="st-group"><h2 id="l-lid">Kapak ister misiniz?</h2><div class="st-seg" role="radiogroup" aria-labelledby="l-lid"><button type="button" role="radio" data-lid="nolid">Kapaksız</button><button type="button" role="radio" data-lid="lid">Kapaklı</button></div></div>
+                <div class="st-group"><h2><label for="st-qty">Kaç adet?</label></h2><div class="st-qtyrow"><div class="qty"><button type="button" data-step="-10" aria-label="10 azalt">−</button><input type="number" inputmode="numeric" id="st-qty" min="1" max="10000" value="100"><button type="button" data-step="10" aria-label="10 artır">+</button></div><div class="line-presets" id="st-qtys"></div></div></div>
+                <div class="st-group"><h2>Logonuzu yükleyin <small>varsa</small></h2><p class="st-help">Logonun net bir resmi yeterli. PNG, JPG veya PDF olabilir.</p>
+                    <label class="st-drop" id="st-drop" for="st-input"><span class="st-file" id="st-file"></span><input type="file" id="st-input" accept="image/*,.pdf"></label>
+                    <button type="button" class="st-link" id="st-file-del" hidden>Dosyayı kaldır</button><p class="st-msg" id="st-file-err" role="status" hidden></p></div>
+                <div class="st-group"><h2><label for="st-note">Bardakta ne yazsın?</label> <small>varsa</small></h2><p class="st-help">Logonuz yoksa işletme adınızı ve telefonunuzu yazın.</p><textarea id="st-note" class="cf-input" rows="2" maxlength="500" placeholder="Örn. Ayşe ve Mehmet, 14.02.2027"></textarea></div>
+                <div class="st-buy"><div><span id="st-unit"></span><b id="st-total" aria-live="polite"></b></div><button type="button" class="btn" id="st-add">Sepete ekle</button></div>
+            </div>
+        </section>
     </main>
 
-    <!-- Onay penceresi -->
-    <div id="confirm-modal">
-        <div class="confirm-content">
-            <div class="confirm-header">
-                <i class="fas fa-crown" style="font-size: 40px; margin-bottom: 10px;"></i>
-                <h2 data-tr="Sipariş Özeti" data-en="Order Summary">Sipariş Özeti</h2>
-            </div>
-            <div class="confirm-body">
-                <div class="confirm-item">
-                    <span class="confirm-label" data-tr="Konsept" data-en="Concept">Konsept</span>
-                    <span class="confirm-value" id="conf-name">Yılbaşı</span>
-                </div>
-                <div class="confirm-item">
-                    <span class="confirm-label" data-tr="Boyut" data-en="Size">Boyut</span>
-                    <span class="confirm-value" id="conf-size">4 oz</span>
-                </div>
-                <div class="confirm-item">
-                    <span class="confirm-label" data-tr="Kapak" data-en="Lid">Kapak</span>
-                    <span class="confirm-value" id="conf-lid">Kapaklı</span>
-                </div>
-                <div class="confirm-item" style="flex-direction:column; align-items:flex-start; gap:10px;">
-                    <span class="confirm-label" data-tr="Özel Notunuz" data-en="Special Note">Özel Notunuz</span>
-                    <div id="conf-note" style="font-size:13px; color:#64748b; background:#f8fafc; padding:12px; border-radius:12px; width:100%; font-style:italic;">Note here...</div>
-                </div>
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-top:30px; padding-top:20px; border-top:2px solid #f8fafc;">
-                    <span style="font-weight:900; color:#1e293b;" data-tr="Toplam Tutar" data-en="Total Amount">Toplam Tutar</span>
-                    <span id="conf-price" style="font-size:28px; font-weight:900; color:var(--theme-color);">₺0,00</span>
-                </div>
-            </div>
-            <div class="confirm-footer">
-                <button class="confirm-btn confirm-cancel" id="conf-cancel" data-tr="İPTAL" data-en="CANCEL">İPTAL</button>
-                <button class="confirm-btn confirm-approve" id="conf-approve" data-tr="ONAYLIYORUM" data-en="APPROVE">ONAYLIYORUM</button>
-            </div>
-        </div>
-    </div>
     <!-- @include partials/site/cart-shell.html -->
     <!-- @include partials/index/profile-modal.html -->
     <!-- @include partials/site/footer.html -->

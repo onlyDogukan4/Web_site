@@ -19,6 +19,12 @@ export function createMemoryDb() {
                 readData: vi.fn(async (filename, fallback = []) => {
                     return store.has(filename) ? store.get(filename) : fallback;
                 }),
+                readDataStrict: vi.fn(async (filename, fallback = []) => (store.has(filename) ? store.get(filename) : fallback)),
+                withLock: vi.fn(async (_name, fn) => fn()),
+                keepFile: vi.fn(async () => true),
+                putFile: vi.fn(async () => true),
+                getFile: vi.fn(async () => null),
+                saveImage: vi.fn(async () => true),
                 writeData: vi.fn(async (filename, data) => {
                     store.set(filename, JSON.parse(JSON.stringify(data)));
                     return true;

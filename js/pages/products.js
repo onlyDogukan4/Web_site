@@ -2,6 +2,18 @@ import { unitPrice } from '../../lib/pricing.js';
 import { isEnglish } from './lang.js';
 import { state, PER_PAGE } from './state.js';
 
+const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+/** Üründen sepette varsa düğme yerine adet kontrolü görünür. */
+function buyHtml(id, oos = false, en = isEnglish()) {
+    const q = (window.asmaliCart || []).find((i) => String(i.id) === String(id))?.quantity || 0;
+    if (q && !oos) return `<div class="qty qty--card"><button type="button" onclick="updateItemQuantity('${esc(id)}',-1)" aria-label="Azalt">${q === 1 ? '<i class="fas fa-trash-can" aria-hidden="true"></i>' : '−'}</button><b aria-live="polite">${q}</b><button type="button" onclick="updateItemQuantity('${esc(id)}',1)" aria-label="Artır">+</button></div>`;
+    return `<button class="add-to-cart" ${oos ? 'disabled' : ''} onclick="addToCart('${esc(id)}')"><i class="fas fa-shopping-cart" aria-hidden="true"></i> ${oos ? 'Stok yok' : en ? 'Add to cart' : 'Sepete ekle'}</button>`;
+}
+export function syncCardSteppers() {
+    document.querySelectorAll('.card-buy').forEach((el) => { const p = state.products.find((x) => String(x.id) === el.dataset.pid); const h = buyHtml(el.dataset.pid, p?.status === 'oos'); if (el.innerHTML !== h) el.innerHTML = h; });
+}
+
 const CAT_MAP = { active: 'Standart', hot: 'Fırsat', discount: 'İndirimli', oos: 'Stok Dışı' };
 
 export function renderProducts() {
@@ -58,11 +70,7 @@ export function renderProducts() {
                             return (was > eff ? `<span style="text-decoration:line-through;font-size:14px;color:#94a3b8;margin-right:5px;">₺${was.toLocaleString('tr-TR')}</span>` : '') + '₺' + eff.toLocaleString('tr-TR', { minimumFractionDigits: 2 }); })()}
                     </div>
                     <div class="product-actions" style="${isOOS ? 'pointer-events:none;opacity:.5;' : ''}">
-                        <button class="add-to-cart" ${isOOS ? 'disabled' : ''}
-                                onclick="addToCart('${p.id}','${p.name_tr.replace(/'/g, "\\'")}',${p.price})">
-                            <i class="fas fa-shopping-cart"></i>
-                            ${isOOS ? 'Stok Yok' : isEn ? 'Add to Cart' : 'Sepete Ekle'}
-                        </button>
+<div class="card-buy" data-pid="${esc(p.id)}">${buyHtml(p.id, isOOS, isEn)}</div>
                         <button class="inspect-btn" onclick="openProductDetail('${p.id}')">
                             <i class="fas fa-expand-alt"></i>
                         </button>

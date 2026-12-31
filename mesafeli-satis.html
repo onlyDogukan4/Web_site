@@ -15,10 +15,10 @@
     <link rel="apple-touch-icon" href="icon-192.png">
     <link rel="preload" href="fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
-    <link rel="stylesheet" href="style.css?v=20261231a">
-    <link rel="stylesheet" href="chatbot.css?v=20261231a">
-    <script src="js/site/boot.js?v=20261231a"></script>
-    <script src="preview.js?v=20261231a"></script>
+    <link rel="stylesheet" href="style.css?v=20261231c">
+    <link rel="stylesheet" href="chatbot.css?v=20261231c">
+    <script src="js/site/boot.js?v=20261231c"></script>
+    <script src="preview.js?v=20261231c"></script>
 
 </head>
 <body>
@@ -28,7 +28,7 @@
             <a href="index.html" class="logo" aria-label="Asmalı Ambalaj ana sayfa"><img src="images/logo.svg" alt="Asmalı Ambalaj" width="98" height="46" class="logo-img logo-img--light"><img src="images/logo-light.svg" alt="" width="98" height="46" class="logo-img logo-img--dark"></a>
             <ul class="nav-links" id="nav-links">
                 <li><a href="index.html" data-tr="Ana Sayfa" data-en="Home">Ana Sayfa</a></li>
-                <li><a href="konsept-bardaklar.html" data-tr="Konsept Bardaklar" data-en="Concept Cups">Konsept Bardaklar</a></li>
+                <li><a href="konsept-bardaklar.html" class="nav-design" data-tr="Bardağını Tasarla" data-en="Design Your Cup">Bardağını Tasarla</a></li>
                 <li><a href="takip.html" data-tr="Sipariş Takibi" data-en="Order Tracking">Sipariş Takibi</a></li>
                 <li><a href="sss.html" data-tr="S.S.S." data-en="F.A.Q.">S.S.S.</a></li>
                 <li><a href="about.html" data-tr="Hakkımızda" data-en="About Us">Hakkımızda</a></li>
@@ -86,52 +86,30 @@
 <p>Alıcı, sepetteki onay kutusunu işaretleyerek bu ön bilgilendirmeyi okuduğunu, sözleşmeyi kabul ettiğini ve siparişin ödeme yükümlülüğü doğurduğunu onaylar.</p>
     </article></main>
 
-    <!-- Sepet (tum sayfalarda ortak) -->
-    <div id="cart-modal" class="cart-drawer">
+    <!-- Sepet (tüm sayfalarda ortak) -->
+    <div id="cart-modal" class="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title">
         <div class="cart-header">
-            <h2 class="cart-header-title">
-                <i class="fas fa-shopping-basket" aria-hidden="true"></i> Sepetim
-            </h2>
-            <button type="button" class="cart-close-btn" id="cart-close-btn" aria-label="Sepeti kapat">&times;</button>
+            <button type="button" class="cart-icon-btn" id="cart-back" aria-label="Geri" hidden><i class="fas fa-arrow-left" aria-hidden="true"></i></button>
+            <h2 class="cart-header-title" id="cart-title">Sepetim</h2>
+            <button type="button" class="cart-icon-btn" id="cart-close-btn" aria-label="Sepeti kapat"><i class="fas fa-times" aria-hidden="true"></i></button>
         </div>
-        <div id="cart-progress-sticky"></div>
+        <div class="cart-steps" id="cart-steps" aria-hidden="true"><i></i><i></i><i></i></div>
         <div id="cart-items-list"></div>
-        <div class="cart-drawer-footer">
-            <div id="cart-total-price-area"></div>
-        </div>
+        <div class="cart-drawer-footer" id="cart-foot"></div>
     </div>
     <div class="cart-overlay" id="cart-overlay" aria-hidden="true"></div>
+    <button type="button" id="cart-bar" class="cart-bar" hidden><span id="cart-bar-count"></span><b id="cart-bar-total"></b><span>Sepeti gör <i class="fas fa-arrow-right" aria-hidden="true"></i></span></button>
 
-    <!-- Profil Modalı -->
-    <div id="profile-modal" class="modal">
-        <div class="modal-content" style="max-width:550px;">
-            <div class="modal-header-banner">
-                <span class="close-btn profile-close" style="color:white;">&times;</span>
-                <i class="fas fa-user-circle" style="font-size:64px;margin-bottom:15px;"></i>
-                <h2>Profilim</h2>
-                <p style="font-size:14px;opacity:.8;">Bilgilerinizi buradan yönetebilirsiniz.</p>
+    <!-- Profil -->
+    <div id="profile-modal" class="pf" role="dialog" aria-modal="true" aria-labelledby="pf-name">
+        <div class="pf-card">
+            <div class="pf-head">
+                <div class="pf-avatar" id="pf-avatar" aria-hidden="true"></div>
+                <div><h2 id="pf-name">Profilim</h2><p id="pf-sub"></p></div>
+                <button type="button" class="cart-icon-btn" id="pf-close" aria-label="Profili kapat"><i class="fas fa-times" aria-hidden="true"></i></button>
             </div>
-            <div class="modal-body-padding">
-                <form id="profile-form">
-                    <div style="display:grid;gap:20px;">
-                        <div class="profile-field-item">
-                            <label><i class="fas fa-id-card"></i> Ad Soyad</label>
-                            <input type="text" id="user-name" placeholder="Örn: Doğan Aydın">
-                        </div>
-                        <div class="profile-field-item">
-                            <label><i class="fas fa-phone-alt"></i> Telefon</label>
-                            <input type="tel" id="user-phone" placeholder="05XX XXX XX XX">
-                        </div>
-                        <div class="profile-field-item">
-                            <label><i class="fas fa-map-marker-alt"></i> Teslimat Adresi</label>
-                            <textarea id="user-address" rows="3" placeholder="Açık adresinizi giriniz..."></textarea>
-                        </div>
-                    </div>
-                    <button type="submit" class="btn-primary" style="width:100%;margin-top:10px;padding:18px;">
-                        <i class="fas fa-save"></i> KAYDET
-                    </button>
-                </form>
-            </div>
+            <div class="pf-tabs" role="tablist"><button type="button" role="tab" data-tab="info">Bilgilerim</button><button type="button" role="tab" data-tab="orders">Siparişlerim</button></div>
+            <div class="pf-body"><div id="pf-info" role="tabpanel"></div><div id="pf-orders" role="tabpanel" hidden></div></div>
         </div>
     </div>
 
@@ -140,7 +118,7 @@
         <div class="container footer-content">
             <div class="footer-column footer-brand">
                 <a href="index.html" class="footer-logo" aria-label="Asmalı Ambalaj ana sayfa"><img src="images/logo-light.svg" alt="Asmalı Ambalaj" width="170" height="80"></a>
-                <p data-tr="Niğde Bor'da üretilen karton bardak ve ambalaj. Logonuzu gönderin, bardağınızı birlikte tasarlayalım." data-en="Paper cups and packaging made in Bor, Niğde. Send us your logo and we will design your cup together.">Niğde Bor'da üretilen karton bardak ve ambalaj. Logonuzu gönderin, bardağınızı birlikte tasarlayalım.</p>
+                <p data-tr="Niğde Bor'da üretilen karton bardak ve ambalaj. Logonuzu yükleyin, bardağınız size özel basılsın." data-en="Paper cups and packaging made in Bor, Niğde. Upload your logo and get cups printed for you.">Niğde Bor'da üretilen karton bardak ve ambalaj. Logonuzu yükleyin, bardağınız size özel basılsın.</p>
                 <div class="social-icons">
                     <a href="https://wa.me/905304640120" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
                     
@@ -150,7 +128,7 @@
                 <h3 data-tr="Alışveriş" data-en="Shop">Alışveriş</h3>
                 <ul class="footer-links">
                     <li><a href="index.html#urunler" data-tr="Ürünler" data-en="Products">Ürünler</a></li>
-                    <li><a href="konsept-bardaklar.html" data-tr="Özel tasarım bardaklar" data-en="Custom design cups">Özel tasarım bardaklar</a></li>
+                    <li><a href="konsept-bardaklar.html" data-tr="Bardağını tasarla" data-en="Design your cup">Bardağını tasarla</a></li>
                     <li><a href="takip.html" data-tr="Sipariş takibi" data-en="Order tracking">Sipariş takibi</a></li>
                     <li><a href="sss.html" data-tr="Sıkça sorulan sorular" data-en="F.A.Q.">Sıkça sorulan sorular</a></li>
                     <li><a href="about.html" data-tr="Hakkımızda" data-en="About us">Hakkımızda</a></li>
@@ -177,10 +155,10 @@
     </footer>
 
 
-    <script type="module" src="js/cart/index.js?v=20261231a"></script>
-    <script src="js/site/common.js?v=20261231a" defer></script>
-    <script src="js/site/nav-active.js?v=20261231a" defer></script>
-    <script src="js/mobile.js?v=20261231a" defer></script>
-    <script src="chatbot.js?v=20261231a" defer></script>
+    <script type="module" src="js/cart/index.js?v=20261231c"></script>
+    <script src="js/site/common.js?v=20261231c" defer></script>
+    <script src="js/site/nav-active.js?v=20261231c" defer></script>
+    <script src="js/mobile.js?v=20261231c" defer></script>
+    <script src="chatbot.js?v=20261231c" defer></script>
 </body>
 </html>

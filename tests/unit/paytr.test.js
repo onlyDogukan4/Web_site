@@ -1,3 +1,4 @@
+import '../helpers/paytr-fixtures.js';
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import {
     amountToKurus,

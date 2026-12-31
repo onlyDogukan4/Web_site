@@ -92,7 +92,7 @@ export async function syncData(type = 'all') {
             requests.push(
                 fetch('/api/orders', {
                     method: 'PUT',
-                    body: JSON.stringify(Admin.orders),
+                    body: JSON.stringify({ orders: Admin.orders, known: [...new Set([...(Admin.knownOrderIds || []), ...Admin.orders.map((o) => o.orderId)])] }),
                     headers: { 'Content-Type': 'application/json' },
                 })
             );

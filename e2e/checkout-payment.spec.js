@@ -20,7 +20,7 @@ test.describe('Ödeme E2E', () => {
         });
         expect(tokenRes.ok()).toBeTruthy();
         const tokenData = await tokenRes.json();
-        expect(tokenData.orderId).toMatch(/^MOD\d+$/);
+        expect(tokenData.orderId).toMatch(/^ASM[A-Z0-9]+$/);
         expect(tokenData.mock).toBe(true);
 
         const ordersBefore = await (await request.get(`${BASE}/api/orders`)).json();

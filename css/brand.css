@@ -44,16 +44,11 @@ h1, h2, h3 { text-wrap: balance; }
 .cart-drawer { box-shadow: none; visibility: hidden; transition: transform .4s cubic-bezier(.19,1,.22,1), visibility .4s; }
 body.cart-open .cart-drawer { box-shadow: -20px 0 50px rgba(0,0,0,.18); visibility: visible; }
 .cart-header-title, .cart-close-btn { color: var(--text-main); }
-#checkout-options { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)) !important; }
-#checkout-options button:first-child { background: #15703a !important; }
-#checkout-options button + button { background: #b3261e !important; }
-#checkout-options button { box-shadow: none; font-size: 15px !important; min-height: 50px; }
 .checkout-consent { display: flex; gap: 10px; align-items: flex-start; margin-top: 14px; font-size: 13px; line-height: 1.45; color: var(--text-muted); cursor: pointer; border-radius: 10px; }
 .checkout-consent input { width: 20px; height: 20px; flex: none; accent-color: #b3261e; }
 .checkout-consent a { color: var(--text-main); text-decoration: underline; }
 .checkout-consent.is-missing { background: #fdecea; color: #7a1711; padding: 10px; outline: 2px solid #b3261e; }
 .checkout-consent.is-missing a { color: #7a1711; }
-.cart-drawer-footer { max-height: min(56vh, 460px); }
 
 /* Açılış */
 .slider.container { padding: 0; }
@@ -139,29 +134,6 @@ body:has(.logo-steps) footer { margin-top: 0 !important; }
 .info-table th, .info-table td { text-align: left; vertical-align: top; padding: 12px 12px 12px 0; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; }
 .info-table th { width: 36%; font-weight: 600; color: var(--text-muted); }
 
-/* Konsept sayfası */
-.category-nav:empty, .pagination-container:empty { display: none; }
-.col-hero { background: var(--leaf-soft); border: 0; border-radius: 20px; text-align: left; }
-[data-theme="dark"] .col-hero { background: var(--leaf-soft); }
-.col-copy h1 em { background: none; color: var(--primary); }
-.col-copy p, .ref-head p { color: var(--text-muted); }
-.ref-eyebrow { display: none; }
-.col-perks i { color: var(--leaf); }
-.concept-section { min-height: 0; padding: 48px 24px; color: var(--text-main); border-top: 1px solid var(--border); scroll-margin-top: 80px; }
-.concept-container { max-width: 1100px; gap: 56px; }
-.concept-details { text-align: left; }
-.concept-details h2 { font-size: clamp(28px, 3.6vw, 42px); line-height: 1.1; letter-spacing: -.02em; margin-bottom: 12px; }
-.concept-details p { font-size: 17px; margin: 0 0 24px; }
-.option-list { justify-content: flex-start !important; gap: 10px; }
-.size-btn, .lid-btn { min-height: 44px; color: var(--text-main); }
-.concept-details label, .concept-details textarea { color: var(--text-main) !important; }
-.concept-details textarea { font-size: 16px !important; }
-.cup-preview { width: 100%; max-width: 400px; height: 440px; box-shadow: none; padding: 24px; background: var(--light); }
-.modern-cup-label { position: absolute; top: 16px; left: 16px; transform: none; color: #fff; border: 0; box-shadow: none; text-transform: none; letter-spacing: 0; text-shadow: 0 1px 2px rgba(0,0,0,.45); }
-.order-btn { background: #b3261e !important; box-shadow: none; min-height: 52px; border-radius: 10px !important; }
-.pagination-container { background: none; }
-.confirm-content { background: var(--card-bg); } .confirm-header { background: #22301b; } .confirm-value { color: var(--text-main); } .confirm-approve { background: #b3261e; box-shadow: none; }
-
 /* Arama */
 .search-container { background: rgba(255,255,255,.94); backdrop-filter: none; -webkit-backdrop-filter: none; align-items: flex-start; padding-top: 18vh; transition: opacity .2s, visibility .2s; }
 [data-theme='dark'] .search-container { background: rgba(18,25,15,.96); }
@@ -227,5 +199,3 @@ footer { background: var(--bg-footer); padding: 72px 0 28px; margin-top: 72px; t
 @media (max-width: 480px) { .col-perks { grid-template-columns: 1fr; } .info-table, .info-table tbody, .info-table tr, .info-table th, .info-table td { display: block; width: 100%; } .info-table th { border: 0; padding-bottom: 0; } .info-table td { padding-top: 2px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
 
-#cart-upsell { padding: 0 20px; }
-.chatbot-window .message.bot { background: #fff !important; color: #1b2417 !important; }

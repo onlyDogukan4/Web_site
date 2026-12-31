@@ -1,6 +1,6 @@
 // Admin ağ katmanı: oturum anahtarını ekler, değişiklikleri TASLAĞA yazar, Önizle/Yayınla çubuğunu gösterir.
 export const getToken = () => sessionStorage.getItem('adm_token') || '';
-const DRAFTS = /^\/api\/(products|campaigns|packages|concepts|settings|slides|references)(\?|$)/;
+const DRAFTS = /^\/api\/(products|campaigns|packages|concepts|settings|slides|references|stories)(\?|$)/;
 const rawFetch = window.fetch.bind(window);
 window.fetch = (u, o = {}) => {
     if (typeof u === 'string' && u.startsWith('/api/')) {

@@ -36,29 +36,3 @@
         }
         .search-bar-close:hover { background: #fee2e2; color: #dc2626; }
         [data-theme="dark"] .search-bar-close { background: #334155; color: #94a3b8; }
-
-        /* Sepet genişliği: css/layout.css + css/mobile.css */
-        body.cart-open .cart-drawer  { transform: translateX(0); }
-        body.cart-open .chatbot-container { display: none !important; }
-        .cart-overlay {
-            position: fixed; inset: 0; background: rgba(15,23,42,0.5);
-            backdrop-filter: blur(8px); z-index: 9999;
-            opacity: 0; visibility: hidden; transition: 0.4s;
-        }
-        body.cart-open .cart-overlay { opacity: 1; visibility: visible; }
-        .cart-header {
-            padding: 30px; border-bottom: 1px solid rgba(0,0,0,0.05);
-            display: flex; justify-content: space-between; align-items: center;
-        }
-        .vip-concept-frame {
-            background: linear-gradient(white,white) padding-box,
-                        linear-gradient(45deg,#d4af37,#f7ef8a,#d4af37) border-box !important;
-            border: 2px solid transparent !important;
-            box-shadow: 0 10px 30px rgba(212,175,55,0.15) !important;
-        }
-        .vip-badge {
-            background: linear-gradient(45deg,#d4af37,#b45309); color: white;
-            font-size: 9px; font-weight: 900; padding: 4px 10px; border-radius: 10px;
-            display: inline-flex; align-items: center; gap: 5px; margin-bottom: 10px;
-            text-transform: uppercase;
-        }

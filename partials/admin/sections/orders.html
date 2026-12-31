@@ -1,29 +1,10 @@
-<!-- Siparişler Bölümü -->
-        <section id="sec-o" style="display:none">
+<!-- Siparişler -->
+        <section id="sec-o">
             <div class="section-header">
-                <div>
-                    <h1>Sipariş Yönetimi</h1>
-                    <p style="color: var(--text-muted); font-size: 14px;">Manuel eklenen ve aktif siparişlerin takibi.</p>
-                </div>
-                <button class="btn btn-primary" onclick="openNewOrder()"><i class="fas fa-plus"></i> Yeni Sipariş</button>
+                <div><h1>Siparişler</h1><p class="muted">Yeni siparişler kendiliğinden gelir. Durum değişikliği müşterinin takip ekranında hemen görünür.</p></div>
+                <button class="btn btn-secondary" onclick="openNewOrder()"><i class="fas fa-plus"></i> Elle sipariş ekle</button>
             </div>
-            <div class="section-card">
-                <div style="overflow-x: auto;">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Kod</th>
-                                <th>Müşteri</th>
-                                <th style="width: 25%;">Ürünler</th>
-                                <th>Fiyat</th>
-                                <th>Aşama</th>
-                                <th style="text-align: right;">#</th>
-                            </tr>
-                        </thead>
-                        <tbody id="o-table">
-                            <!-- JS ile dolacak -->
-                        </tbody>
-                    </table>
-                </div>
-            </div>
+            <div class="o-tabs" id="o-tabs" role="tablist"></div>
+            <input type="search" id="o-search" class="editable-input" placeholder="Ad, telefon veya sipariş numarası ara" aria-label="Sipariş ara">
+            <div id="o-list"></div>
         </section>

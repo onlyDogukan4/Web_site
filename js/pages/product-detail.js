@@ -1,8 +1,10 @@
 import { isEnglish } from './lang.js';
 import { state } from './state.js';
-import { addToCart } from './cart-actions.js';
 
 export function initDetailModal() {
+    const m = document.getElementById('product-detail-modal');
+    m?.addEventListener('click', (e) => { if (e.target === m) m.style.display = 'none'; });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && m) m.style.display = 'none'; });
     document.querySelector('.detail-close')?.addEventListener('click', () => {
         document.getElementById('product-detail-modal').style.display = 'none';
     });
@@ -20,8 +22,8 @@ export function openProductDetail(id) {
         ? p.description_en || p.description_tr || ''
         : p.description_tr || '';
     document.getElementById('detail-add-btn').onclick = () => {
-        addToCart(p.id, p.name_tr, p.price);
         document.getElementById('product-detail-modal').style.display = 'none';
+        window.addToCart(p.id);
     };
     document.getElementById('product-detail-modal').style.display = 'block';
 }

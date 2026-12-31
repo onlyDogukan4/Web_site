@@ -67,6 +67,7 @@ export function fillVariationInputs(savedData = {}) {
 
     const combinations = [
         {sz:'4oz', ld:false}, {sz:'4oz', ld:true},
+        {sz:'6.5oz', ld:false}, {sz:'6.5oz', ld:true},
         {sz:'7oz', ld:false}, {sz:'7oz', ld:true},
         {sz:'8oz', ld:false}, {sz:'8oz', ld:true},
         {sz:'12oz', ld:false}, {sz:'12oz', ld:true}
@@ -74,7 +75,9 @@ export function fillVariationInputs(savedData = {}) {
     
     combinations.forEach(combo => {
         const key = `${combo.sz}-${combo.ld?'lid':'nolid'}`;
-        const data = curVariantData[key] || { img: "", stock: 100, price: 15.0 };
+        // 6.5 oz henüz girilmemişse 7 oz değerleriyle başlar
+        const near = combo.sz === '6.5oz' && curVariantData[key.replace('6.5oz', '7oz')];
+        const data = curVariantData[key] || (near && { ...near, img: '' }) || { img: "", stock: 100, price: 15.0 };
         // Eksik anahtarları varsayılan değerlerle başlat (kullanıcı dokunmasa bile kaydolsun)
         if (!curVariantData[key]) curVariantData[key] = { ...data };
         

@@ -1,4 +1,4 @@
-// Ortak davranışlar. Ana sayfa (js/pages/index) ve konsept sayfası kendi dil/tema/profil kodunu kullanır.
+// Ortak davranışlar. Ana sayfa kendi dil/tema kodunu kullanır.
 (function () {
     'use strict';
     const $ = (id) => document.getElementById(id);
@@ -12,7 +12,7 @@
         const q = $('search-input').value.trim();
         if (q) location.href = 'index.html?ara=' + encodeURIComponent(q) + '#urunler';
     });
-    if (document.querySelector('.slider') || $('concepts-wrapper')) return;
+    if (document.querySelector('.slider')) return;
 
     let lang = localStorage.getItem('lang') || 'tr';
     const langBtn = $('lang-toggle');
@@ -39,20 +39,4 @@
     $('open-search')?.addEventListener('click', () => { ov?.classList.add('active'); setTimeout(() => $('search-input')?.focus(), 80); });
     $('close-search')?.addEventListener('click', closeSearch);
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSearch(); });
-
-    const pm = $('profile-modal');
-    if (pm) {
-        const F = { name: 'user-name', phone: 'user-phone', address: 'user-address' };
-        const close = () => { pm.style.display = 'none'; };
-        const saved = JSON.parse(localStorage.getItem('asmali_user_data') || '{}');
-        Object.entries(F).forEach(([k, id]) => { if (saved[k]) $(id).value = saved[k]; });
-        $('open-profile-modal')?.addEventListener('click', () => { pm.style.display = 'block'; });
-        pm.querySelector('.profile-close')?.addEventListener('click', close);
-        pm.addEventListener('click', (e) => { if (e.target === pm) close(); });
-        $('profile-form')?.addEventListener('submit', (e) => {
-            e.preventDefault();
-            localStorage.setItem('asmali_user_data', JSON.stringify(Object.fromEntries(Object.entries(F).map(([k, id]) => [k, $(id).value.trim()]))));
-            close();
-        });
-    }
 })();

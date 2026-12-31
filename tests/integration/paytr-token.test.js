@@ -43,8 +43,8 @@ describe('PayTR token — entegrasyon testleri', () => {
         );
 
         expect(res.statusCode).toBe(200);
-        expect(res.body.token).toMatch(/^mock_MOD/);
-        expect(res.body.orderId).toMatch(/^MOD\d+$/);
+        expect(res.body.token).toMatch(/^mock_ASM/);
+        expect(res.body.orderId).toMatch(/^ASM[A-Z0-9]+$/);
         expect(res.body.mock).toBe(true);
 
         const attempts = memoryDb.get('payment_attempts');

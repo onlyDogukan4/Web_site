@@ -4,10 +4,11 @@
     <meta charset="UTF-8">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Asmalı Ambalaj | Yönetici Paneli</title>
+    <title>Asmalı Ambalaj | Yönetim</title>
     <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
-    <link rel="stylesheet" href="css/admin.css">
-    <link rel="stylesheet" href="css/admin-mobile.css">
+    <link rel="stylesheet" href="css/admin.css?v={{version}}">
+    <link rel="stylesheet" href="css/admin-mobile.css?v={{version}}">
+    <link rel="stylesheet" href="css/admin-brand.css?v={{version}}">
 </head>
 <body>
     <button type="button" class="admin-mobile-toggle" id="admin-sidebar-toggle" aria-label="Menü">
@@ -30,12 +31,13 @@
         <!-- @include partials/admin/sections/concepts.html -->
         <!-- @include partials/admin/sections/campaigns.html -->
         <!-- @include partials/admin/sections/orders.html -->
+        <!-- @include partials/admin/sections/media.html -->
         <!-- @include partials/admin/sections/settings.html -->
     </main>
 
-    <div id="toast" class="toast">✔️ Başarıyla Aktarıldı!</div>
+    <div id="toast" class="toast">Kaydedildi</div>
 
-    <script src="js/admin/mobile.js?v=20261231a" defer></script>
-    <script type="module" src="js/admin/index.js?v=20261231a"></script>
+    <script src="js/admin/mobile.js?v={{version}}" defer></script>
+    <script type="module" src="js/admin/index.js?v={{version}}"></script>
 </body>
 </html>

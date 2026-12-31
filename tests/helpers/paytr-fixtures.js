@@ -1,3 +1,6 @@
+process.env.PAYTR_MERCHANT_ID ||= 'test';
+process.env.PAYTR_MERCHANT_KEY ||= 'test-key';
+process.env.PAYTR_MERCHANT_SALT ||= 'test-salt';
 import { buildCallbackHash, getPaytrConfig } from '../../lib/paytr.js';
 
 export const TEST_CART = [

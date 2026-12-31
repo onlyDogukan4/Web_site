@@ -26,6 +26,11 @@ const routes = {
     '/api/campaigns': { mod: () => import('../api/data.js'), query: { resource: 'campaigns' } },
     '/api/slides': { mod: () => import('../api/data.js'), query: { resource: 'slides' } },
     '/api/references': { mod: () => import('../api/data.js'), query: { resource: 'references' } },
+    '/api/stories': { mod: () => import('../api/data.js'), query: { resource: 'stories' } },
+    '/api/upload': { mod: () => import('../api/data.js'), query: { resource: 'upload' } },
+    '/api/publish': { mod: () => import('../api/data.js'), query: { resource: 'publish' } },
+    '/api/img': { mod: () => import('../api/data.js'), query: { resource: 'img' } },
+    '/api/login': { mod: () => import('../api/data.js'), query: { resource: 'login' } },
     '/api/settings': { mod: () => import('../api/data.js'), query: { resource: 'settings' } },
     '/api/orders': { mod: () => import('../api/data.js'), query: { resource: 'orders' } },
     '/api/paytr-token': { mod: () => import('../api/paytr.js'), query: { action: 'token' } },
@@ -33,8 +38,6 @@ const routes = {
     '/api/paytr-installments': { mod: () => import('../api/paytr.js'), query: { action: 'installments' } },
     '/api/payment-requests': { mod: () => import('../api/paytr.js'), query: { action: 'payment-requests' } },
     '/api/chat': { mod: () => import('../api/chat.js'), query: {} },
-    '/api/cart-chat': { mod: () => import('../api/chat.js'), query: { mode: 'cart' } },
-    '/api/site-context': { mod: () => import('../api/chat.js'), query: {} },
 };
 
 const MIME = {
@@ -95,9 +98,9 @@ function createVercelRes(nodeRes) {
             nodeRes.statusCode = res.statusCode;
             nodeRes.end(typeof data === 'string' ? data : String(data));
         },
-        end() {
+        end(d) {
             nodeRes.statusCode = res.statusCode;
-            nodeRes.end();
+            nodeRes.end(d);
         },
     };
     return res;

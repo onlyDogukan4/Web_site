@@ -1,4 +1,6 @@
 import { Admin } from './state.js';
+import { renderOrders } from './orders-view.js';
+import { loadMedia } from './media.js';
 import { renderCampaigns, renderPackages, renderConcepts } from './campaigns.js';
 
 export async function checkDBStatus() {
@@ -42,6 +44,7 @@ export async function init() {
         Admin.products = await resP.json();
         const rawOrders = await resO.json();
         Admin.orders = Array.isArray(rawOrders) ? rawOrders : [];
+        Admin.knownOrderIds = Admin.orders.map((o) => o.orderId);
         Admin.campaigns = resC.ok ? await resC.json() : [];
         Admin.settings = resS.ok ? await resS.json() : { minOrder: 500, freeShipping: 1000 };
         Admin.packages = resPkg.ok ? await resPkg.json() : []; // Yeni
@@ -66,6 +69,7 @@ export async function init() {
         }
         
         renderAll();
+        loadMedia();
     } catch(e) { 
         console.error("Yükleme hatası:", e); 
         document.getElementById('p-table').innerHTML = `
@@ -150,32 +154,7 @@ export function renderAll() {
         });
     }
 
-    // Siparişleri Çiz
-    const ot = document.getElementById('o-table');
-    if(ot) {
-        ot.innerHTML = '';
-        Admin.orders
-            .sort((a, b) => new Date(b.lastUpdate || 0) - new Date(a.lastUpdate || 0))
-            .forEach((o) => {
-            const tr = document.createElement('tr');
-            const priceText = o.totalPrice ? `<b style="color:#10b981">₺${parseFloat(o.totalPrice).toLocaleString('tr-TR')}</b>` : '<span style="color:#94a3b8">-</span>';
-            const hasDesign = (o.cartData || []).some(i => i.isConcept || i.note || i.logo);
-            const designBadge = hasDesign ? `<span title="Tasarım dosyası var" style="display:inline-flex;align-items:center;gap:4px;background:#fbeceb;color:#8c1d17;font-size:10px;font-weight:800;padding:2px 7px;border-radius:6px;margin-left:6px;"><i class="fas fa-paint-brush"></i> TASARIM</span>` : '';
-            tr.innerHTML = `
-                <td><b style="color:var(--primary)">#${o.orderId}</b></td>
-                <td><b>${o.customerName}</b>${designBadge}</td>
-                <td><div style="font-size:12px; color:var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width:160px;">${o.items}</div></td>
-                <td>${priceText}</td>
-                <td><span class="status-badge status-${o.status}">${o.status.replace(/-/g, ' ')}</span></td>
-                <td style="text-align:right;">
-                    <button class="btn btn-primary" style="padding:8px" onclick="openEditOrder('${o.orderId}')"><i class="fas fa-edit"></i></button>
-                    <button class="btn btn-danger" style="padding:8px" onclick="deleteOrder('${o.orderId}')"><i class="fas fa-times"></i></button>
-                </td>
-            `;
-            ot.appendChild(tr);
-            });
-    }
-    
+    renderOrders();
     renderCampaigns(); // Yeni
     renderPackages(); // Yeni
     renderConcepts(); // Yeni
@@ -184,6 +163,8 @@ export function renderAll() {
     if(document.getElementById('s-min-order')) {
         document.getElementById('s-min-order').value = Admin.settings.minOrder || 500;
         document.getElementById('s-free-shipping').value = Admin.settings.freeShipping || 1000;
+        const bank = Admin.settings.bank || {};
+        ['name', 'owner', 'iban'].forEach((k) => { const el = document.getElementById('s-bank-' + k); if (el) el.value = bank[k] || ''; });
     }
 }
 export function openNewOrder() {
@@ -192,7 +173,7 @@ export function openNewOrder() {
     document.getElementById('o-save-btn').innerText = 'Kaydet ve Kod Üret';
     document.getElementById('o-customer').value = '';
     document.getElementById('o-items').value = '';
-    document.getElementById('o-status').value = 'onay-bekliyor';
+    document.getElementById('o-status').value = 'alindi';
     document.getElementById('o-price').value = '';
     document.getElementById('o-delivery').value = '';
     document.getElementById('o-design-section').style.display = 'none';
@@ -220,7 +201,7 @@ export function openEditOrder(id) {
     const card = document.getElementById('order-modal-card');
 
     const conceptItems = (o.cartData || []).filter(i => i.isConcept || i.note || i.logo);
-    if (conceptItems.length > 0) {
+    if (conceptItems.length > 0 || o.customerPhone) {
         card.style.maxWidth = '760px';
         designSection.style.display = 'block';
 
@@ -252,18 +233,11 @@ export function openEditOrder(id) {
     document.getElementById('order-modal').style.display = 'flex';
 }
 
+const SECTIONS = ['o', 'p', 'con', 'st', 'ref', 'c', 'pkg', 's'];
 export function switchSection(s) {
-    document.getElementById('sec-p').style.display = s==='p'?'block':'none';
-    document.getElementById('sec-c').style.display = s==='c'?'block':'none'; // Yeni
-    document.getElementById('sec-o').style.display = s==='o'?'block':'none';
-    document.getElementById('sec-s').style.display = s==='s'?'block':'none'; // Yeni
-    document.getElementById('sec-pkg').style.display = s==='pkg'?'block':'none'; // Yeni
-    document.getElementById('sec-con').style.display = s==='con'?'block':'none'; // Yeni
-
-    document.getElementById('link-p').classList.toggle('active', s==='p');
-    document.getElementById('link-c').classList.toggle('active', s==='c'); // Yeni
-    document.getElementById('link-o').classList.toggle('active', s==='o');
-    document.getElementById('link-s').classList.toggle('active', s==='s'); // Yeni
-    document.getElementById('link-pkg').classList.toggle('active', s==='pkg'); // Yeni
-    document.getElementById('link-con').classList.toggle('active', s==='con'); // Yeni
+    SECTIONS.forEach((k) => {
+        document.getElementById('sec-' + k).style.display = k === s ? 'block' : 'none';
+        document.getElementById('link-' + k).classList.toggle('active', k === s);
+    });
+    window.scrollTo(0, 0);
 }

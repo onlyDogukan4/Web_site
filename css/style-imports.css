@@ -1,12 +1,10 @@
 /* Asmalı Ambalaj — ana stil dosyası (parçalı yapı, css/ klasörü) */
 @import url('css/base.css');
-@import url('css/vip.css');
 @import url('css/layout.css');
 @import url('css/search-modals.css');
 @import url('css/navbar.css');
 @import url('css/concepts-campaigns.css');
-@import url('css/concepts-page.css');
-@import url('css/sss-page.css');
+@import url('css/search-overlay.css');
 @import url('css/takip-page.css');
 @import url('css/hero-products.css');
 @import url('css/packages.css');
@@ -15,6 +13,6 @@
 @import url('css/responsive.css');
 @import url('css/mobile.css');
 @import url('css/site-pages.css');
-@import url('css/cart-toast.css');
 @import url('css/extras.css');
 @import url('css/brand.css');
+@import url('css/shop.css');

@@ -10,6 +10,8 @@ import settings from '../lib/routes/settings.js';
 import orders from '../lib/routes/orders.js';
 import slides from '../lib/routes/slides.js';
 import references from '../lib/routes/references.js';
+import stories from '../lib/routes/stories.js';
+import upload from '../lib/routes/upload.js';
 import login from '../lib/routes/login.js';
 import publish from '../lib/routes/publish.js';
 import img from '../lib/routes/img.js';
@@ -25,6 +27,8 @@ const HANDLERS = {
     orders,
     slides,
     references,
+    stories,
+    upload,
     login,
     publish,
     img,

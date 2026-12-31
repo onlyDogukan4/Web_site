@@ -2,6 +2,14 @@
     "cleanUrls": true,
     "rewrites": [
         {
+            "source": "/api/stories",
+            "destination": "/api/data?resource=stories"
+        },
+        {
+            "source": "/api/upload",
+            "destination": "/api/data?resource=upload"
+        },
+        {
             "source": "/api/slides",
             "destination": "/api/data?resource=slides"
         },
@@ -76,14 +84,6 @@
         {
             "source": "/api/payment-requests",
             "destination": "/api/paytr?action=payment-requests"
-        },
-        {
-            "source": "/api/site-context",
-            "destination": "/api/chat"
-        },
-        {
-            "source": "/api/cart-chat",
-            "destination": "/api/chat?mode=cart"
         }
     ],
     "headers": [
