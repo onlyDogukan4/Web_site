@@ -14,6 +14,16 @@ import { state } from './state.js';
 import { syncCartPrices } from './sync-cart.js';
 import { initTheme } from './theme.js';
 
+async function showFreeShipping() {
+    try {
+        const { freeShipping } = await (await fetch('/api/settings')).json();
+        const el = document.getElementById('strip-shipping');
+        if (!el || !(freeShipping > 0)) return;
+        el.querySelector('span').textContent = `₺${Number(freeShipping).toLocaleString('tr-TR')} üzeri ücretsiz kargo`;
+        el.hidden = false;
+    } catch { /* şerit gizli kalır */ }
+}
+
 document.addEventListener('DOMContentLoaded', async () => {
     initTheme();
     initLang(() => {
@@ -32,6 +42,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     await loadData();
     renderProducts();
     renderPackages();
+    window.dispatchEvent(new Event('asmali:products'));
+    showFreeShipping();
 
     startUpdatePolling({
         syncCartPrices,

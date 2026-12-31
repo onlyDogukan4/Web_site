@@ -160,7 +160,7 @@ export function renderAll() {
             const tr = document.createElement('tr');
             const priceText = o.totalPrice ? `<b style="color:#10b981">₺${parseFloat(o.totalPrice).toLocaleString('tr-TR')}</b>` : '<span style="color:#94a3b8">-</span>';
             const hasDesign = (o.cartData || []).some(i => i.isConcept || i.note || i.logo);
-            const designBadge = hasDesign ? `<span title="Tasarım dosyası var" style="display:inline-flex;align-items:center;gap:4px;background:#e0e7ff;color:#4338ca;font-size:10px;font-weight:800;padding:2px 7px;border-radius:6px;margin-left:6px;"><i class="fas fa-paint-brush"></i> TASARIM</span>` : '';
+            const designBadge = hasDesign ? `<span title="Tasarım dosyası var" style="display:inline-flex;align-items:center;gap:4px;background:#fbeceb;color:#8c1d17;font-size:10px;font-weight:800;padding:2px 7px;border-radius:6px;margin-left:6px;"><i class="fas fa-paint-brush"></i> TASARIM</span>` : '';
             tr.innerHTML = `
                 <td><b style="color:var(--primary)">#${o.orderId}</b></td>
                 <td><b>${o.customerName}</b>${designBadge}</td>

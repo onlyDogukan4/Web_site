@@ -1,7 +1,7 @@
 /**
  * Asmalı Ambalaj — mobil UX (menü çekmecesi, viewport, dokunmatik)
  */
-(function initModerraMobile() {
+(function initAsmaliMobile() {
     'use strict';
 
     function setAppHeight() {

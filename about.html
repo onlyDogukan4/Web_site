@@ -1,57 +1,31 @@
+<!-- Otomatik üretilir — düzenlemek için templates/ ve partials/ kullanın; npm run build:html -->
 <!DOCTYPE html>
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
-    <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Asmalı Ambalaj | Hakkımızda</title>
-    <meta name="description" content="Asmalı Ambalaj'ın hikayesi, kalite politikası ve karton bardak üretimindeki uzmanlığı. Geleceğe yönelik vizyonumuz ve değerlerimiz.">
-    <meta name="keywords" content="asmalı ambalaj hakkımızda, karton bardak üretimi, yerli üretim bardak">
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="style.css?v=20261220a">
-    <link rel="stylesheet" href="chatbot.css?v=20261220a">
-    <style>
-        /* Modernized Search Bar */
-        .search-container {
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(255, 255, 255, 0.4);
-            backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px);
-            z-index: 10000; display: flex; align-items: center; justify-content: center;
-            opacity: 0; visibility: hidden; transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
-        }
-        .search-container.active { opacity: 1; visibility: visible; }
-        .search-wrapper {
-            width: 100%; max-width: 800px; padding: 0 40px; position: relative;
-            transform: scale(0.9); transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
-        }
-        .search-container.active .search-wrapper { transform: scale(1); }
-        .search-wrapper input {
-            width: 100%; background: white; border: 1px solid rgba(0,0,0,0.05);
-            color: #1e293b; font-size: 32px; font-weight: 800; padding: 30px 40px; border-radius: 30px;
-            box-shadow: 0 30px 60px rgba(0,0,0,0.1); outline: none; transition: 0.4s;
-            letter-spacing: -0.5px;
-        }
-        .search-close { position: absolute; top: -80px; right: 40px; font-size: 40px; color: #1e293b; cursor: pointer; opacity: 0.4; transition: 0.3s; }
-        .search-close:hover { opacity: 1; transform: rotate(90deg); }
+    <meta name="theme-color" content="#b3261e">
+    <title>Hakkımızda | Asmalı Ambalaj</title>
+    <meta name="description" content="Asmalı Ambalaj, Niğde Bor'da karton bardak ve ambalaj üreten bir kadın girişimidir. Üretim yerimiz, misyonumuz ve iletişim bilgilerimiz.">
+    <meta property="og:title" content="Hakkımızda | Asmalı Ambalaj">
+    <meta property="og:description" content="Asmalı Ambalaj, Niğde Bor'da karton bardak ve ambalaj üreten bir kadın girişimidir. Üretim yerimiz, misyonumuz ve iletişim bilgilerimiz.">
+    <meta property="og:image" content="/images/og.png">
+    <meta property="og:type" content="website">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <link rel="preload" href="fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="style.css?v=20261231a">
+    <link rel="stylesheet" href="chatbot.css?v=20261231a">
+    <script src="js/site/boot.js?v=20261231a"></script>
+    <script src="preview.js?v=20261231a"></script>
 
-    </style>
 </head>
-<body data-scroll-container>
-    <!-- Impressive Search UI -->
-    <div class="search-container" id="search-bar">
-        <div class="search-wrapper">
-            <i class="fas fa-times search-close" id="close-search"></i>
-            <input type="text" id="search-input" placeholder="Hayalinizdeki ürünü arayın..." data-tr-placeholder="Hayalinizdeki ürünü arayın..." data-en-placeholder="Search your dream product...">
-        </div>
-    </div>
-
-    <!-- Navbar -->
+<body>
     <!-- Navbar -->
     <nav class="navbar">
         <div class="container navbar-container">
-            <a href="index.html" class="logo"><i class="fas fa-cube"></i> Asmalı Ambalaj</a>
+            <a href="index.html" class="logo" aria-label="Asmalı Ambalaj ana sayfa"><img src="images/logo.svg" alt="Asmalı Ambalaj" width="98" height="46" class="logo-img logo-img--light"><img src="images/logo-light.svg" alt="" width="98" height="46" class="logo-img logo-img--dark"></a>
             <ul class="nav-links" id="nav-links">
                 <li><a href="index.html" data-tr="Ana Sayfa" data-en="Home">Ana Sayfa</a></li>
                 <li><a href="konsept-bardaklar.html" data-tr="Konsept Bardaklar" data-en="Concept Cups">Konsept Bardaklar</a></li>
@@ -61,12 +35,12 @@
                 <li class="lang-switch"><a href="#" id="lang-toggle">EN</a></li>
             </ul>
             <div class="nav-icons">
-                <i class="fas fa-search" id="open-search"></i>
-                <i class="fas fa-moon" id="theme-toggle"></i>
-                <i class="fas fa-shopping-cart" id="open-cart-modal">
+                <i class="fas fa-search" id="open-search" role="button" tabindex="0" aria-label="Ara"></i>
+                <i class="fas fa-moon" id="theme-toggle" role="button" tabindex="0" aria-label="Açık/koyu tema"></i>
+                <i class="fas fa-shopping-cart" id="open-cart-modal" role="button" tabindex="0" aria-label="Sepeti aç">
                     <span id="cart-count" style="display:none;">0</span>
                 </i>
-                <i class="fas fa-user-circle" id="open-profile-modal"></i>
+                <i class="fas fa-user-circle" id="open-profile-modal" role="button" tabindex="0" aria-label="Bilgilerim"></i>
                 <button type="button" class="hamburger" id="hamburger-btn" aria-label="Menüyü aç" aria-expanded="false" aria-controls="nav-links">
                     <i class="fas fa-bars" aria-hidden="true"></i>
                 </button>
@@ -74,22 +48,22 @@
         </div>
     </nav>
 
-    
+    <div class="search-container" id="search-overlay">
+        <form class="search-wrapper" id="site-search" role="search">
+            <input type="search" id="search-input" aria-label="Ürün ara" placeholder="Ürün ara ve Enter'a basın" data-tr-placeholder="Ürün ara ve Enter'a basın" data-en-placeholder="Search products and press Enter">
+            <button type="button" class="search-close" id="close-search" aria-label="Aramayı kapat">&times;</button>
+        </form>
+    </div>
 
-    <header class="page-header-premium">
-        <div class="container">
-            <h1 data-tr="Hakkımızda" data-en="About Us">Hakkımızda</h1>
-            <p style="opacity: 0.9; margin-top: 10px;" data-tr="Karton Bardak Üreticisi | Kadın Girişimci Vizyonu" data-en="Paper Cup Manufacturer | Female Entrepreneur Vision">Karton Bardak Üreticisi | Kadın Girişimci Vizyonu</p>
-        </div>
-    </header>
 
-    <main style="padding: 100px 0;">
+    <header class="page-header-premium"><div class="container"><h1 data-tr="Hakkımızda" data-en="About Us">Hakkımızda</h1><p data-tr="Karton bardak üreticisi, bir kadın girişimi" data-en="Paper cup manufacturer, a women-led business">Karton bardak üreticisi, bir kadın girişimi</p></div></header>
+<main class="page-main">
         <div class="container">
             <div style="max-width: 900px; margin: 0 auto;">
                 <section class="about-content-modern">
                     <h2 class="section-title" style="margin-top:0" data-tr="Karton Bardak Üretiminde Yeni Nesil Dokunuş" data-en="Next Generation Touch in Paper Cup Production">Karton Bardak Üretiminde Yeni Nesil Dokunuş</h2>
                     
-                    <div style="font-size: 18px; line-height: 1.8; color: var(--text-main); margin-bottom: 50px;">
+                    <div class="prose">
                         <p data-tr="Karton bardak üretimi alanında faaliyet gösteren firmamız, kadın girişimci vizyonuyla kurulmuş, kalite ve güven odaklı bir karton bardak üreticisi olarak sektörde hizmet vermektedir. Kurulduğumuz günden bu yana hijyen, sürdürülebilirlik ve müşteri memnuniyetini üretim anlayışımızın merkezinde tutuyoruz."
                            data-en="Our company operating in the field of paper cup production was established with a female entrepreneur vision and serves the sector as a quality and trust-oriented paper cup manufacturer. Since our establishment, we have kept hygiene, sustainability, and customer satisfaction at the center of our production understanding.">
                             Karton bardak üretimi alanında faaliyet gösteren firmamız, kadın girişimci vizyonuyla kurulmuş, kalite ve güven odaklı bir karton bardak üreticisi olarak sektörde hizmet vermektedir.
@@ -127,221 +101,17 @@
                 <section style="margin-top: 80px;">
                     <h2 style="text-align: center; margin-bottom: 40px;" data-tr="Üretim Merkezimiz" data-en="Our Production Center">Üretim Merkezimiz</h2>
                     <div style="height: 400px; border-radius: 30px; overflow: hidden; box-shadow: var(--shadow);">
-                        <iframe 
+                        <iframe title="Asmalı Ambalaj konumu" 
                             src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d50392.010870748985!2d34.5456825!3d37.8719722!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1529d9f0ba16cc3f%3A0x68c3b27ba17cc3c0!2sAsmali%20Ambalaj%20Karton%20Bardak%20ve%20Stick%20%C5%9Eeker%20%C4%B0malat%C4%B1!5e0!3m2!1str!2str!4v1768680914323!5m2!1str!2str" 
                             width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
                     </div>
-                    <p style="text-align: center; margin-top: 20px; font-weight: 600;">Acıgöl, 187. Sk. Sanayi sitesi No:54, 51700 Bor/Niğde</p>
+                    <p style="text-align: center; margin-top: 20px; font-weight: 600;">Acıgöl, 187. Sk. Sanayi Sitesi No:54, 51700 Bor/Niğde</p>
                 </section>
             </div>
         </div>
     </main>
 
-    <!-- Modern Profil Modalı -->
-    <div id="profile-modal" class="modal">
-        <div class="modal-content" style="max-width: 550px;">
-            <div class="modal-header-banner">
-                <span class="close-btn profile-close" style="color: white;">&times;</span>
-                <i class="fas fa-user-circle" style="font-size: 64px; margin-bottom: 15px;"></i>
-                <h2 data-tr="Profilim" data-en="My Profile">Profilim</h2>
-                <p style="font-size: 14px; opacity: 0.8;" data-tr="Bilgilerinizi buradan yönetebilirsiniz." data-en="You can manage your information here.">Bilgilerinizi buradan yönetebilirsiniz.</p>
-            </div>
-            <div class="modal-body-padding" style="padding:40px;">
-                <form id="profile-form">
-                    <div style="display: grid; grid-template-columns: 1fr; gap: 20px;">
-                        <div class="profile-field-item">
-                            <label style="display:block; margin-bottom:5px; font-size:11px; font-weight:800; color:var(--primary);"><i class="fas fa-id-card"></i> <span data-tr="Ad Soyad" data-en="Full Name">Ad Soyad</span></label>
-                            <input type="text" id="user-name" placeholder="Örn: Doğan Aydın" required style="width:100%; padding:10px; border:1px solid #eee; border-radius:8px;">
-                        </div>
-                        <div class="profile-field-item">
-                            <label style="display:block; margin-bottom:5px; font-size:11px; font-weight:800; color:var(--primary);"><i class="fas fa-phone-alt"></i> <span data-tr="Telefon" data-en="Phone">Telefon</span></label>
-                            <input type="tel" id="user-phone" placeholder="05XX XXX XX XX" required style="width:100%; padding:10px; border:1px solid #eee; border-radius:8px;">
-                        </div>
-                        <div class="profile-field-item">
-                            <label style="display:block; margin-bottom:5px; font-size:11px; font-weight:800; color:var(--primary);"><i class="fas fa-map-marker-alt"></i> <span data-tr="Teslimat Adresi" data-en="Shipping Address">Teslimat Adresi</span></label>
-                            <textarea id="user-address" rows="3" placeholder="Siparişleriniz için açık adres giriniz..." required style="width:100%; padding:10px; border:1px solid #eee; border-radius:8px;"></textarea>
-                        </div>
-                    </div>
-                    <button type="submit" class="btn-primary" style="width: 100%; margin-top: 20px; padding: 18px; border-radius:12px; border:none; background:var(--primary); color:white; font-weight:800;">
-                        <i class="fas fa-save"></i> <span data-tr="GÜNCELLE" data-en="UPDATE">GÜNCELLE</span>
-                    </button>
-                </form>
-            </div>
-        </div>
-    </div>
-
-    <footer>
-        <div class="container footer-content">
-            <div class="footer-column">
-                <a href="index.html" class="footer-logo"><i class="fas fa-cube"></i> Asmalı Ambalaj</a>
-                <p style="color: #94a3b8; line-height: 1.8; margin-bottom: 25px; font-size: 15px;" data-tr="Karton bardak üretiminde kalite ve estetiğin buluştuğu nokta. Kadın girişimci vizyonuyla geleceği şekillendiriyoruz." data-en="Where quality and aesthetics meet in paper cup production. Shaping the future with a female entrepreneur vision.">
-                    Karton bardak üretiminde kalite ve estetiğin buluştuğu nokta. Kadın girişimci vizyonuyla geleceği şekillendiriyoruz.
-                </p>
-                <div class="social-icons" style="display: flex; gap: 15px;">
-                    <a href="#" style="width: 45px; height: 45px; background: rgba(255,255,255,0.05); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; transition: 0.3s;"><i class="fab fa-instagram"></i></a>
-                    <a href="#" style="width: 45px; height: 45px; background: rgba(255,255,255,0.05); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; transition: 0.3s;"><i class="fab fa-linkedin-in"></i></a>
-                    <a href="#" style="width: 45px; height: 45px; background: rgba(255,255,255,0.05); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; transition: 0.3s;"><i class="fab fa-facebook-f"></i></a>
-                </div>
-            </div>
-            <div class="footer-column">
-                <h3 data-tr="Kurumsal" data-en="Corporate">Kurumsal</h3>
-                <ul class="footer-links">
-                    <li><a href="about.html" data-tr="Hakkımızda" data-en="About Us">Hakkımızda</a></li>
-                    <li><a href="sss.html" data-tr="Sıkça Sorulan Sorular" data-en="F.A.Q.">Sıkça Sorulan Sorular</a></li>
-                    <li><a href="admin.html" data-tr="Yönetici Paneli" data-en="Admin Panel">Yönetici Paneli</a></li>
-                </ul>
-            </div>
-            <div class="footer-column">
-                <h3 data-tr="Hizmetler" data-en="Services">Hizmetler</h3>
-                <ul class="footer-links">
-                    <li><a href="konsept-bardaklar.html" data-tr="Özel Tasarım Bardaklar" data-en="Custom Design Cups">Özel Tasarım Bardaklar</a></li>
-                    <li><a href="takip.html" data-tr="Sipariş Takibi" data-en="Order Tracking">Sipariş Takibi</a></li>
-                </ul>
-            </div>
-            <div class="footer-column">
-                <h3 data-tr="İletişim" data-en="Contact">İletişim</h3>
-                <div class="footer-contact-item">
-                    <i class="fab fa-whatsapp"></i>
-                    <span>0530 464 01 20</span>
-                </div>
-                <div class="footer-contact-item">
-                    <i class="far fa-envelope"></i>
-                    <span>0530 464 01 20</span>
-                </div>
-                <div class="footer-contact-item">
-                    <i class="fas fa-map-marker-alt"></i>
-                    <span>Bor, Niğde</span>
-                </div>
-            </div>
-        </div>
-        <div class="container footer-bottom">
-            <p data-tr="&copy; 2025 Asmalı Ambalaj. Tüm Hakları Saklıdır. Bir Kadın Girişimi Projesidir." data-en="&copy; 2025 Asmalı Ambalaj. All Rights Reserved. A Female Entrepreneurship Project.">
-                &copy; 2025 Asmalı Ambalaj. Tüm Hakları Saklıdır. Bir Kadın Girişimi Projesidir.
-            </p>
-        </div>
-    </footer>
-
-    <script>
-        const langToggle = document.getElementById('lang-toggle');
-        let currentLang = localStorage.getItem('lang') || 'tr';
-
-        function updateLanguage() {
-            document.querySelectorAll('[data-tr]').forEach(el => {
-                el.textContent = el.getAttribute('data-' + currentLang);
-            });
-            langToggle.textContent = currentLang === 'tr' ? 'EN' : 'TR';
-            document.documentElement.lang = currentLang;
-
-            if(currentLang === 'en') {
-                document.title = "About Us | Asmalı Ambalaj";
-            } else {
-                document.title = "Hakkımızda | Asmalı Ambalaj";
-            }
-        }
-
-        langToggle.addEventListener('click', (e) => {
-            e.preventDefault();
-            currentLang = currentLang === 'tr' ? 'en' : 'tr';
-            localStorage.setItem('lang', currentLang);
-            updateLanguage();
-        });
-
-        // Theme Toggle Logic
-        const themeToggle = document.getElementById('theme-toggle');
-        const currentTheme = localStorage.getItem('theme') || 'light';
-        
-        if (currentTheme === 'dark') {
-            document.documentElement.setAttribute('data-theme', 'dark');
-            themeToggle.classList.replace('fa-moon', 'fa-sun');
-        }
-
-        themeToggle.onclick = () => {
-            const theme = document.documentElement.getAttribute('data-theme');
-            if (theme === 'dark') {
-                document.documentElement.removeAttribute('data-theme');
-                localStorage.setItem('theme', 'light');
-                themeToggle.classList.replace('fa-sun', 'fa-moon');
-            } else {
-                document.documentElement.setAttribute('data-theme', 'dark');
-                localStorage.setItem('theme', 'dark');
-                themeToggle.classList.replace('fa-moon', 'fa-sun');
-            }
-        };
-
-        updateLanguage();
-        // Search logic
-        const searchInput = document.getElementById('search-input');
-        const searchBar = document.getElementById('search-bar');
-        const openSearchBtn = document.getElementById('open-search');
-        const closeSearchBtn = document.getElementById('close-search');
-
-        openSearchBtn.onclick = () => { searchBar.classList.add('active'); searchInput.focus(); };
-        closeSearchBtn.onclick = () => { searchBar.classList.remove('active'); searchInput.value = ''; };
-
-        // Profile logic
-        document.addEventListener('DOMContentLoaded', () => {
-            const pm = document.getElementById('profile-modal');
-            const opm = document.getElementById('open-profile-modal');
-            const cl = document.querySelector('.profile-close');
-            const profileForm = document.getElementById('profile-form');
-            
-            if(opm) opm.onclick = () => { pm.style.display = 'block'; };
-            if(cl) cl.onclick = () => { pm.style.display = 'none'; };
-            window.onclick = (e) => { if(e.target === pm) pm.style.display = 'none'; };
-
-            // Load saved profile
-            const savedData = JSON.parse(localStorage.getItem('moderra_user_data') || '{}');
-            if(savedData.name) document.getElementById('user-name').value = savedData.name;
-            if(savedData.phone) document.getElementById('user-phone').value = savedData.phone;
-            if(savedData.address) document.getElementById('user-address').value = savedData.address;
-
-            if(profileForm) {
-                profileForm.onsubmit = (e) => {
-                    e.preventDefault();
-                    const data = {
-                        name: document.getElementById('user-name').value,
-                        phone: document.getElementById('user-phone').value,
-                        address: document.getElementById('user-address').value
-                    };
-                    localStorage.setItem('moderra_user_data', JSON.stringify(data));
-                    alert(currentLang === 'tr' ? 'Profil güncellendi!' : 'Profile updated!');
-                    pm.style.display = 'none';
-                };
-            }
-
-            // Navbar Active Tab
-            const currentPath = window.location.pathname.split('/').pop() || 'index.html';
-            document.querySelectorAll('.nav-links a').forEach(link => {
-                if(link.getAttribute('href') === currentPath) link.classList.add('active');
-            });
-
-            // Search Logic
-            const searchIcon = document.getElementById('open-search');
-            const searchContainer = document.getElementById('search-bar');
-            const closeSearch = document.getElementById('close-search');
-            const searchInput = document.getElementById('search-input');
-
-            if(searchIcon) searchIcon.onclick = () => {
-                searchContainer.classList.add('active');
-                setTimeout(() => searchInput.focus(), 100);
-            };
-            if(closeSearch) closeSearch.onclick = () => searchContainer.classList.remove('active');
-        });
-
-        updateLanguage();
-    </script>
-    <script type="module" src="js/cart/index.js?v=20261220a"></script>
-    <script src="chatbot.js?v=20261220a"></script>
-    
-    <!-- Vercel Speed Insights -->
-    <script>
-        window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
-    </script>
-    <script defer src="/_vercel/speed-insights/script.js"></script>
-    <script src="js/site/nav-active.js?v=20261220a" defer></script>
-    <script src="js/mobile.js?v=20261220a" defer></script>
-
-<!-- Sepet (tum sayfalarda ortak) -->
+    <!-- Sepet (tum sayfalarda ortak) -->
     <div id="cart-modal" class="cart-drawer">
         <div class="cart-header">
             <h2 class="cart-header-title">
@@ -357,8 +127,85 @@
     </div>
     <div class="cart-overlay" id="cart-overlay" aria-hidden="true"></div>
 
-    <script type="module" src="js/cart/index.js?v=20261220a"></script>
-    <script src="js/site/nav-active.js?v=20261220a" defer></script>
-    <script src="js/mobile.js?v=20261220a" defer></script>
+    <!-- Profil Modalı -->
+    <div id="profile-modal" class="modal">
+        <div class="modal-content" style="max-width:550px;">
+            <div class="modal-header-banner">
+                <span class="close-btn profile-close" style="color:white;">&times;</span>
+                <i class="fas fa-user-circle" style="font-size:64px;margin-bottom:15px;"></i>
+                <h2>Profilim</h2>
+                <p style="font-size:14px;opacity:.8;">Bilgilerinizi buradan yönetebilirsiniz.</p>
+            </div>
+            <div class="modal-body-padding">
+                <form id="profile-form">
+                    <div style="display:grid;gap:20px;">
+                        <div class="profile-field-item">
+                            <label><i class="fas fa-id-card"></i> Ad Soyad</label>
+                            <input type="text" id="user-name" placeholder="Örn: Doğan Aydın">
+                        </div>
+                        <div class="profile-field-item">
+                            <label><i class="fas fa-phone-alt"></i> Telefon</label>
+                            <input type="tel" id="user-phone" placeholder="05XX XXX XX XX">
+                        </div>
+                        <div class="profile-field-item">
+                            <label><i class="fas fa-map-marker-alt"></i> Teslimat Adresi</label>
+                            <textarea id="user-address" rows="3" placeholder="Açık adresinizi giriniz..."></textarea>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary" style="width:100%;margin-top:10px;padding:18px;">
+                        <i class="fas fa-save"></i> KAYDET
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-column footer-brand">
+                <a href="index.html" class="footer-logo" aria-label="Asmalı Ambalaj ana sayfa"><img src="images/logo-light.svg" alt="Asmalı Ambalaj" width="170" height="80"></a>
+                <p data-tr="Niğde Bor'da üretilen karton bardak ve ambalaj. Logonuzu gönderin, bardağınızı birlikte tasarlayalım." data-en="Paper cups and packaging made in Bor, Niğde. Send us your logo and we will design your cup together.">Niğde Bor'da üretilen karton bardak ve ambalaj. Logonuzu gönderin, bardağınızı birlikte tasarlayalım.</p>
+                <div class="social-icons">
+                    <a href="https://wa.me/905304640120" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3 data-tr="Alışveriş" data-en="Shop">Alışveriş</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html#urunler" data-tr="Ürünler" data-en="Products">Ürünler</a></li>
+                    <li><a href="konsept-bardaklar.html" data-tr="Özel tasarım bardaklar" data-en="Custom design cups">Özel tasarım bardaklar</a></li>
+                    <li><a href="takip.html" data-tr="Sipariş takibi" data-en="Order tracking">Sipariş takibi</a></li>
+                    <li><a href="sss.html" data-tr="Sıkça sorulan sorular" data-en="F.A.Q.">Sıkça sorulan sorular</a></li>
+                    <li><a href="about.html" data-tr="Hakkımızda" data-en="About us">Hakkımızda</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Bilgilendirme</h3>
+                <ul class="footer-links">
+                    <li><a href="mesafeli-satis.html">Mesafeli satış sözleşmesi</a></li>
+                    <li><a href="iptal-iade.html">İptal ve iade</a></li>
+                    <li><a href="kvkk.html">KVKK aydınlatma metni</a></li>
+                    <li><a href="gizlilik.html">Gizlilik ve çerezler</a></li>
+                    <li><a href="iletisim.html">İletişim ve işlem rehberi</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3 data-tr="İletişim" data-en="Contact">İletişim</h3>
+                <a class="footer-contact-item" href="tel:+905304640120"><i class="fas fa-phone"></i><span>0530 464 01 20</span></a>
+                
+                <div class="footer-contact-item"><i class="fas fa-map-marker-alt"></i><span>Acıgöl, 187. Sk. Sanayi Sitesi No:54, 51700 Bor/Niğde</span></div>
+            </div>
+        </div>
+        <div class="container footer-bottom"><p>&copy; 2026 Asmalı Ambalaj Ltd. Şti.</p></div>
+    </footer>
+
+
+    <script type="module" src="js/cart/index.js?v=20261231a"></script>
+    <script src="js/site/common.js?v=20261231a" defer></script>
+    <script src="js/site/nav-active.js?v=20261231a" defer></script>
+    <script src="js/mobile.js?v=20261231a" defer></script>
+    <script src="chatbot.js?v=20261231a" defer></script>
 </body>
 </html>

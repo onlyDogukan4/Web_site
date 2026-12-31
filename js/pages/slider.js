@@ -23,7 +23,7 @@ export function initSlider() {
     function bars() {
         let nav = root.querySelector('.slider-nav');
         if (!nav) { nav = document.createElement('div'); nav.className = 'slider-nav'; root.appendChild(nav); }
-        nav.innerHTML = Array.from({ length: n }, () => '<div class="slider-dot"><i></i></div>').join('');
+        nav.innerHTML = Array.from({ length: n }, (_, i) => `<button type="button" class="slider-dot" aria-label="${i + 1}. slayt"><i></i></button>`).join('');
         nav.querySelectorAll('.slider-dot').forEach((d, i) => d.addEventListener('click', () => go(i)));
     }
     function go(i) {
@@ -32,10 +32,10 @@ export function initSlider() {
         root.querySelectorAll('.slider-dot').forEach((d, k) => {
             d.classList.toggle('done', k < cur); d.classList.toggle('active', k === cur);
             const bar = d.querySelector('i');
-            if (bar) { bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = k === cur ? 'storyfill 6s linear forwards' : 'none'; }
+            if (bar) { bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = k === cur ? 'storyfill 8s linear forwards' : 'none'; }
         });
         clearTimeout(timer);
-        if (n > 1) timer = setTimeout(() => go(cur + 1), 6000);
+        if (n > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setTimeout(() => go(cur + 1), 8000);
     }
     let x0 = null;
     root.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });

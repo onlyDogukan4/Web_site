@@ -2,8 +2,8 @@ import { unitPrice } from '../../lib/pricing.js';
 
 // source of truth
 if (typeof window !== 'undefined') {
-    if (!window.moderraCart) {
-        window.moderraCart = (JSON.parse(localStorage.getItem('cart') || '[]')).map((item) => ({
+    if (!window.asmaliCart) {
+        window.asmaliCart = (JSON.parse(localStorage.getItem('cart') || '[]')).map((item) => ({
             ...item,
             price: isNaN(parseFloat(item.price)) || parseFloat(item.price) <= 0 ? 15.0 : parseFloat(item.price),
         }));
@@ -12,23 +12,23 @@ if (typeof window !== 'undefined') {
 
 export function getCart() {
     if (typeof window !== 'undefined') {
-        return window.moderraCart;
+        return window.asmaliCart;
     }
     // Fallback for Node/Vitest tests
-    if (!global.moderraCart) {
-        global.moderraCart = (JSON.parse(localStorage.getItem('cart') || '[]')).map((item) => ({
+    if (!global.asmaliCart) {
+        global.asmaliCart = (JSON.parse(localStorage.getItem('cart') || '[]')).map((item) => ({
             ...item,
             price: isNaN(parseFloat(item.price)) || parseFloat(item.price) <= 0 ? 15.0 : parseFloat(item.price),
         }));
     }
-    return global.moderraCart;
+    return global.asmaliCart;
 }
 
 export function setCart(next) {
     if (typeof window !== 'undefined') {
-        window.moderraCart = next;
+        window.asmaliCart = next;
     } else {
-        global.moderraCart = next;
+        global.asmaliCart = next;
     }
     saveCart();
 }
@@ -41,7 +41,7 @@ export function saveCart() {
 }
 export function getSettings() {
     try {
-        const s = localStorage.getItem('moderra_settings') || localStorage.getItem('settings');
+        const s = localStorage.getItem('asmali_settings') || localStorage.getItem('settings');
         if (s) return JSON.parse(s);
     } catch (e) {}
     return { minOrder: 500, freeShipping: 1000 };
@@ -51,14 +51,14 @@ export async function fetchSettingsFromServer() {
         const res = await fetch('/api/settings?t=' + Date.now());
         if (res.ok) {
             const data = await res.json();
-            localStorage.setItem('moderra_settings', JSON.stringify(data));
+            localStorage.setItem('asmali_settings', JSON.stringify(data));
             if (typeof updateCartDisplay === 'function') updateCartDisplay();
         }
     } catch (e) { console.warn('Ayarlar sunucudan alınamadı:', e); }
 }
 /** Katalog (ürün + kampanya) yüklüyse sepet birim fiyatlarını sunucuyla aynı kuralla yeniden hesaplar. */
 export function repriceFromCatalog() {
-    const cat = typeof window !== 'undefined' && window.moderraCatalog;
+    const cat = typeof window !== 'undefined' && window.asmaliCatalog;
     if (!cat || !Array.isArray(cat.products)) return;
     getCart().forEach((item) => {
         if (item.isConcept || item.isPackage) return;

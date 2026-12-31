@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <!-- @set title İletişim ve İşlem Rehberi | Asmalı Ambalaj -->
+    <!-- @set description İletişim ve İşlem Rehberi: Şirket bilgilerimiz ve siparişin nasıl işlediği. -->
+    <!-- @include partials/site/head.html -->
+</head>
+<body>
+    <!-- @include partials/site/navbar.html -->
+    <!-- @include partials/site/search-overlay.html -->
+
+    <header class="page-header-premium"><div class="container"><h1>İletişim ve İşlem Rehberi</h1><p>Şirket bilgilerimiz ve siparişin nasıl işlediği</p></div></header>
+    <main class="page-main"><article class="container narrow legal">
+<h2>İletişim</h2>
+<!-- @include partials/site/sirket.html -->
+<p><a class="btn" href="https://wa.me/{{whatsapp}}" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp'tan yazın</a></p>
+<h2>İşlem rehberi</h2>
+<ol><li><b>Ürünü seçin.</b> Ürünü veya özel tasarımı sepete ekleyin.</li>
+<li><b>Bilgilerinizi girin.</b> Ad soyad, telefon ve teslimat adresinizi yazın.</li>
+<li><b>Sepeti kontrol edin.</b> Ürün, adet, kargo ve ödenecek toplam sepette görünür. Hatalı adedi değiştirebilir, ürünü çıkarabilirsiniz.</li>
+<li><b>Siparişi onaylayın.</b> Ön bilgilendirmeyi ve sözleşmeyi onayladıktan sonra siparişi gönderin. Size ASM ile başlayan bir sipariş numarası verilir.</li>
+<li><b>Takip edin.</b> Durumu <a href="takip.html">Sipariş Takibi</a> sayfasından izleyin.</li></ol>
+<p>Sipariş kaydınız elektronik ortamda saklanır. Sipariş numaranızla durumuna ulaşabilir, sözleşmenin bir örneğini bizden isteyebilirsiniz.</p>
+<h2>Uyuşmazlık</h2>
+<p>Şikayetinizi önce bize iletin. Tüketiciler ayrıca parasal sınırlara göre tüketici hakem heyetine veya tüketici mahkemesine başvurabilir.</p>
+    </article></main>
+
+    <!-- @include partials/site/cart-shell.html -->
+    <!-- @include partials/index/profile-modal.html -->
+    <!-- @include partials/site/footer.html -->
+
+    <script type="module" src="js/cart/index.js?v={{version}}"></script>
+    <script src="js/site/common.js?v={{version}}" defer></script>
+    <script src="js/site/nav-active.js?v={{version}}" defer></script>
+    <script src="js/mobile.js?v={{version}}" defer></script>
+    <script src="chatbot.js?v={{version}}" defer></script>
+</body>
+</html>

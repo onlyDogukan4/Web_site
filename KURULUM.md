@@ -3,9 +3,10 @@
 ## 1. Vercel → Settings → Environment Variables
 | Ad | Değer |
 |---|---|
-| `MONGODB_URI` | Atlas bağlantı adresi. **Atlas → Network Access → `0.0.0.0/0` izni şart** (Vercel sabit IP kullanmaz). Eksikse API'ler boş/sahte veri döner. |
+| `KV_REST_API_URL`, `KV_REST_API_TOKEN` | Upstash Redis bağlantısı (Vercel entegrasyonu ekler). Varsa MongoDB kullanılmaz. |
+| `MONGODB_URI` | (İsteğe bağlı, yalnızca Upstash yoksa) Atlas bağlantı adresi. **Atlas → Network Access → `0.0.0.0/0` izni şart** (Vercel sabit IP kullanmaz). Eksikse API'ler boş/sahte veri döner. |
 | `ADMIN_PASSWORD` | Güçlü yeni şifre (panel + mobil uygulama) |
-| `NTFY_TOPIC` | Tahmin edilemez ad, örn. `moderra-k7x2q9m4vz81` |
+| `NTFY_TOPIC` | Tahmin edilemez ad, örn. `asmali-k7x2q9m4vz81` |
 | `WEBHOOK_SECRET` | Uzun rastgele metin |
 | `PAYTR_*`, `SITE_URL`, `GROQ_*` | (mevcut) |
 
@@ -25,3 +26,6 @@ Panel/uygulamada her değişiklik **taslak** olur → **Önizle** → **YAYINLA*
 
 ## 5. Mobil uygulama
 `https://SITENIZ/app` → tarayıcı menüsü → "Ana ekrana ekle". (APK: `downloads/` klasörüne bkz.)
+
+## Şirket bilgileri
+`site.config.json` dosyasını düzenleyin (unvan, MERSİS, e-posta, Instagram...). Boş alanlar sitede görünmez. Yayında sayfalar otomatik yeniden üretilir.

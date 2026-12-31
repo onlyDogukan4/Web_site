@@ -1,10 +1,10 @@
 // Önizleme modu: admin panelinden "Önizle" ile açılınca taslak veriyi gösterir (müşteriler görmez).
 (function () {
     var q = new URLSearchParams(location.search);
-    if (q.get('preview') === '1') sessionStorage.setItem('moderra_preview', '1');
-    if (q.get('preview') === '0') sessionStorage.removeItem('moderra_preview');
+    if (q.get('preview') === '1') sessionStorage.setItem('asmali_preview', '1');
+    if (q.get('preview') === '0') sessionStorage.removeItem('asmali_preview');
     var tok = sessionStorage.getItem('adm_token');
-    if (!sessionStorage.getItem('moderra_preview') || !tok) return;
+    if (!sessionStorage.getItem('asmali_preview') || !tok) return;
     var DRAFTS = /^\/api\/(products|campaigns|packages|concepts|settings|slides|references)(\?|$)/;
     var _f = window.fetch.bind(window);
     window.fetch = function (u, o) {

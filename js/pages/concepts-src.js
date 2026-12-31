@@ -1,11 +1,11 @@
 import { initReferences } from './references.js';
 const root = document.documentElement;
 let concepts = [];
-const itemsPerPage = 2;
+const itemsPerPage = 6;
 let currentPage = 1;
 let currentLang = localStorage.getItem('lang') || 'tr';
 
-const getCart = () => window.moderraCart || [];
+const getCart = () => window.asmaliCart || [];
 
 async function initConcepts() {
     try {
@@ -36,7 +36,9 @@ function renderConceptSections() {
         section.className = 'concept-section';
         section.id = c.id;
         section.dataset.color = c.theme_color;
+        section.style.setProperty('--theme-color', c.theme_color || '#b3261e');
         section.dataset.bg = c.bg_color;
+        section.dataset.text = c.text_color || '#1e293b';
 
         const isEn = localStorage.getItem('lang') === 'en';
         const name = isEn ? (c.name_en || c.name) : c.name;
@@ -49,11 +51,11 @@ function renderConceptSections() {
                 <div class="concept-visual">
                     <div class="cup-preview">
                         <img src="${c.base_image}" alt="${name}" class="dynamic-cup">
-                        ${c.label_text ? `<div class="modern-cup-label" style="background:${c.theme_color}; color:white;">${c.label_text}</div>` : ''}
+                        ${c.label_text ? `<div class="modern-cup-label" style="background:${c.theme_color};">${c.label_text}</div>` : ''}
                     </div>
                 </div>
                 <div class="concept-details">
-                    <h1 style="color:var(--theme-color)">${name}</h1>
+                    <h2>${name}</h2>
                     <p>${desc}</p>
                     
                     <div class="customize-group">
@@ -113,7 +115,7 @@ function renderConceptSections() {
                         <div id="price-display-${c.id}" style="font-size:32px; font-weight:900; color:var(--theme-color); margin-bottom:15px;">₺15,00</div>
 
                         <button onclick="addToCartConcept('${c.id}')" id="add-btn-${c.id}" class="order-btn" style="background:var(--theme-color); color:white; border:none; width:100%; border-radius:15px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:10px; font-weight:800; padding:18px; margin-top:10px;">
-                            <i class="fas fa-crown"></i><span data-tr="PREMIUM SEPETE EKLE" data-en="ADD PREMIUM TO CART">PREMIUM SEPETE EKLE</span>
+                            <i class="fas fa-crown"></i><span data-tr="SEPETE EKLE" data-en="ADD TO CART">SEPETE EKLE</span>
                         </button>
                     </div>
                 </div>
@@ -127,7 +129,7 @@ function renderConceptSections() {
 
     renderPagination(totalPages);
     setupObserver();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    
 }
 
 function renderPagination(totalPages) {
@@ -149,6 +151,7 @@ function renderPagination(totalPages) {
 function changePage(page) {
     currentPage = page;
     renderConceptSections();
+    document.getElementById('concepts-wrapper').scrollIntoView({ behavior: 'smooth' });
 }
 
 function updateCupVisual(conceptId) {
@@ -280,7 +283,7 @@ function updateConceptPrice(conceptId) {
         } else {
             addBtn.disabled = false;
             addBtn.style.opacity = "1";
-            addBtn.innerHTML = `<i class="fas fa-crown"></i> ${localStorage.getItem('lang') === 'en' ? 'ADD PREMIUM TO CART' : 'PREMIUM SEPETE EKLE'}`;
+            addBtn.innerHTML = `<i class="fas fa-crown"></i> ${localStorage.getItem('lang') === 'en' ? 'ADD TO CART' : 'SEPETE EKLE'}`;
         }
     }
 }
@@ -299,10 +302,6 @@ function setupObserver() {
 
     document.querySelectorAll('.concept-section').forEach(s => observer.observe(s));
 
-    const currentPath = window.location.pathname.split('/').pop() || 'index.html';
-    document.querySelectorAll('.nav-links a').forEach(link => {
-         if(link.getAttribute('href') === currentPath) link.classList.add('active');
-    });
 }
 
 function handleLogoUpload(input, conceptId) {
@@ -403,7 +402,7 @@ async function triggerCartAI() {
     const textEl = document.getElementById('mr-karton-ai-text');
     if (!textEl) return;
     let freeShip = 1000;
-    try { freeShip = JSON.parse(localStorage.getItem('settings'))?.freeShipping || 1000; } catch(e){}
+    try { freeShip = JSON.parse(localStorage.getItem('asmali_settings'))?.freeShipping || 1000; } catch(e){}
     const total = cart.reduce((s, i) => s + (parseFloat(i.price) * i.quantity), 0);
     const prompt = `Sepet: ${cart.map(i => `${i.quantity}x ${i.name}${i.isConcept ? ' (VIP konsept)' : ''}`).join(', ')}. Toplam: ${total} TL. Ücretsiz kargo limiti ${freeShip} TL.`;
     try {
@@ -432,7 +431,7 @@ document.addEventListener('DOMContentLoaded', () => {
     
     function syncConceptCartPrices() {
         let changed = false;
-        let cartList = window.moderraCart || [];
+        let cartList = window.asmaliCart || [];
         cartList = cartList.map(item => {
             if (!item.isConcept || !item.conceptId || !item.variantKey) return item;
             const concept = concepts.find(c => String(c.id) === item.conceptId);
@@ -450,7 +449,7 @@ document.addEventListener('DOMContentLoaded', () => {
             return item;
         });
         if (changed) {
-            window.moderraCart = cartList;
+            window.asmaliCart = cartList;
             localStorage.setItem('cart', JSON.stringify(cartList));
             window.updateCartDisplay();
         }
@@ -482,7 +481,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if(cl) cl.onclick = () => { pm.style.display = 'none'; };
     window.onclick = (e) => { if(e.target === pm) pm.style.display = 'none'; };
 
-    const savedData = JSON.parse(localStorage.getItem('moderra_user_data') || '{}');
+    const savedData = JSON.parse(localStorage.getItem('asmali_user_data') || '{}');
     if(savedData.name) document.getElementById('user-name').value = savedData.name;
     if(savedData.phone) document.getElementById('user-phone').value = savedData.phone;
     if(savedData.address) document.getElementById('user-address').value = savedData.address;
@@ -495,8 +494,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 phone: document.getElementById('user-phone').value,
                 address: document.getElementById('user-address').value
             };
-            localStorage.setItem('moderra_user_data', JSON.stringify(data));
-            alert(currentLang === 'tr' ? 'Profil güncellendi!' : 'Profile updated!');
+            localStorage.setItem('asmali_user_data', JSON.stringify(data));
+            
             pm.style.display = 'none';
         };
     }
@@ -533,10 +532,6 @@ document.addEventListener('DOMContentLoaded', () => {
         };
     }
 
-    const currentPath = window.location.pathname.split('/').pop() || 'index.html';
-    document.querySelectorAll('.nav-links a').forEach(link => {
-        if(link.getAttribute('href') === currentPath) link.classList.add('active');
-    });
     
     const searchIcon = document.getElementById('open-search');
     const searchContainer = document.querySelector('.search-container');

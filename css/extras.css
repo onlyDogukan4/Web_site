@@ -30,13 +30,13 @@
 
 /* === Sepet öneri kartları === */
 .upsell { margin: 0 0 12px; }
-.upsell-title { font-size: 11px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: #6366f1; margin-bottom: 8px; }
+.upsell-title { font-size: 11px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: #b3261e; margin-bottom: 8px; }
 .upsell-row { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; scroll-snap-type: x mandatory; }
 .upsell-card { flex: 0 0 150px; scroll-snap-align: start; border: 1px solid #e2e8f0; border-radius: 14px; padding: 10px; background: #fff; display: flex; flex-direction: column; gap: 4px; }
 .upsell-card img { width: 100%; height: 70px; object-fit: contain; }
 .upsell-card b { font-size: 12px; line-height: 1.25; max-height: 30px; overflow: hidden; }
 .upsell-card small { font-size: 11px; color: #64748b; min-height: 28px; }
-.upsell-card button { border: 0; border-radius: 10px; background: #6366f1; color: #fff; font-weight: 800; padding: 8px; cursor: pointer; }
+.upsell-card button { border: 0; border-radius: 10px; background: #b3261e; color: #fff; font-weight: 800; padding: 8px; cursor: pointer; }
 
 
 /* === Referans / konsept vitrini (masonry + lightbox) === */
@@ -67,13 +67,13 @@
 
 
 /* === Konsept koleksiyonu vitrin şeridi === */
-.col-hero { display: grid; grid-template-columns: 1fr 1.1fr; gap: 36px; align-items: center; margin: 28px auto 34px; padding: 34px; border-radius: 28px; background: linear-gradient(135deg, #eef2ff, #fdf4ff 60%, #fff7ed); border: 1px solid rgba(99,102,241,.15); }
-[data-theme="dark"] .col-hero { background: linear-gradient(135deg, #1e1b4b, #2a1a3f); border-color: rgba(255,255,255,.08); }
+.col-hero { display: grid; grid-template-columns: 1fr 1.1fr; gap: 36px; align-items: center; margin: 28px auto 34px; padding: 34px; border-radius: 28px; background: linear-gradient(135deg, #fbeceb, #fdf4ff 60%, #fff7ed); border: 1px solid rgba(179,38,30,.15); }
+[data-theme="dark"] .col-hero { background: linear-gradient(135deg, #8c1d17, #8c1d17); border-color: rgba(255,255,255,.08); }
 .col-copy h1 { font-size: clamp(28px, 4.2vw, 44px); line-height: 1.12; margin: 6px 0 12px; letter-spacing: -.5px; }
-.col-copy h1 em { font-style: normal; background: linear-gradient(135deg,#6366f1,#d4af37); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.col-copy h1 em { font-style: normal; background: linear-gradient(135deg,#b3261e,#d4af37); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .col-copy p { color: #64748b; line-height: 1.65; margin: 0 0 18px; }
 .col-perks { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; }
-.col-perks li { font-size: 13.5px; font-weight: 600; display: flex; gap: 8px; align-items: center; } .col-perks i { color: #6366f1; width: 18px; }
+.col-perks li { font-size: 13.5px; font-weight: 600; display: flex; gap: 8px; align-items: center; } .col-perks i { color: #b3261e; width: 18px; }
 .col-tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
 .col-tile { position: relative; display: block; aspect-ratio: 4/5; border-radius: 22px; overflow: hidden; background: color-mix(in srgb, var(--c) 18%, #fff); box-shadow: 0 12px 30px rgba(15,23,42,.12); text-decoration: none; transition: transform .35s cubic-bezier(.2,.7,.2,1); }
 .col-tile.t1, .col-tile.t3 { transform: translateY(18px); }

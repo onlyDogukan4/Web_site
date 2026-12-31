@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <!-- @set title İptal ve İade | Asmalı Ambalaj -->
+    <!-- @set description İptal ve İade: Hangi ürünü, ne kadar sürede iade edebilirsiniz. -->
+    <!-- @include partials/site/head.html -->
+</head>
+<body>
+    <!-- @include partials/site/navbar.html -->
+    <!-- @include partials/site/search-overlay.html -->
+
+    <header class="page-header-premium"><div class="container"><h1>İptal ve İade</h1><p>Hangi ürünü, ne kadar sürede iade edebilirsiniz</p></div></header>
+    <main class="page-main"><article class="container narrow legal">
+<h2>Standart ürünler</h2>
+<p>Tüketici olarak, ürünü teslim aldığınız günden itibaren <b>14 gün</b> içinde gerekçe göstermeden ve cezai şart ödemeden cayabilirsiniz. Teslimden önce de iptal edebilirsiniz.</p>
+<h2>Size özel üretilen ürünler</h2>
+<p>Logonuz, isminiz veya tasarımınızla basılan bardaklar gibi isteğinize göre hazırlanan ürünlerde <b>cayma hakkı yoktur</b>. Bu ürünlerde baskıya geçmeden önce onayınızı alırız.</p>
+<h2>Nasıl iade edilir?</h2>
+<ol><li>Cayma bildiriminizi sipariş numaranızla birlikte <a href="https://wa.me/{{whatsapp}}" target="_blank" rel="noopener">WhatsApp hattımıza</a>{{#eposta}} veya {{eposta}} adresine{{/eposta}} yazılı olarak iletin.</li>
+<li>Bildirimden sonra 14 gün içinde ürünü geri gönderin. {{#iadeKargo}}Anlaşmalı iade kargomuz {{iadeKargo}}.{{/iadeKargo}} Size bildirdiğimiz kargoyla yapılan iadede ücret almayız.</li>
+<li>Ürünü bu kargoya vermenizden itibaren 14 gün içinde, teslimat ücreti dahil ödediğiniz tutarı ödeme yönteminize uygun olarak iade ederiz. Başka bir kargo kullanırsanız süre, ürün bize ulaşınca başlar.</li></ol>
+<h2>Hasarlı veya hatalı ürün</h2>
+<p>Kargoyu teslim alırken paketi kontrol edin, hasar varsa tutanak tutturun ve fotoğrafını bize gönderin. Ayıplı üründe kanundan doğan haklarınız, özel üretim ürünler için de geçerlidir.</p>
+    </article></main>
+
+    <!-- @include partials/site/cart-shell.html -->
+    <!-- @include partials/index/profile-modal.html -->
+    <!-- @include partials/site/footer.html -->
+
+    <script type="module" src="js/cart/index.js?v={{version}}"></script>
+    <script src="js/site/common.js?v={{version}}" defer></script>
+    <script src="js/site/nav-active.js?v={{version}}" defer></script>
+    <script src="js/mobile.js?v={{version}}" defer></script>
+    <script src="chatbot.js?v={{version}}" defer></script>
+</body>
+</html>

@@ -11,7 +11,7 @@
     width: 65px;
     height: 65px;
     border-radius: 50%;
-    background: var(--primary, #6366f1);
+    background: var(--primary, #b3261e);
     color: white;
     display: flex;
     align-items: center;
@@ -64,7 +64,7 @@
 
 .chatbot-header {
     padding: 25px;
-    background: linear-gradient(135deg, var(--primary, #6366f1), #a855f7);
+    background: linear-gradient(135deg, var(--primary, #b3261e), #d0463a);
     color: white;
     display: flex;
     align-items: center;
@@ -136,7 +136,7 @@
 }
 
 .message.user {
-    background: var(--primary, #6366f1);
+    background: var(--primary, #b3261e);
     color: white;
     align-self: flex-end;
     border-bottom-right-radius: 4px;

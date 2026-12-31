@@ -24,6 +24,8 @@ const routes = {
     '/api/packages': { mod: () => import('../api/data.js'), query: { resource: 'packages' } },
     '/api/concepts': { mod: () => import('../api/data.js'), query: { resource: 'concepts' } },
     '/api/campaigns': { mod: () => import('../api/data.js'), query: { resource: 'campaigns' } },
+    '/api/slides': { mod: () => import('../api/data.js'), query: { resource: 'slides' } },
+    '/api/references': { mod: () => import('../api/data.js'), query: { resource: 'references' } },
     '/api/settings': { mod: () => import('../api/data.js'), query: { resource: 'settings' } },
     '/api/orders': { mod: () => import('../api/data.js'), query: { resource: 'orders' } },
     '/api/paytr-token': { mod: () => import('../api/paytr.js'), query: { action: 'token' } },
@@ -44,6 +46,8 @@ const MIME = {
     '.jpg': 'image/jpeg',
     '.svg': 'image/svg+xml',
     '.ico': 'image/x-icon',
+    '.woff2': 'font/woff2',
+    '.jpeg': 'image/jpeg',
 };
 
 function parseBody(req) {
@@ -100,7 +104,7 @@ function createVercelRes(nodeRes) {
 }
 
 function serveStatic(urlPath, nodeRes) {
-    let filePath = path.join(ROOT, urlPath === '/' ? 'index.html' : urlPath);
+    let filePath = path.join(ROOT, urlPath === '/' ? 'index.html' : decodeURIComponent(urlPath));
     if (!filePath.startsWith(ROOT)) {
         nodeRes.statusCode = 403;
         nodeRes.end('Forbidden');

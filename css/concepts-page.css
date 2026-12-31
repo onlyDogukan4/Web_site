@@ -1,10 +1,9 @@
 :root {
-    --theme-color: #6366f1;
-    --theme-bg: #fff;
+    --theme-color: #b3261e;
+    --theme-bg: transparent;
     --theme-text: #1e293b;
-    --danger: #ef4444;
-    --success: #10b981;
-    --primary: #6366f1;
+    --danger: #dc2626;
+    --success: #15803d;
 }
 
 /* Modernized Search Bar from Index */

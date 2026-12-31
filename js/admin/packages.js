@@ -43,7 +43,7 @@ export function handlePackageSave() {
 export function resetConModal() {
     document.querySelectorAll('#concept-modal input[type="text"], #concept-modal input[type="number"]').forEach(e=>e.value='');
     document.querySelectorAll('#concept-modal textarea').forEach(e=>e.value='');
-    document.getElementById('con-color').value = '#6366f1';
+    document.getElementById('con-color').value = '#b3261e';
     document.getElementById('con-bg').value = '#f0f4ff';
     document.getElementById('con-published').checked = true;
     document.getElementById('con-preview').style.display='none';

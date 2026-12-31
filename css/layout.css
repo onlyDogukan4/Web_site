@@ -128,7 +128,7 @@ body.cart-open .cart-overlay {
 }
 
 #checkout-options button:last-child {
-    background: linear-gradient(135deg, #6366f1, #4f46e5) !important;
+    background: linear-gradient(135deg, #b3261e, #b3261e) !important;
 }
 
 #whatsapp-checkout {
@@ -136,7 +136,7 @@ body.cart-open .cart-overlay {
 }
 
 .cart-item-highlight {
-    outline: 3px solid var(--primary, #6366f1);
+    outline: 3px solid var(--primary, #b3261e);
     outline-offset: 4px;
     border-radius: 16px;
     transition: outline 0.25s ease;

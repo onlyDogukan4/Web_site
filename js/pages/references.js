@@ -57,7 +57,7 @@ async function renderCollection({ before }) {
         <p>Düğünden doğum gününe, yılbaşından kurumsal etkinliklere — logonuz ve tasarımınızla kişiye özel baskılı karton bardaklar.</p>
         <ul class="col-perks"><li><i class="fas fa-palette"></i> Size özel baskı</li><li><i class="fas fa-shield-heart"></i> Gıdaya uygun karton</li><li><i class="fas fa-eye"></i> Üretim öncesi kontrol</li><li><i class="fab fa-whatsapp"></i> WhatsApp tasarım desteği</li></ul></div>
         <div class="col-tiles">${list.slice(0, 4).map((c, i) => `
-            <a class="col-tile t${i}" href="#cat-${esc(c.id)}" style="--c:${esc(c.theme_color || '#6366f1')}">
+            <a class="col-tile t${i}" href="#cat-${esc(c.id)}" style="--c:${esc(c.theme_color || '#b3261e')}">
                 <img src="${esc(c.base_image)}" alt="${esc(c.name)}" loading="${i < 2 ? 'eager' : 'lazy'}" decoding="async">
                 <span><b>${esc(c.name)}</b><small>${c.price ? '₺' + esc(c.price) + "'den başlayan" : 'Özel fiyat'}</small></span></a>`).join('')}</div>`;
     const anchor = document.querySelector(before);

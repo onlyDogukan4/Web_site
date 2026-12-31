@@ -151,7 +151,7 @@
 .premium-card:hover {
     transform: translateY(-15px);
     border-color: var(--primary);
-    box-shadow: 0 25px 60px rgba(78, 84, 200, 0.1);
+    box-shadow: 0 25px 60px rgba(179,38,30, 0.1);
 }
 
 .premium-card:hover::before {

@@ -84,17 +84,17 @@
     background-image: linear-gradient(var(--bg-card), var(--bg-card)), var(--primary-gradient);
     background-origin: border-box;
     background-clip: content-box, border-box;
-    box-shadow: 0 0 20px rgba(99, 102, 241, 0.2);
+    box-shadow: 0 0 20px rgba(179,38,30, 0.2);
     animation: glowPulse 3s infinite alternate;
 }
 
 @keyframes glowPulse {
     from {
-        box-shadow: 0 0 15px rgba(99, 102, 241, 0.2);
+        box-shadow: 0 0 15px rgba(179,38,30, 0.2);
     }
 
     to {
-        box-shadow: 0 0 30px rgba(99, 102, 241, 0.4);
+        box-shadow: 0 0 30px rgba(179,38,30, 0.4);
     }
 }
 

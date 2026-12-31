@@ -12,7 +12,7 @@ let products = null, campaigns = [];
 
 async function ensureData() {
     if (products) return;
-    const cat = window.moderraCatalog;
+    const cat = window.asmaliCatalog;
     if (cat && Array.isArray(cat.products)) { products = cat.products; campaigns = cat.campaigns || []; return; }
     try { const [p, c] = await Promise.all([fetch('/api/products'), fetch('/api/campaigns')]); products = p.ok ? await p.json() : []; campaigns = c.ok ? await c.json() : []; } catch { products = []; }
 }
@@ -27,7 +27,6 @@ function suggestions(total, freeShipping) {
         const fit = products.filter((p) => !inCart.has(String(p.id)) && !used.has(p.id) && p.status !== 'oos').sort((a, b) => Math.abs(a.price - gap) - Math.abs(b.price - gap))[0];
         push(fit, `Kargo bedava için ₺${Math.ceil(gap).toLocaleString('tr-TR')} kaldı 🚚`);
     }
-    products.filter((p) => parseFloat(p.rating) >= 4.8).forEach((p) => push(p, 'Çok beğenilen ⭐'));
     return out.slice(0, 4);
 }
 export async function renderUpsell() {

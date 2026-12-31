@@ -121,6 +121,47 @@
                     "value": "strict-origin-when-cross-origin"
                 }
             ]
+        },
+        {
+            "source": "/(admin|app)",
+            "headers": [
+                {
+                    "key": "X-Robots-Tag",
+                    "value": "noindex, nofollow"
+                }
+            ]
+        }
+    ],
+    "redirects": [
+        {
+            "source": "/yilbasi",
+            "destination": "/konsept-bardaklar",
+            "permanent": false
+        },
+        {
+            "source": "/bayram",
+            "destination": "/konsept-bardaklar",
+            "permanent": false
+        },
+        {
+            "source": "/dugun",
+            "destination": "/konsept-bardaklar",
+            "permanent": false
+        },
+        {
+            "source": "/toplanti",
+            "destination": "/konsept-bardaklar",
+            "permanent": false
+        },
+        {
+            "source": "/dogum-gunu",
+            "destination": "/konsept-bardaklar",
+            "permanent": false
+        },
+        {
+            "source": "/fuar",
+            "destination": "/konsept-bardaklar",
+            "permanent": false
         }
     ]
 }

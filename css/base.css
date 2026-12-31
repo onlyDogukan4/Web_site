@@ -8,42 +8,55 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 :root {
-    --primary: #4e54c8;
-    --primary-gradient: linear-gradient(135deg, #4e54c8, #8f94fb);
-    --secondary: #2c3e50;
-    --light: #f8fafc;
-    --dark: #0f172a;
-    --gray: #64748b;
-    --border: #e2e8f0;
-    --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-    --glass-bg: rgba(255, 255, 255, 0.95);
-    --bg-body: linear-gradient(to bottom, #f3f4f6, #e5e7eb);
+    --primary: #b3261e;            /* logo kırmızısı */
+    --primary-dark: #8c1d17;
+    --primary-gradient: #b3261e;
+    --leaf: #3f7330;               /* asma yaprağı */
+    --leaf-soft: #edf4e8;
+    --secondary: #22301b;
+    --light: #f6f8f4;
+    --dark: #1b2417;
+    --gray: #5c6657;
+    --border: #e0e6db;
+    --border-muted: #e0e6db;
+    --shadow: 0 6px 24px rgba(34, 48, 27, 0.08);
+    --glass-bg: rgba(255, 255, 255, 0.97);
+    --bg: #f6f8f4;
+    --bg-body: #ffffff;
+    --bg-main: #f6f8f4;
     --bg-section: #ffffff;
-    --bg-footer: #2c3e50;
+    --bg-footer: #1f2c18;
+    --bg-card: #ffffff;
     --card-bg: #ffffff;
-    --text-main: #0f172a;
-    --text-muted: #64748b;
-    --border-muted: #e2e8f0;
+    --text: #1b2417;
+    --text-main: #1b2417;
+    --text-muted: #5c6657;
 }
 
 [data-theme='dark'] {
-    --secondary: #4e54c8;
-    /* Keep primary feel for accents */
-    --light: #1e293b;
-    --dark: #f8fafc;
-    --gray: #94a3b8;
-    --border: #334155;
-    --glass-bg: rgba(15, 23, 42, 0.95);
-    --bg-body: #0a0f1e;
-    --bg-section: #0f172a;
-    --bg-footer: #050810;
-    --card-bg: #1e293b;
-    --text-main: #f1f5f9;
-    --text-muted: #94a3b8;
-    --border-muted: #334155;
+    --primary: #ef7a70;
+    --primary-dark: #f59a92;
+    --primary-gradient: #b3261e;
+    --leaf: #a9d18e;
+    --leaf-soft: #223019;
+    --secondary: #e8eee4;
+    --light: #1d2719;
+    --dark: #f3f6f0;
+    --gray: #a9b5a2;
+    --border: #34422d;
+    --border-muted: #34422d;
+    --glass-bg: rgba(18, 25, 15, 0.97);
+    --bg: #12190f;
+    --bg-body: #12190f;
+    --bg-main: #12190f;
+    --bg-section: #161f12;
+    --bg-footer: #0d130a;
+    --bg-card: #1d2719;
+    --card-bg: #1d2719;
+    --text: #edf2e9;
+    --text-main: #edf2e9;
+    --text-muted: #a9b5a2;
 }
-

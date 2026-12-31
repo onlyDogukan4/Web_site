@@ -1,3 +1,4 @@
+import { requireConsent } from './display.js';
 import {
     getSettings,
     calculatePaymentBreakdown,
@@ -29,7 +30,7 @@ function breakdownHtml(b, { compact = false } = {}) {
                 <span>${b.shipping > 0 ? 'Kargo' : 'Kargo (ücretsiz)'}</span>
                 <span>${b.shipping > 0 ? formatMoney(b.shipping) : 'Ücretsiz'}</span>
             </div>
-            <div style="display:flex;justify-content:space-between;padding-top:8px;margin-top:6px;border-top:2px solid #e2e8f0;font-weight:900;font-size:${compact ? '15px' : '17px'};color:#4338ca;">
+            <div style="display:flex;justify-content:space-between;padding-top:8px;margin-top:6px;border-top:2px solid #e2e8f0;font-weight:900;font-size:${compact ? '15px' : '17px'};color:#8c1d17;">
                 <span>Ödenecek tutar</span>
                 <span>${formatMoney(b.grandTotal)}</span>
             </div>
@@ -59,7 +60,7 @@ async function loadInstallmentPlans(amount, container, paytrToken, merchantId) {
 
         for (const plan of data.plans.slice(0, 6)) {
             html += `<div style="margin-bottom:12px;background:#fafafa;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;">
-                <div style="padding:8px 10px;background:linear-gradient(135deg,#eef2ff,#f8fafc);font-weight:800;font-size:11px;color:#4338ca;text-transform:uppercase;">${plan.label}</div>
+                <div style="padding:8px 10px;background:linear-gradient(135deg,#fbeceb,#f8fafc);font-weight:800;font-size:11px;color:#8c1d17;text-transform:uppercase;">${plan.label}</div>
                 <div style="padding:8px;display:grid;grid-template-columns:repeat(2,1fr);gap:6px;">`;
 
             for (const opt of plan.options) {
@@ -88,7 +89,7 @@ async function loadInstallmentPlans(amount, container, paytrToken, merchantId) {
             if (widget && widget.innerHTML.trim()) {
                 container.insertAdjacentHTML(
                     'beforeend',
-                    '<p style="margin:12px 0 6px;font-size:10px;font-weight:800;color:#4338ca;">PayTR resmi taksit tablosu</p><div id="paytr_taksit_tablosu_widget_wrap"></div>'
+                    '<p style="margin:12px 0 6px;font-size:10px;font-weight:800;color:#8c1d17;">PayTR resmi taksit tablosu</p><div id="paytr_taksit_tablosu_widget_wrap"></div>'
                 );
                 document.getElementById('paytr_taksit_tablosu_widget_wrap')?.appendChild(widget);
             }
@@ -98,6 +99,7 @@ async function loadInstallmentPlans(amount, container, paytrToken, merchantId) {
 }
 
 export async function payWithPayTR() {
+    if (!requireConsent()) return;
     const breakdown = calculatePaymentBreakdown();
     const { minOrder } = getSettings();
 
@@ -106,7 +108,7 @@ export async function payWithPayTR() {
         return;
     }
 
-    const userData = JSON.parse(localStorage.getItem('moderra_user_data') || '{}');
+    const userData = JSON.parse(localStorage.getItem('asmali_user_data') || '{}');
     if (!userData.name || !userData.phone || !userData.address) {
         alert('Lütfen ödeme için profil bilgilerinizi doldurun.');
         const pm = document.getElementById('profile-modal');
@@ -120,7 +122,7 @@ export async function payWithPayTR() {
             'position:fixed;inset:0;background:rgba(15,23,42,0.7);backdrop-filter:blur(8px);z-index:99998;display:flex;align-items:center;justify-content:center;padding:20px;';
         overlay.innerHTML = `
             <div style="background:white;border-radius:24px;padding:0;max-width:520px;width:100%;max-height:90vh;overflow-y:auto;box-shadow:0 25px 60px rgba(0,0,0,0.3);">
-                <div style="background:linear-gradient(135deg,#4f46e5,#7c3aed);padding:22px 24px;color:white;">
+                <div style="background:linear-gradient(135deg,#b3261e,#b3261e);padding:22px 24px;color:white;">
                     <h3 style="margin:0;font-size:17px;font-weight:900;">Ödeme Özeti</h3>
                     <p style="margin:6px 0 0;font-size:12px;opacity:0.85;">Tutar dökümünü kontrol edin</p>
                 </div>
@@ -133,7 +135,7 @@ export async function payWithPayTR() {
                     </div>
                     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
                         <button type="button" id="conf-edit-btn" style="padding:14px;border-radius:12px;border:2px solid #e2e8f0;background:white;cursor:pointer;font-weight:700;">Düzenle</button>
-                        <button type="button" id="conf-ok-btn" style="padding:14px;border-radius:12px;border:none;background:linear-gradient(135deg,#4f46e5,#7c3aed);cursor:pointer;font-weight:900;color:white;">Onayla ve Öde</button>
+                        <button type="button" id="conf-ok-btn" style="padding:14px;border-radius:12px;border:none;background:linear-gradient(135deg,#b3261e,#b3261e);cursor:pointer;font-weight:900;color:white;">Onayla ve Öde</button>
                     </div>
                 </div>
             </div>`;
@@ -215,7 +217,7 @@ export async function payWithPayTR() {
                         </div>
                         <div style="margin:0 20px 20px;background:white;border-radius:16px;border:1px solid #e2e8f0;overflow:hidden;box-shadow:0 4px 6px -1px rgba(0,0,0,0.05);">
                             <div style="padding:15px;background:linear-gradient(to right,#f8fafc,#f1f5f9);border-bottom:1px solid #e2e8f0;">
-                                <p style="margin:0;font-size:12px;font-weight:800;color:#334155;"><i class="fas fa-credit-card" style="color:#6366f1;"></i> Taksit Seçenekleri</p>
+                                <p style="margin:0;font-size:12px;font-weight:800;color:#334155;"><i class="fas fa-credit-card" style="color:#b3261e;"></i> Taksit Seçenekleri</p>
                             </div>
                             <div id="paytr-installments-panel" style="padding:15px;max-height:35vh;overflow-y:auto;"></div>
                             <div id="paytr_taksit_tablosu" style="display:none;"></div>

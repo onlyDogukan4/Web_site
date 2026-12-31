@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <!-- @set title Sipariş Takibi | Asmalı Ambalaj -->
+    <!-- @set description Asmalı Ambalaj siparişinizin durumunu sipariş numaranızla öğrenin. -->
+    <!-- @include partials/site/head.html -->
+</head>
+<body>
+    <!-- @include partials/site/navbar.html -->
+    <!-- @include partials/site/search-overlay.html -->
+
+<main class="tk-wrap">
+        <section class="tk-hero">
+            <h1>Siparişlerim</h1>
+            <p>Siparişinizin nerede olduğunu bir bakışta görün.</p>
+        </section>
+
+        <div class="tk-tabs" role="tablist">
+            <button class="tk-tab active" data-tab="mine" role="tab"><i class="fas fa-box"></i> Aktif Siparişlerim <b id="tk-count" hidden>0</b></button>
+            <button class="tk-tab" data-tab="find" role="tab"><i class="fas fa-search"></i> Numara ile Sorgula</button>
+        </div>
+
+        <section id="tk-mine" class="tk-panel">
+            <div id="tk-list" class="tk-list"></div>
+            <div id="tk-empty" class="tk-empty" hidden>
+                <div class="tk-empty-ico"><i class="fas fa-box-open"></i></div>
+                <h3>Henüz aktif siparişiniz görünmüyor</h3>
+                <p>Bu cihazdan verdiğiniz siparişler burada otomatik listelenir. Başka cihazdan verdiyseniz sipariş numaranızla sorgulayabilirsiniz.</p>
+                <button class="tk-btn" data-goto="find">Numara ile sorgula</button>
+            </div>
+            <details id="tk-done-box" class="tk-done" hidden>
+                <summary>Teslim edilen siparişler <b id="tk-done-count"></b></summary>
+                <div id="tk-done" class="tk-list"></div>
+            </details>
+        </section>
+
+        <section id="tk-find" class="tk-panel" hidden>
+            <form class="tk-search" onsubmit="trackOrder();return false;">
+                <i class="fas fa-hashtag"></i>
+                <input type="text" id="order-id-input" placeholder="Sipariş numaranız (Örn: ASM-1A2B3C)" autocomplete="off" autocapitalize="characters">
+                <button type="submit">Sorgula</button>
+            </form>
+            <div id="tk-result"></div>
+            <p class="tk-hint"><i class="fas fa-life-ring"></i> Numaranızı bulamıyor musunuz? WhatsApp hattımız: <a href="https://wa.me/905304640120">0530 464 01 20</a></p>
+        </section>
+    </main>
+
+    <!-- @include partials/site/cart-shell.html -->
+    <!-- @include partials/index/profile-modal.html -->
+    <!-- @include partials/site/footer.html -->
+
+    <script type="module" src="js/cart/index.js?v={{version}}"></script>
+    <script src="js/site/common.js?v={{version}}" defer></script>
+    <script src="js/pages/takip.js?v={{version}}" defer></script>
+    <script src="js/site/nav-active.js?v={{version}}" defer></script>
+    <script src="js/mobile.js?v={{version}}" defer></script>
+    <script src="chatbot.js?v={{version}}" defer></script>
+</body>
+</html>

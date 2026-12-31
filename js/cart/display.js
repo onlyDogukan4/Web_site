@@ -237,6 +237,15 @@ export function updateCartDisplay() {
     }
 }
 
+/** Sipariş öncesi sözleşme onayı (6502 s. Kanun, ön bilgilendirme teyidi) */
+export function requireConsent() {
+    if (window.asmaliConsent) return true;
+    const box = document.querySelector('.checkout-consent');
+    box?.classList.add('is-missing');
+    document.getElementById('checkout-consent')?.focus();
+    return false;
+}
+
 export function _renderSummary(subTotal, discountTotal, total) {
     const area = document.getElementById('cart-total-price-area');
     if (!area) return;
@@ -267,15 +276,17 @@ export function _renderSummary(subTotal, discountTotal, total) {
             </div>
             ${
                 total > 0
-                    ? `<div id="checkout-options">
+                    ? `<label class="checkout-consent"><input type="checkbox" id="checkout-consent" ${window.asmaliConsent ? 'checked' : ''} onchange="window.asmaliConsent=this.checked">
+                <span><a href="mesafeli-satis.html" target="_blank">Ön bilgilendirmeyi ve mesafeli satış sözleşmesini</a> okudum, kabul ediyorum. <a href="kvkk.html" target="_blank">KVKK aydınlatma metni</a></span></label>
+            <div id="checkout-options">
                 <button type="button" onclick="whatsappCheckout()">
                     <i class="fab fa-whatsapp" aria-hidden="true"></i>
-                    <span>WhatsApp</span>
+                    <span>WhatsApp ile sipariş ver</span>
                 </button>
-                <button type="button" onclick="payWithPayTR()">
+                ${getSettings().cardPayment ? `<button type="button" onclick="payWithPayTR()">
                     <i class="fas fa-credit-card" aria-hidden="true"></i>
                     <span>Kredi Kartı</span>
-                </button>
+                </button>` : ''}
             </div>`
                     : ''
             }

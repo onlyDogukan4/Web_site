@@ -16,7 +16,7 @@
             max-width: 1200px; margin: 0 auto; padding: 14px 30px;
             display: flex; align-items: center; gap: 14px;
         }
-        .search-bar-icon { font-size: 18px; color: #6366f1; flex-shrink: 0; }
+        .search-bar-icon { font-size: 18px; color: #b3261e; flex-shrink: 0; }
         .search-bar-input {
             flex: 1; border: none; background: transparent; outline: none;
             font-size: 16px; font-weight: 600; color: #1e293b;
@@ -25,8 +25,8 @@
         [data-theme="dark"] .search-bar-input { color: #f1f5f9; }
         .search-bar-input::placeholder { color: #94a3b8; font-weight: 400; }
         .search-bar-count {
-            font-size: 12px; font-weight: 700; color: #6366f1;
-            background: #ede9fe; padding: 4px 12px; border-radius: 20px;
+            font-size: 12px; font-weight: 700; color: #b3261e;
+            background: #fbeceb; padding: 4px 12px; border-radius: 20px;
             white-space: nowrap; display: none;
         }
         .search-bar-close {

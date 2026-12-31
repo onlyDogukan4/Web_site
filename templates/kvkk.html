@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <!-- @set title KVKK Aydınlatma Metni | Asmalı Ambalaj -->
+    <!-- @set description KVKK Aydınlatma Metni: Kişisel verilerinizi neden ve nasıl işliyoruz. -->
+    <!-- @include partials/site/head.html -->
+</head>
+<body>
+    <!-- @include partials/site/navbar.html -->
+    <!-- @include partials/site/search-overlay.html -->
+
+    <header class="page-header-premium"><div class="container"><h1>KVKK Aydınlatma Metni</h1><p>Kişisel verilerinizi neden ve nasıl işliyoruz</p></div></header>
+    <main class="page-main"><article class="container narrow legal">
+<p>6698 sayılı Kişisel Verilerin Korunması Kanunu'nun 10. maddesi gereği sizi bilgilendiriyoruz. Veri sorumlusu <b>{{unvan}}</b>, adres: {{adres}}.</p>
+<h2>Hangi veriler, hangi amaçla?</h2>
+<table class="info-table"><tbody><tr><th>Ad soyad, telefon, teslimat adresi</th><td>Siparişi almak, teslim etmek ve sizinle iletişim kurmak</td></tr>
+<tr><th>Sipariş içeriği, tutarı ve ödeme durumu</th><td>Sözleşmeyi yerine getirmek, fatura ve muhasebe yükümlülükleri</td></tr>
+<tr><th>Mr. Karton sohbet mesajları</th><td>Sorunuza yapay zekâ ile yanıt vermek. Sohbete kişisel bilgi yazmamanızı öneririz.</td></tr>
+<tr><th>IP adresi</th><td>Siteyi kötüye kullanıma karşı korumak</td></tr></tbody></table>
+<h2>Hukuki sebep ve toplama yöntemi</h2>
+<p>Verileri site formları, sepet ve sohbet aracılığıyla elektronik ortamda toplarız. Kanun'un 5. maddesindeki sözleşmenin kurulması ve ifası, hukuki yükümlülük ve meşru menfaat sebeplerine dayanırız.</p>
+<h2>Kimlere aktarılır?</h2>
+<p>Teslimat için kargo şirketine, kartlı ödeme kullanılırsa ödeme kuruluşu PayTR'ye, kanunen gerektiğinde yetkili kurumlara ve mali müşavirimize aktarılır. Site ve veritabanı altyapısı (Vercel, Upstash) ile yapay zekâ sohbeti (Groq) yurt dışında bulunan hizmet sağlayıcılar üzerinden çalışır. Siparişi WhatsApp'tan iletirseniz WhatsApp'ın kendi koşulları da geçerlidir. Kart bilgileriniz bize ulaşmaz.</p>
+<h2>Haklarınız</h2>
+<p>Kanun'un 11. maddesine göre verilerinizin işlenip işlenmediğini öğrenme, bilgi isteme, düzeltilmesini, silinmesini veya yok edilmesini isteme, aktarıldığı kişileri bilme, otomatik analizle aleyhinize çıkan sonuca itiraz etme ve zararınızın giderilmesini isteme hakkınız var. Başvurunuzu yukarıdaki adrese yazılı olarak{{#eposta}} veya {{eposta}} adresine{{/eposta}} iletebilirsiniz. En geç 30 gün içinde yanıtlarız.</p>
+    </article></main>
+
+    <!-- @include partials/site/cart-shell.html -->
+    <!-- @include partials/index/profile-modal.html -->
+    <!-- @include partials/site/footer.html -->
+
+    <script type="module" src="js/cart/index.js?v={{version}}"></script>
+    <script src="js/site/common.js?v={{version}}" defer></script>
+    <script src="js/site/nav-active.js?v={{version}}" defer></script>
+    <script src="js/mobile.js?v={{version}}" defer></script>
+    <script src="chatbot.js?v={{version}}" defer></script>
+</body>
+</html>

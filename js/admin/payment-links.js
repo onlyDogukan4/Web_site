@@ -19,10 +19,10 @@ export async function loadPaymentLinks() {
                 <tr style="border-top:1px solid #f1f5f9;">
                     <td style="padding:10px 12px;font-weight:700;">${r.customerName || '—'}</td>
                     <td style="padding:10px 12px;color:#64748b;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${r.description || '—'}</td>
-                    <td style="padding:10px 12px;font-weight:900;color:#4f46e5;">₺${parseFloat(r.amount).toLocaleString('tr-TR', {minimumFractionDigits:2})}</td>
+                    <td style="padding:10px 12px;font-weight:900;color:#b3261e;">₺${parseFloat(r.amount).toLocaleString('tr-TR', {minimumFractionDigits:2})}</td>
                     <td style="padding:10px 12px;">${statusBadge}</td>
                     <td style="padding:10px 12px;display:flex;gap:6px;">
-                        <button onclick="navigator.clipboard.writeText('${linkUrl}').then(()=>alert('Link kopyalandı!'))" style="background:#4f46e5;color:white;border:none;border-radius:8px;padding:5px 10px;cursor:pointer;font-size:11px;font-weight:700;">
+                        <button onclick="navigator.clipboard.writeText('${linkUrl}').then(()=>alert('Link kopyalandı!'))" style="background:#b3261e;color:white;border:none;border-radius:8px;padding:5px 10px;cursor:pointer;font-size:11px;font-weight:700;">
                             <i class="far fa-copy"></i> Link
                         </button>
                         <button onclick="deletePaymentLink('${r.id}')" style="background:#fee2e2;color:#dc2626;border:none;border-radius:8px;padding:5px 10px;cursor:pointer;font-size:11px;font-weight:700;">

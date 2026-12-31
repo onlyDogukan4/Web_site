@@ -10,7 +10,7 @@ export function initProfile() {
     document.getElementById('profile-form')?.addEventListener('submit', (e) => {
         e.preventDefault();
         localStorage.setItem(
-            'moderra_user_data',
+            'asmali_user_data',
             JSON.stringify({
                 name: document.getElementById('user-name').value,
                 phone: document.getElementById('user-phone').value,
@@ -20,7 +20,7 @@ export function initProfile() {
         modal.style.display = 'none';
     });
 
-    const saved = JSON.parse(localStorage.getItem('moderra_user_data') || '{}');
+    const saved = JSON.parse(localStorage.getItem('asmali_user_data') || '{}');
     if (saved.name) document.getElementById('user-name').value = saved.name;
     if (saved.phone) document.getElementById('user-phone').value = saved.phone;
     if (saved.address) document.getElementById('user-address').value = saved.address;

@@ -69,19 +69,19 @@
     background: var(--primary);
     border-radius: 2px;
     transition: width 0.3s ease;
-    box-shadow: 0 0 8px rgba(99, 102, 241, 0.5);
+    box-shadow: 0 0 8px rgba(179,38,30, 0.5);
 }
 
 .nav-links a:hover {
     color: var(--primary);
-    background: rgba(99, 102, 241, 0.06);
+    background: rgba(179,38,30, 0.06);
 }
 
 .nav-links a:hover::after { width: 60%; }
 
 .nav-links a.active {
     color: var(--primary) !important;
-    background: rgba(99, 102, 241, 0.08);
+    background: rgba(179,38,30, 0.08);
 }
 
 .nav-links a.active::after { width: 70%; }
@@ -96,7 +96,7 @@
     border-radius: 20px;
     font-size: 12px;
     font-weight: 800;
-    box-shadow: 0 4px 12px rgba(78, 84, 200, 0.25);
+    box-shadow: 0 4px 12px rgba(179,38,30, 0.25);
     letter-spacing: 0.5px;
 }
 
@@ -136,7 +136,7 @@
 .nav-icons > .hamburger:hover,
 .nav-icons > button.hamburger:hover {
     color: var(--primary);
-    background: rgba(99, 102, 241, 0.08);
+    background: rgba(179,38,30, 0.08);
 }
 
 #open-cart-modal { position: relative; }

@@ -5,11 +5,12 @@
     'use strict';
 
     function markActiveNav() {
-        const path = location.pathname.split('/').pop() || 'index.html';
+        const page = (h) => h.split('/').pop().split(/[?#]/)[0].replace(/\.html$/, '') || 'index';
+        const path = page(location.pathname);
         document.querySelectorAll('.nav-links a[href]').forEach((link) => {
             const href = link.getAttribute('href');
             if (!href || href === '#') return;
-            link.classList.toggle('active', href === path);
+            link.classList.toggle('active', page(href) === path);
         });
     }
 

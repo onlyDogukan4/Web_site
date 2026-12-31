@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <!-- @set title Gizlilik ve Çerezler | Asmalı Ambalaj -->
+    <!-- @set description Gizlilik ve Çerezler: Tarayıcınızda ne saklanır. -->
+    <!-- @include partials/site/head.html -->
+</head>
+<body>
+    <!-- @include partials/site/navbar.html -->
+    <!-- @include partials/site/search-overlay.html -->
+
+    <header class="page-header-premium"><div class="container"><h1>Gizlilik ve Çerezler</h1><p>Tarayıcınızda ne saklanır</p></div></header>
+    <main class="page-main"><article class="container narrow legal">
+<h2>Tarayıcınızda saklananlar</h2>
+<p>Site reklam veya izleme çerezi kullanmaz. Aşağıdakiler yalnızca kendi tarayıcınızda (yerel depolama) tutulur ve tarayıcı verilerini temizlediğinizde silinir:</p>
+<ul><li>Sepetiniz</li><li>Profil bölümüne yazdığınız ad, telefon ve adres (sipariş verdiğinizde bize iletilir)</li><li>Bu cihazdan verdiğiniz siparişlerin numaraları</li><li>Dil ve açık/koyu tema tercihiniz</li></ul>
+<h2>Üçüncü taraflar</h2>
+<p>Hakkımızda sayfasındaki harita Google Haritalar'dan yüklenir ve Google kendi çerezlerini kullanabilir. Kartlı ödeme ekranı PayTR tarafından sunulur. WhatsApp bağlantıları sizi WhatsApp'a götürür.</p>
+<h2>Güvenlik</h2>
+<p>Site bağlantısı şifrelidir (HTTPS). Sipariş takibinde adınız kısaltılmış gösterilir, telefon ve adresiniz gösterilmez.</p>
+<p>Kişisel verileriniz için <a href="kvkk.html">KVKK Aydınlatma Metni</a>'ne bakın.</p>
+    </article></main>
+
+    <!-- @include partials/site/cart-shell.html -->
+    <!-- @include partials/index/profile-modal.html -->
+    <!-- @include partials/site/footer.html -->
+
+    <script type="module" src="js/cart/index.js?v={{version}}"></script>
+    <script src="js/site/common.js?v={{version}}" defer></script>
+    <script src="js/site/nav-active.js?v={{version}}" defer></script>
+    <script src="js/mobile.js?v={{version}}" defer></script>
+    <script src="chatbot.js?v={{version}}" defer></script>
+</body>
+</html>

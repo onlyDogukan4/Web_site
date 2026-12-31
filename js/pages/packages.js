@@ -16,6 +16,8 @@ export function renderPackages() {
     const isEn = isEnglish();
     const visible = state.packages.filter((p) => p.published).sort((a, b) => (a.order || 0) - (b.order || 0));
 
+    const section = document.getElementById('paketler');
+    if (section) section.hidden = visible.length === 0;
     container.innerHTML = '';
     visible.forEach((pkg) => {
         const itemIds = (pkg.items || '').split(',').map((s) => s.trim()).filter(Boolean);

@@ -1,7 +1,10 @@
+import { requireConsent } from './display.js';
 import { getCart, getSettings, calculateCartTotal } from './store.js';
 import { getShippingFee } from './store.js';
 
+
 export async function whatsappCheckout() {
+    if (!requireConsent()) return;
     const { minOrder } = getSettings();
     const { total } = calculateCartTotal();
 
@@ -10,7 +13,7 @@ export async function whatsappCheckout() {
         return;
     }
 
-    const user = JSON.parse(localStorage.getItem('moderra_user_data') || '{}');
+    const user = JSON.parse(localStorage.getItem('asmali_user_data') || '{}');
     if (!user.name || !user.phone || !user.address) {
         alert('Lütfen sipariş için profil bilgilerinizi doldurun.');
         const pm = document.getElementById('profile-modal');

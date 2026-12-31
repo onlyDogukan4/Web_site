@@ -2,7 +2,7 @@
  * Mr. Karton — Asmalı Ambalaj agentic AI (Groq /api/chat)
  */
 
-class ModerraAI {
+class AsmaliAI {
     constructor() {
         this.isOpen = false;
         this.isThinking = false;
@@ -24,7 +24,7 @@ class ModerraAI {
     }
 
     preloadImages() {
-        ['images/profesor.png', 'images/kırpmamis.png', 'images/kırpmis.png'].forEach((src) => {
+        ['images/profesor.png', 'images/mr-karton-acik.png', 'images/mr-karton-kirp.png'].forEach((src) => {
             const img = new Image();
             img.src = src;
         });
@@ -41,9 +41,9 @@ class ModerraAI {
         badge.id = 'chatbot-badge';
         badge.textContent = window.innerWidth <= 480 ? 'Yardım? 👋' : 'Özel bardak siparişi? ✨';
         badge.style.cssText = `
-            position:absolute;bottom:110%;right:0;background:#4338ca;color:white;
+            position:absolute;bottom:110%;right:0;background:#8c1d17;color:white;
             font-size:13px;font-weight:700;padding:9px 14px;border-radius:16px 16px 4px 16px;
-            white-space:nowrap;box-shadow:0 8px 24px rgba(67,56,202,0.35);
+            white-space:nowrap;box-shadow:0 8px 24px rgba(179,38,30,0.35);
             pointer-events:none;z-index:10010;
         `;
         btn.style.position = 'relative';
@@ -116,16 +116,16 @@ class ModerraAI {
     }
 
     injectStyles() {
-        if (document.getElementById('moderra-chatbot-styles')) return;
+        if (document.getElementById('asmali-chatbot-styles')) return;
         const style = document.createElement('style');
-        style.id = 'moderra-chatbot-styles';
+        style.id = 'asmali-chatbot-styles';
         style.textContent = `
-            .chatbot-container { position:fixed; bottom:30px; right:30px; z-index:10000; font-family:'Segoe UI',system-ui,sans-serif; }
-            .chatbot-button { background:none!important;border:none!important;cursor:pointer;width:160px;height:160px;padding:0;z-index:10002; display:flex;align-items:center;justify-content:center; }
+            .chatbot-container.chat-open { z-index:10010; } .chatbot-container { position:fixed; bottom:20px; right:20px; z-index:900; }
+            .chatbot-button { background:none!important;border:none!important;cursor:pointer;width:104px;height:104px;padding:0;z-index:10002; display:flex;align-items:center;justify-content:center; }
             .chatbot-button img { width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 15px 30px rgba(0,0,0,0.2)); }
             .chatbot-window { position:absolute;bottom:40px;right:0;width:min(420px,calc(100vw - 24px));height:min(650px,85dvh); background:white;border-radius:24px;box-shadow:0 40px 80px rgba(0,0,0,0.25); display:flex;flex-direction:column;overflow:hidden;opacity:0;transform:translateY(20px) scale(0.96); pointer-events:none;transition:0.35s ease;z-index:10001;border:1px solid #e2e8f0; }
             .chatbot-window.active { opacity:1;transform:none;pointer-events:all; }
-            .chatbot-header { background:linear-gradient(135deg,#1e293b,#4338ca);color:white;padding:14px 16px;padding-top:max(14px,env(safe-area-inset-top)); display:flex;align-items:center;justify-content:space-between;gap:10px;flex-shrink:0; }
+            .chatbot-header { background:#22301b;color:white;padding:14px 16px;padding-top:max(14px,env(safe-area-inset-top)); display:flex;align-items:center;justify-content:space-between;gap:10px;flex-shrink:0; }
             .header-info-wrap { display:flex;align-items:center;gap:12px;min-width:0;flex:1; }
             .chatbot-close { flex-shrink:0;width:44px;height:44px;border:none;border-radius:50%;background:rgba(255,255,255,0.18);color:#fff;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background 0.2s; -webkit-tap-highlight-color:transparent; }
             .chatbot-close:hover,.chatbot-close:active { background:rgba(255,255,255,0.32); }
@@ -133,19 +133,19 @@ class ModerraAI {
             .chatbot-header-text h3 { margin:0;font-size:18px; }
             .chatbot-header-text p { margin:4px 0 0;font-size:11px;opacity:0.85; }
             .chatbot-quick-chips { display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px;background:#f1f5f9;border-bottom:1px solid #e2e8f0; }
-            .chatbot-chip { font-size:11px;padding:6px 10px;border-radius:20px;border:1px solid #c7d2fe;background:white;color:#4338ca;cursor:pointer;font-weight:600; }
-            .chatbot-chip:hover { background:#eef2ff; }
+            .chatbot-chip { font-size:11px;padding:6px 10px;border-radius:20px;border:1px solid #eab8b3;background:white;color:#8c1d17;cursor:pointer;font-weight:600; }
+            .chatbot-chip:hover { background:#fbeceb; }
             .chatbot-messages { flex:1;padding:16px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;background:#f8fafc; }
             .message { max-width:88%;padding:12px 16px;border-radius:18px;font-size:14px;line-height:1.55; }
             .message.bot { background:white;align-self:flex-start;border:1px solid #e2e8f0;box-shadow:0 2px 8px rgba(0,0,0,0.04); }
-            .message.user { background:#4338ca;color:white;align-self:flex-end; }
-            .chatbot-typing { padding:8px 16px;font-size:12px;color:#4338ca;font-weight:600; }
+            .message.user { background:#8c1d17;color:white;align-self:flex-end; }
+            .chatbot-typing { padding:8px 16px;font-size:12px;color:#8c1d17;font-weight:600; }
             .chatbot-input-area { padding:14px;border-top:1px solid #e2e8f0;display:flex;gap:8px;background:white; }
-            .chatbot-input-area input { flex:1;border:1px solid #e2e8f0;padding:12px 14px;border-radius:12px;font-size:16px;outline:none; }
-            .chatbot-send-btn { background:#4338ca;color:white;border:none;width:48px;height:48px;border-radius:12px;cursor:pointer;flex-shrink:0; }
+            .chatbot-input-area input { flex:1;border:1px solid #e2e8f0;padding:12px 14px;border-radius:12px;font-size:16px;outline:none;background:#fff!important;color:#1b2417!important; }
+            .chatbot-send-btn { background:#8c1d17;color:white;border:none;width:48px;height:48px;border-radius:12px;cursor:pointer;flex-shrink:0; }
             @media (max-width:768px) {
                 .chatbot-container { bottom:16px; right:16px; }
-                .chatbot-button { width:88px;height:88px; }
+                .chatbot-button { width:64px!important;height:64px!important; }
                 .chatbot-window { position:fixed!important;inset:0!important;width:100%!important;height:100dvh!important;max-height:100dvh!important;border-radius:0!important;z-index:10003!important; }
                 .chatbot-container.chat-open .chatbot-button { opacity:0;pointer-events:none; }
                 .chatbot-input-area { padding-bottom:max(14px,env(safe-area-inset-bottom)); }
@@ -182,9 +182,9 @@ class ModerraAI {
         const mainImg = document.getElementById('main-avatar-img');
         setInterval(() => {
             if (this.isOpen && mainImg) {
-                mainImg.src = 'images/kırpmis.png';
+                mainImg.src = 'images/mr-karton-kirp.png';
                 setTimeout(() => {
-                    if (this.isOpen && mainImg) mainImg.src = 'images/kırpmamis.png';
+                    if (this.isOpen && mainImg) mainImg.src = 'images/mr-karton-acik.png';
                 }, 150);
             }
         }, 6000);
@@ -204,7 +204,7 @@ class ModerraAI {
         if (window.innerWidth > 768 && toggleBtn) {
             toggleBtn.classList.add('avatar-active');
         }
-        if (mainImg) mainImg.src = 'images/kırpmamis.png';
+        if (mainImg) mainImg.src = 'images/mr-karton-acik.png';
         document.getElementById('chatbot-badge')?.remove();
     }
 
@@ -384,7 +384,7 @@ class ModerraAI {
         }
 
         sessionStorage.setItem(
-            'moderra_ai_concept_pending',
+            'asmali_ai_concept_pending',
             JSON.stringify({ conceptId: data.conceptId, note: data.note })
         );
 
@@ -401,12 +401,12 @@ class ModerraAI {
     showCartAddedToast({ itemId, name }) {
         if (!itemId || !name) return;
 
-        let toast = document.getElementById('moderra-cart-toast');
+        let toast = document.getElementById('asmali-cart-toast');
         if (!toast) {
             toast = document.createElement('button');
             toast.type = 'button';
-            toast.id = 'moderra-cart-toast';
-            toast.className = 'moderra-cart-toast';
+            toast.id = 'asmali-cart-toast';
+            toast.className = 'asmali-cart-toast';
             toast.setAttribute('aria-live', 'polite');
             document.body.appendChild(toast);
             toast.addEventListener('click', () => this.openCartAtItem(itemId));
@@ -421,7 +421,7 @@ class ModerraAI {
     }
 
     openCartAtItem(itemId) {
-        const toast = document.getElementById('moderra-cart-toast');
+        const toast = document.getElementById('asmali-cart-toast');
         toast?.classList.remove('visible');
 
         if (this.isOpen) this.closeChat();
@@ -462,5 +462,5 @@ class ModerraAI {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-    window.moderraAI = new ModerraAI();
+    window.asmaliAI = new AsmaliAI();
 });

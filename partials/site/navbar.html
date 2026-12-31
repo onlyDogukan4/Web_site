@@ -1,7 +1,7 @@
 <!-- Navbar -->
     <nav class="navbar">
         <div class="container navbar-container">
-            <a href="index.html" class="logo"><i class="fas fa-cube"></i> Asmalı Ambalaj</a>
+            <a href="index.html" class="logo" aria-label="Asmalı Ambalaj ana sayfa"><img src="images/logo.svg" alt="Asmalı Ambalaj" width="98" height="46" class="logo-img logo-img--light"><img src="images/logo-light.svg" alt="" width="98" height="46" class="logo-img logo-img--dark"></a>
             <ul class="nav-links" id="nav-links">
                 <li><a href="index.html" data-tr="Ana Sayfa" data-en="Home">Ana Sayfa</a></li>
                 <li><a href="konsept-bardaklar.html" data-tr="Konsept Bardaklar" data-en="Concept Cups">Konsept Bardaklar</a></li>
@@ -11,12 +11,12 @@
                 <li class="lang-switch"><a href="#" id="lang-toggle">EN</a></li>
             </ul>
             <div class="nav-icons">
-                <i class="fas fa-search" id="open-search"></i>
-                <i class="fas fa-moon" id="theme-toggle"></i>
-                <i class="fas fa-shopping-cart" id="open-cart-modal">
+                <i class="fas fa-search" id="open-search" role="button" tabindex="0" aria-label="Ara"></i>
+                <i class="fas fa-moon" id="theme-toggle" role="button" tabindex="0" aria-label="Açık/koyu tema"></i>
+                <i class="fas fa-shopping-cart" id="open-cart-modal" role="button" tabindex="0" aria-label="Sepeti aç">
                     <span id="cart-count" style="display:none;">0</span>
                 </i>
-                <i class="fas fa-user-circle" id="open-profile-modal"></i>
+                <i class="fas fa-user-circle" id="open-profile-modal" role="button" tabindex="0" aria-label="Bilgilerim"></i>
                 <button type="button" class="hamburger" id="hamburger-btn" aria-label="Menüyü aç" aria-expanded="false" aria-controls="nav-links">
                     <i class="fas fa-bars" aria-hidden="true"></i>
                 </button>
