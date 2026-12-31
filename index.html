@@ -15,12 +15,12 @@
     <link rel="apple-touch-icon" href="icon-192.png">
     <link rel="preload" href="fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
-    <link rel="stylesheet" href="style.css?v=20261231e">
-    <link rel="stylesheet" href="chatbot.css?v=20261231e">
-    <script src="js/site/boot.js?v=20261231e"></script>
-    <script src="preview.js?v=20261231e"></script>
+    <link rel="stylesheet" href="style.css?v=20261231f">
+    <link rel="stylesheet" href="chatbot.css?v=20261231f">
+    <script src="js/site/boot.js?v=20261231f"></script>
+    <script src="preview.js?v=20261231f"></script>
 
-    <link rel="stylesheet" href="css/index-page.css?v=20261231e">
+    <link rel="stylesheet" href="css/index-page.css?v=20261231f">
 </head>
 <body>
     <div class="sr" id="search-overlay" role="dialog" aria-modal="true" aria-label="Sitede ara" hidden>
@@ -90,6 +90,19 @@
         </section>
 
         <div id="ref-slot"></div>
+        <section class="container sectors">
+            <h2 data-tr="Sizin işiniz hangisi?" data-en="What is your business?">Sizin işiniz hangisi?</h2>
+            <p data-tr="Hazır tasarımı seçin, logonuzu ekleyin, bardağınızı hemen görün." data-en="Pick a design, add your logo and see your cup right away.">Hazır tasarımı seçin, logonuzu ekleyin, bardağınızı hemen görün.</p>
+            <div class="sectors-row">
+                <a href="konsept-bardaklar.html#sanayi"><img src="images/konsept/sanayi.webp" alt="" width="560" height="560" loading="lazy"><b data-tr="Sanayi" data-en="Industry">Sanayi</b></a>
+                <a href="konsept-bardaklar.html#kafe"><img src="images/konsept/kafe.webp" alt="" width="560" height="560" loading="lazy"><b data-tr="Kafe" data-en="Café">Kafe</b></a>
+                <a href="konsept-bardaklar.html#restoran"><img src="images/konsept/restoran.webp" alt="" width="560" height="560" loading="lazy"><b data-tr="Restoran" data-en="Restaurant">Restoran</b></a>
+                <a href="konsept-bardaklar.html#ofis"><img src="images/konsept/ofis.webp" alt="" width="560" height="560" loading="lazy"><b data-tr="Ofis" data-en="Office">Ofis</b></a>
+                <a href="konsept-bardaklar.html#fuar"><img src="images/konsept/fuar.webp" alt="" width="560" height="560" loading="lazy"><b data-tr="Fuar" data-en="Trade fair">Fuar</b></a>
+                <a href="konsept-bardaklar.html#acilis"><img src="images/konsept/acilis.webp" alt="" width="560" height="560" loading="lazy"><b data-tr="Açılış" data-en="Opening">Açılış</b></a>
+            </div>
+        </section>
+
         <section class="proof">
         <div class="container">
             <h2 data-tr="Küçük ikramın karşılığı büyük olabilir" data-en="A small treat can go a long way">Küçük ikramın karşılığı büyük olabilir</h2>
@@ -102,20 +115,6 @@
             <p class="proof-note" data-tr="Araştırmalar küçük hediyeler ve tanıtım ürünleri üzerinedir, logolu bardağa özel değildir. İlk çalışmada artış mevcut müşterilerde görüldü. Sonuçlar işletmeye göre değişir." data-en="The studies cover small gifts and promotional products, not logo cups specifically. In the first study the increase was seen with existing customers. Results vary by business.">Araştırmalar küçük hediyeler ve tanıtım ürünleri üzerinedir, logolu bardağa özel değildir. İlk çalışmada artış mevcut müşterilerde görüldü. Sonuçlar işletmeye göre değişir.</p>
         </div>
     </section>
-
-        <!-- Ürünler -->
-        <section class="container" id="urunler">
-            <h2 class="section-title" data-tr="Hazır ürünler" data-en="Ready products">Hazır ürünler</h2>
-            <div class="products" id="products-container"></div>
-            <div id="product-pagination" class="product-pages"></div>
-        </section>
-
-        <!-- Paketler -->
-        <section class="container" id="paketler" hidden>
-            <h2 class="section-title" data-tr="Avantajlı Paketler" data-en="Value Bundles">Avantajlı Paketler</h2>
-            <p class="packages-section-lead" data-tr="İhtiyacınız olan her şey tek bir pakette!" data-en="Everything you need in one package!">İhtiyacınız olan her şey tek bir pakette!</p>
-            <div id="packages-container"></div>
-        </section>
 
         <section class="logo-steps" id="logolu-siparis">
             <div class="container logo-steps-grid">
@@ -130,6 +129,20 @@
                 </div>
                 <img class="steps-photo" src="images/isler/tekproje.jpg" alt="Tek Proje İnşaat logolu karton bardaklar" loading="lazy" width="960" height="1200">
             </div>
+        </section>
+
+        <!-- Ürünler -->
+        <section class="container" id="urunler">
+            <h2 class="section-title" data-tr="Hazır ürünler" data-en="Ready products">Hazır ürünler</h2>
+            <div class="products" id="products-container"></div>
+            <div id="product-pagination" class="product-pages"></div>
+        </section>
+
+        <!-- Paketler -->
+        <section class="container" id="paketler" hidden>
+            <h2 class="section-title" data-tr="Avantajlı Paketler" data-en="Value Bundles">Avantajlı Paketler</h2>
+            <p class="packages-section-lead" data-tr="İhtiyacınız olan her şey tek bir pakette!" data-en="Everything you need in one package!">İhtiyacınız olan her şey tek bir pakette!</p>
+            <div id="packages-container"></div>
         </section>
 
     </main>
@@ -197,14 +210,19 @@
 
     <!-- Footer -->
     <footer>
+        <div class="container"><a class="ty" href="https://www.trendyol.com/magaza/asmali-ambalaj-m-446127?sst=0" target="_blank" rel="noopener">
+            <img src="images/trendyol.png" alt="Trendyol" width="96" height="96" loading="lazy">
+            <span class="ty-text"><b data-tr="Trendyol mağazamız" data-en="Our Trendyol store">Trendyol mağazamız</b><span data-tr="Ürünlerimizi Trendyol'dan da alabilirsiniz." data-en="You can also buy our products on Trendyol.">Ürünlerimizi Trendyol'dan da alabilirsiniz.</span></span>
+            <span class="ty-go"><span data-tr="Mağazaya git" data-en="Visit the store">Mağazaya git</span> <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+        </a></div>
         <div class="container footer-content">
             <div class="footer-column footer-brand">
                 <a href="index.html" class="footer-logo" aria-label="Asmalı Ambalaj ana sayfa"><img src="images/logo-light.svg" alt="Asmalı Ambalaj" width="170" height="80"></a>
                 <p data-tr="Niğde Bor'da üretilen karton bardak ve ambalaj. Logonuzu yükleyin, bardağınız size özel basılsın." data-en="Paper cups and packaging made in Bor, Niğde. Upload your logo and get cups printed for you.">Niğde Bor'da üretilen karton bardak ve ambalaj. Logonuzu yükleyin, bardağınız size özel basılsın.</p>
-                <a class="footer-ty" href="https://www.trendyol.com/magaza/asmali-ambalaj-m-446127?sst=0" target="_blank" rel="noopener"><i class="fas fa-bag-shopping" aria-hidden="true"></i> Trendyol mağazamız</a>
-                <div class="social-icons">
-                    <a href="https://wa.me/905304640120" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
-                    
+                <div class="social">
+                    <a href="https://wa.me/905304640120" target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i><span>WhatsApp</span></a>
+                    <span class="soon"><i class="fab fa-instagram" aria-hidden="true"></i><span>Instagram<small data-tr="Yakında" data-en="Coming soon">Yakında</small></span></span>
+                    <span class="soon"><i class="fab fa-facebook-f" aria-hidden="true"></i><span>Facebook<small data-tr="Yakında" data-en="Coming soon">Yakında</small></span></span>
                 </div>
             </div>
             <div class="footer-column">
@@ -238,10 +256,10 @@
     </footer>
 
 
-    <script type="module" src="js/cart/index.js?v=20261231e"></script>
-    <script type="module" src="js/pages/index.js?v=20261231e"></script>
-    <script src="js/site/nav-active.js?v=20261231e" defer></script>
-    <script src="js/mobile.js?v=20261231e" defer></script>
-    <script src="chatbot.js?v=20261231e" defer></script>
+    <script type="module" src="js/cart/index.js?v=20261231f"></script>
+    <script type="module" src="js/pages/index.js?v=20261231f"></script>
+    <script src="js/site/nav-active.js?v=20261231f" defer></script>
+    <script src="js/mobile.js?v=20261231f" defer></script>
+    <script src="chatbot.js?v=20261231f" defer></script>
 </body>
 </html>

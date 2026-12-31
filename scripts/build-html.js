@@ -35,6 +35,7 @@ function fill(html) {
     html = html.replace(/[ \t]*<!--\s*@set\s+(\w+)\s+(.*?)\s*-->\n?/g, (_, k, v) => { vars[k] = v; return ''; });
     const safe = (v) => String(v ?? '').replace(/&(?!\w+;)/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
     html = html.replace(/{{#(\w+)}}([\s\S]*?){{\/\1}}/g, (_, k, inner) => (vars[k] ? inner : ''));
+    html = html.replace(/{{\^(\w+)}}([\s\S]*?){{\/\1}}/g, (_, k, inner) => (vars[k] ? '' : inner));   // alan boşsa göster
     return html.replace(/{{(\w+)}}/g, (_, k) => {
         if (!(k in vars)) throw new Error(`Bilinmeyen değişken: ${k}`);
         return safe(vars[k]);

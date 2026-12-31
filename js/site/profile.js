@@ -10,12 +10,12 @@ function head() {
     const c = getCustomer(), parts = String(c.name || '').trim().split(/\s+/).filter(Boolean);
     $('pf-avatar').innerHTML = parts.length ? esc((parts[0][0] + (parts.length > 1 ? parts.at(-1)[0] : '')).toLocaleUpperCase('tr')) : '<i class="fas fa-user" aria-hidden="true"></i>';
     $('pf-name').textContent = c.name || 'Hoş geldiniz';
-    $('pf-sub').textContent = c.phone || 'Bilgilerinizi bir kez girin, siparişiniz hızlansın.';
+    $('pf-sub').textContent = c.name && c.phone ? c.phone : 'Bilgilerinizi bir kez girin, siparişiniz hızlansın.';
 }
 function info(msg = '') {
     $('pf-info').innerHTML = `<form id="profile-form" class="cform" novalidate>${customerForm(getCustomer(), 'pf')}
         <button type="submit" class="btn">Kaydet</button><p class="pf-saved" role="status">${msg}</p>
-        <p class="pf-note">Bilgileriniz yalnızca bu cihazda durur, sipariş verdiğinizde bize iletilir.${getCustomer().name ? ' <button type="button" id="pf-clear">Bu cihazdan sil</button>' : ''}</p></form>`;
+        <p class="pf-note">Bilgileriniz yalnızca bu cihazda durur, sipariş verdiğinizde bize iletilir.${Object.values(getCustomer()).some(Boolean) ? ' <button type="button" id="pf-clear">Bu cihazdan sil</button>' : ''}</p></form>`;
     bindCustomerForm($('profile-form'), 'pf', (c) => { saveCustomer(c); head(); info('<i class="fas fa-check" aria-hidden="true"></i> Kaydedildi'); });
     $('pf-clear')?.addEventListener('click', () => { clearCustomer(); head(); info('Bilgileriniz silindi'); });
 }
