@@ -4,6 +4,7 @@ import { updateCartDisplay, openCart, closeCart, goStep, goBack, nextFromCart, i
 import { loadCatalog } from './catalog.js';
 import '../site/profile.js';
 import '../site/stories.js';
+import '../site/search.js';
 
 // Eski sürümden kalan, boyu belli olmayan özel bardaklar sunucuda fiyatlanamaz: temizle
 { const c = getCart(), ok = c.filter((i) => i && i.id && (!i.isConcept || /-(lid|nolid)$/.test(i.variantKey || ''))); if (ok.length !== c.length) setCart(ok); }

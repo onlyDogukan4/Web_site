@@ -15,10 +15,10 @@
     <link rel="apple-touch-icon" href="icon-192.png">
     <link rel="preload" href="fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
-    <link rel="stylesheet" href="style.css?v=20261231d">
-    <link rel="stylesheet" href="chatbot.css?v=20261231d">
-    <script src="js/site/boot.js?v=20261231d"></script>
-    <script src="preview.js?v=20261231d"></script>
+    <link rel="stylesheet" href="style.css?v=20261231e">
+    <link rel="stylesheet" href="chatbot.css?v=20261231e">
+    <script src="js/site/boot.js?v=20261231e"></script>
+    <script src="preview.js?v=20261231e"></script>
 
 </head>
 <body>
@@ -48,10 +48,10 @@
         </div>
     </nav>
 
-    <div class="search-container" id="search-overlay">
-        <form class="search-wrapper" id="site-search" role="search">
-            <input type="search" id="search-input" aria-label="Ürün ara" placeholder="Ürün ara ve Enter'a basın" data-tr-placeholder="Ürün ara ve Enter'a basın" data-en-placeholder="Search products and press Enter">
-            <button type="button" class="search-close" id="close-search" aria-label="Aramayı kapat">&times;</button>
+    <div class="sr" id="search-overlay" role="dialog" aria-modal="true" aria-label="Sitede ara" hidden>
+        <form class="sr-box" id="site-search" role="search">
+            <div class="sr-field"><i class="fas fa-search" aria-hidden="true"></i><input type="search" id="search-input" autocomplete="off" aria-label="Ne arıyorsunuz?" placeholder="Bardak, kapak, fuar, kargo..."><button type="button" id="close-search" aria-label="Aramayı kapat"><i class="fas fa-times" aria-hidden="true"></i></button></div>
+            <div class="sr-list" id="search-results" aria-live="polite"></div>
         </form>
     </div>
 
@@ -119,6 +119,7 @@
             <div class="footer-column footer-brand">
                 <a href="index.html" class="footer-logo" aria-label="Asmalı Ambalaj ana sayfa"><img src="images/logo-light.svg" alt="Asmalı Ambalaj" width="170" height="80"></a>
                 <p data-tr="Niğde Bor'da üretilen karton bardak ve ambalaj. Logonuzu yükleyin, bardağınız size özel basılsın." data-en="Paper cups and packaging made in Bor, Niğde. Upload your logo and get cups printed for you.">Niğde Bor'da üretilen karton bardak ve ambalaj. Logonuzu yükleyin, bardağınız size özel basılsın.</p>
+                <a class="footer-ty" href="https://www.trendyol.com/magaza/asmali-ambalaj-m-446127?sst=0" target="_blank" rel="noopener"><i class="fas fa-bag-shopping" aria-hidden="true"></i> Trendyol mağazamız</a>
                 <div class="social-icons">
                     <a href="https://wa.me/905304640120" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
                     
@@ -155,10 +156,10 @@
     </footer>
 
 
-    <script type="module" src="js/cart/index.js?v=20261231d"></script>
-    <script src="js/site/common.js?v=20261231d" defer></script>
-    <script src="js/site/nav-active.js?v=20261231d" defer></script>
-    <script src="js/mobile.js?v=20261231d" defer></script>
-    <script src="chatbot.js?v=20261231d" defer></script>
+    <script type="module" src="js/cart/index.js?v=20261231e"></script>
+    <script src="js/site/common.js?v=20261231e" defer></script>
+    <script src="js/site/nav-active.js?v=20261231e" defer></script>
+    <script src="js/mobile.js?v=20261231e" defer></script>
+    <script src="chatbot.js?v=20261231e" defer></script>
 </body>
 </html>

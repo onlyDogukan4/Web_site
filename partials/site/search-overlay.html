@@ -1,6 +1,6 @@
-<div class="search-container" id="search-overlay">
-        <form class="search-wrapper" id="site-search" role="search">
-            <input type="search" id="search-input" aria-label="Ürün ara" placeholder="Ürün ara ve Enter'a basın" data-tr-placeholder="Ürün ara ve Enter'a basın" data-en-placeholder="Search products and press Enter">
-            <button type="button" class="search-close" id="close-search" aria-label="Aramayı kapat">&times;</button>
+<div class="sr" id="search-overlay" role="dialog" aria-modal="true" aria-label="Sitede ara" hidden>
+        <form class="sr-box" id="site-search" role="search">
+            <div class="sr-field"><i class="fas fa-search" aria-hidden="true"></i><input type="search" id="search-input" autocomplete="off" aria-label="Ne arıyorsunuz?" placeholder="Bardak, kapak, fuar, kargo..."><button type="button" id="close-search" aria-label="Aramayı kapat"><i class="fas fa-times" aria-hidden="true"></i></button></div>
+            <div class="sr-list" id="search-results" aria-live="polite"></div>
         </form>
     </div>

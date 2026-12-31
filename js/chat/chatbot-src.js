@@ -1,5 +1,5 @@
 // Mr. Karton: adım adım bardak siparişi (yapay zekâya bağlı değil), sipariş sorgulama ve serbest sorular (/api/chat).
-import { CUP_SIZES, QTY_PRESETS, conceptVariant, conceptImage, sizeLabel } from '../../lib/cups.js';
+import { CUP_SIZES, QTY_PRESETS, QTY_QUOTE, fixQty, boxText, isLiveCup, themeOf, conceptVariant, conceptImage, sizeLabel } from '../../lib/cups.js';
 import { uploadDesign } from '../site/image.js';
 import { revealCup } from '../site/reveal.js';
 
@@ -69,7 +69,7 @@ function onText(t) {
     clearOpts(); bubble(t, true);
     const no = t.toLocaleUpperCase('tr').replace(/İ/g, 'I').match(/\b(ASM-?[A-Z0-9]{5,16}|MOD\d{5}|LINK\d{5})\b/);
     if (no) return track(no[1]);
-    if (cup?.wait === 'qty') { const q = parseInt(t.replace(/[.\s]/g, ''), 10); if (q >= 1 && q <= 10000) { cup.quantity = q; cup.wait = ''; return next(); } if (/^\d/.test(t)) { bubble('1 ile 10.000 arasında bir adet yazın.'); return; } }
+    if (cup?.wait === 'qty') { const q = parseInt(t.replace(/[.\s]/g, ''), 10); if (q > 0) { pickQty(/\bbin\b/i.test(t) && q < 1000 ? q * 1000 : q); return; } }
     if (cup?.wait === 'note') { cup.note = /^(yok|hayır|boş)$/i.test(t) ? '' : t.slice(0, 500); cup.noted = true; cup.wait = ''; return next(); }
     if (local(t)) return;
     ask(t, false);
@@ -89,17 +89,25 @@ const DO = {
     theme: (a) => { setTheme(a.value === 'dark'); bubble(a.value === 'dark' ? 'Koyu görünüme geçtim.' : 'Açık görünüme geçtim.'); return true; },
     lang: (a) => { setLang(a.value === 'en'); bubble(a.value === 'en' ? 'Switched the site to English.' : 'Siteyi Türkçeye çevirdim.'); return true; },
     story: (a) => { toggle(false); window.openStory?.(a.id || 'nasil'); return true; },
-    search: (a) => { location.href = 'index.html?ara=' + encodeURIComponent(a.q) + '#urunler'; return true; },
+    search: (a) => { toggle(false); window.openSearch?.(a.q); return true; },
 };
 /** Sık istekler yapay zekâyı beklemeden yapılır. */
 function local(t) {
     const k = norm(t);
     if (k.length > 60) return false;
+    if (/^(merhaba|selam|selamun aleyküm|iyi (günler|akşamlar)|günaydın)[\s!.]*$/.test(k)) { bubble('Merhaba, hoş geldiniz. Logolu bardak mı bakıyorsunuz, yoksa bir sorunuz mu var?'); menu(); return true; }
     const R = [[/^(sepeti(mi)?|sepete) (aç|göster|git)|^sepet(im)?$/, 'open_cart'], [/^(ödeme(ye)?|siparişi) (yap|geç|tamamla|bitir|onayla)|satın al(mak)?/, 'checkout'], [/profil|bilgilerimi (aç|değiştir|düzenle|güncelle)/, 'open_profile'], [/(koyu|karanlık|gece) (tema|mod|görünüm)/, 'theme', { value: 'dark' }], [/(açık|aydınlık|gündüz) (tema|mod|görünüm)/, 'theme', { value: 'light' }], [/ingilizce(ye)? (yap|çevir|aç|geç)|english please/, 'lang', { value: 'en' }], [/türkçe(ye)? (yap|çevir|aç|geç)/, 'lang', { value: 'tr' }], [/nasıl sipariş (ver|ed)/, 'story', { id: 'nasil' }]];
     for (const [re, act, arg] of R) if (re.test(k)) { DO[act](arg || {}); return true; }
     if (/sipariş(im)? (nerede|durumu|takip)|kargom nerede/.test(k)) { askOrder(); return true; }
     if (/^(logolu|özel) bardak( (istiyorum|yap|sipariş|hazırla).*)?$/.test(k)) { startCup(); return true; }
     return false;
+}
+
+/** Logolu bardak 1.000'er satılır; 100.000 ve üstü teklif sayfasına gider. */
+function pickQty(q) {
+    if (q >= QTY_QUOTE) { cup = null; bubble('100.000 adet ve üstü için size özel fiyat hazırlıyoruz. Tasarımınızı ve telefonunuzu bırakın, teklifle dönelim.'); choices([{ label: 'Özel teklif iste', href: 'konsept-bardaklar.html?adet=100000' }]); return; }
+    const f = fixQty(q); if (f !== q) bubble(`Logolu bardak 1.000'er adet basılıyor, ${f.toLocaleString('tr-TR')} adet olarak aldım.`);
+    cup.quantity = f; cup.wait = ''; next();
 }
 
 // ---- sipariş sorgulama
@@ -124,20 +132,21 @@ async function startCup(init = {}) {
     if (!concepts.length) { concepts = null; bubble('Tasarımları şu an yükleyemedim. Tasarım sayfasından deneyebilir ya da bize yazabilirsiniz.'); choices([{ label: 'WhatsApp\'tan yaz', href: WA }]); return; }
     cup = { ...init, wait: '' }; if (init.note) cup.noted = true;
     if (!concepts.some((c) => c.id === cup.conceptId)) delete cup.conceptId;
+    if (cup.quantity) { if (cup.quantity >= QTY_QUOTE) return pickQty(cup.quantity); cup.quantity = fixQty(cup.quantity); }
     next();
 }
 function next() {
     const c = concepts.find((x) => x.id === cup.conceptId), v = (z, l) => conceptVariant(c, z, l), any = (z) => ['nolid', 'lid'].some((l) => v(z, l)?.stock > 0);
-    if (!c) { bubble('Hangi bardak size uygun?'); choices(concepts.map((x) => ({ label: x.name, img: x.base_image, run: () => { cup.conceptId = x.id; next(); } })), 'opts--cards'); return; }
+    if (!c) { bubble('Hangi bardak size uygun?'); choices([...concepts].sort((a, b) => /special/.test(b.base_image) - /special/.test(a.base_image)).map((x) => ({ label: /special/.test(x.base_image) ? 'Kendi logom' : x.name.replace(/ Konsept$/i, ''), img: x.base_image, run: () => { cup.conceptId = x.id; next(); } })), 'opts--cards'); return; }
     if (!cup.size || !any(cup.size)) { bubble('Hangi boy olsun?'); choices(CUP_SIZES.filter((z) => any(z.id)).map((z) => ({ label: z.label, sub: z.use, run: () => { cup.size = z.id; next(); } })), 'opts--grid'); return; }
     if (!cup.lid || !(v(cup.size, cup.lid)?.stock > 0)) { bubble('Kapaklı mı, kapaksız mı?'); choices(['nolid', 'lid'].filter((l) => v(cup.size, l)?.stock > 0).map((l) => ({ label: l === 'lid' ? 'Kapaklı' : 'Kapaksız', sub: money(v(cup.size, l).price) + ' / adet', run: () => { cup.lid = l; next(); } })), 'opts--grid'); return; }
-    if (!cup.quantity) { cup.wait = 'qty'; bubble('Kaç adet istersiniz? Seçin ya da yazın.'); const p = v(cup.size, cup.lid).price; choices(QTY_PRESETS.map((q) => ({ label: `${q} adet`, sub: money(p * q), run: () => { cup.quantity = q; cup.wait = ''; next(); } })), 'opts--grid'); return; }
+    if (!cup.quantity) { cup.wait = 'qty'; bubble('Kaç adet istersiniz? Seçin ya da yazın.'); const p = v(cup.size, cup.lid).price; choices([...QTY_PRESETS.map((q) => ({ label: `${q.toLocaleString('tr-TR')} adet`, sub: money(p * q) + (q === 3000 ? ', 1 koli' : ''), run: () => pickQty(q) })), { label: '100.000+', sub: 'özel teklif', run: () => pickQty(QTY_QUOTE) }], 'opts--grid'); return; }
     if (!cup.noted) { cup.wait = 'note'; bubble('Bardakta ne yazsın? İşletme adı, isim, tarih veya telefon yazabilirsiniz. Logonuzu bir sonraki adımda yükleyeceksiniz.'); choices([{ label: 'Yalnızca logom olsun', run: () => { cup.noted = true; cup.wait = ''; next(); } }]); return; }
     summaryCard(c, v(cup.size, cup.lid));
 }
 function summaryCard(c, v) {
     clearOpts(); ui.log.querySelectorAll('.cupcard').forEach((x) => x.remove());
-    const d = put(`<img src="${esc(conceptImage(c, cup.size, cup.lid))}" alt=""><div><b>${esc(c.name)}</b><p>${esc(sizeLabel(cup.size))}, ${cup.lid === 'lid' ? 'kapaklı' : 'kapaksız'}, ${cup.quantity.toLocaleString('tr-TR')} adet</p>${cup.note ? `<p>“${esc(cup.note)}”</p>` : ''}<strong>${money(v.price * cup.quantity)}</strong></div>
+    const d = put(`<img src="${esc(conceptImage(c, cup.size, cup.lid))}" alt=""><div><b>${esc(c.name)}</b><p>${esc(sizeLabel(cup.size))}, ${cup.lid === 'lid' ? 'kapaklı' : 'kapaksız'}, ${cup.quantity.toLocaleString('tr-TR')} adet${boxText(cup.quantity) ? ` (${boxText(cup.quantity)})` : ''}</p>${cup.note ? `<p>“${esc(cup.note)}”</p>` : ''}<strong>${money(v.price * cup.quantity)}</strong></div>
         <label class="cc-file"><i class="fas fa-arrow-up-from-bracket" aria-hidden="true"></i> <span>${cup.logoName ? esc(cup.logoName) : 'Logonuzu yükleyin (PNG, JPG, PDF)'}</span><input type="file" accept="image/*,.pdf"></label>
         <div class="cc-act"><button type="button" class="cc-add">Sepete ekle</button><button type="button" class="cc-edit">Değiştir</button></div>`, 'cupcard');
     d.querySelector('input').onchange = async (e) => {
@@ -152,7 +161,7 @@ function summaryCard(c, v) {
         window.addToCart(item); d.remove(); cup = null;
         bubble(`**${item.quantity.toLocaleString('tr-TR')} adet ${item.name}** sepetinizde.`);
         choices([{ label: 'Sepete git', say: false, keep: true, run: goCart }, { label: 'Bir bardak daha', run: () => startCup() }]);
-        revealCup({ item, logoOnCup: /special/.test(c.base_image || '') });
+        revealCup({ item, logoOnCup: isLiveCup(c), theme: themeOf(c) });
     };
 }
 const goCart = () => { toggle(false); window.openCart?.(); };
@@ -183,4 +192,4 @@ async function ask(text, show = true) {
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
-window.asmaliChat = { open: () => toggle(true), startCup: () => { toggle(true); clearOpts(); startCup(); } };
+window.asmaliChat = { open: () => toggle(true), say: (t) => { toggle(true); if (t) onText(String(t).slice(0, 300)); }, startCup: () => { toggle(true); clearOpts(); startCup(); } };

@@ -1,7 +1,7 @@
 import { getCart, getSettings, calculatePaymentBreakdown, formatMoney } from './store.js';
 import { loadCatalog } from './catalog.js';
 import { unitPrice } from '../../lib/pricing.js';
-import { QTY_PRESETS, sizeLabel } from '../../lib/cups.js';
+import { QTY_PRESETS, QTY_STEP, QTY_MAX, sizeLabel, boxText } from '../../lib/cups.js';
 import { renderInfo, renderConfirm, renderDone, hasCustomerInfo } from './checkout.js';
 
 export const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -61,9 +61,9 @@ function progress(b) {
     return `<div class="cart-progress is-free"><span><i class="fas fa-truck" aria-hidden="true"></i> Kargonuz ücretsiz</span></div>`;
 }
 
-const stepper = (id, q) => `<div class="qty" role="group" aria-label="Adet">
-    <button type="button" data-act="dec" data-id="${esc(id)}" aria-label="Azalt">${q === 1 ? '<i class="fas fa-trash-can" aria-hidden="true"></i>' : '−'}</button>
-    <input type="number" inputmode="numeric" min="1" max="10000" value="${q}" data-qty="${esc(id)}" aria-label="Adet">
+const stepper = (id, q, step = 1, max = 10000) => `<div class="qty" role="group" aria-label="Adet">
+    <button type="button" data-act="dec" data-id="${esc(id)}" aria-label="Azalt">${q <= step ? '<i class="fas fa-trash-can" aria-hidden="true"></i>' : '−'}</button>
+    <input type="number" inputmode="numeric" min="${step}" step="${step}" max="${max}" value="${q}" data-qty="${esc(id)}" aria-label="Adet">
     <button type="button" data-act="inc" data-id="${esc(id)}" aria-label="Artır">+</button></div>`;
 
 function lineTotal(i) {
@@ -82,8 +82,8 @@ function row(i) {
                 ${i.note ? `<p class="line-note">“${esc(i.note)}”</p>` : ''}
                 ${i.logoName ? `<p class="line-logo">${i.logo && !i.logoPdf ? `<img src="${esc(i.logo)}" alt="">` : '<i class="fas fa-file" aria-hidden="true"></i>'}${esc(i.logoName)}</p>` : ''}
             </div></div>
-            <div class="line-presets" role="group" aria-label="Hazır adetler">${QTY_PRESETS.map((q) => `<button type="button" data-act="set" data-id="${esc(i.id)}" data-v="${q}" class="${q === i.quantity ? 'on' : ''}">${q}</button>`).join('')}</div>
-            <div class="line-bottom">${stepper(i.id, i.quantity)}${del}<b>${total}</b></div></article>`;
+            <div class="line-presets" role="group" aria-label="Hazır adetler">${QTY_PRESETS.map((q) => `<button type="button" data-act="set" data-id="${esc(i.id)}" data-v="${q}" class="${q === i.quantity ? 'on' : ''}">${q / 1000} bin</button>`).join('')}</div>
+            <div class="line-bottom">${stepper(i.id, i.quantity, QTY_STEP, QTY_MAX)}${del}<b>${total}</b></div>${boxText(i.quantity) ? `<p class="line-box">${i.quantity.toLocaleString('tr-TR')} adet = ${boxText(i.quantity)}</p>` : ''}</article>`;
     }
     const nudge = !i.isPackage && /karton bardak/i.test(i.name) ? '<a class="line-nudge" href="konsept-bardaklar.html"><i class="fas fa-pen-nib" aria-hidden="true"></i><span>Bu bardakları kendi logonuzla ister misiniz?</span><b>Tasarla</b></a>' : '';
     return `<article class="line" data-cart-item-id="${esc(i.id)}"><div class="line-main"><img class="line-img" src="${esc(i.image || 'images/bardak.png')}" alt="" loading="lazy">

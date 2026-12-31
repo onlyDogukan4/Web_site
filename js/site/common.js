@@ -6,12 +6,6 @@
     document.addEventListener('keydown', (e) => {
         if ((e.key === 'Enter' || e.key === ' ') && e.target.matches?.('.nav-icons > i[role="button"]')) { e.preventDefault(); e.target.click(); }
     });
-    // Alt sayfalardaki arama ana sayfadaki ürünlere götürür
-    $('site-search')?.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const q = $('search-input').value.trim();
-        if (q) location.href = 'index.html?ara=' + encodeURIComponent(q) + '#urunler';
-    });
     if (document.querySelector('.slider')) return;
 
     let lang = localStorage.getItem('lang') || 'tr';
@@ -33,10 +27,4 @@
         localStorage.setItem('theme', d ? 'light' : 'dark'); icon();
     });
     icon();
-
-    const ov = $('search-overlay');
-    const closeSearch = () => ov?.classList.remove('active');
-    $('open-search')?.addEventListener('click', () => { ov?.classList.add('active'); setTimeout(() => $('search-input')?.focus(), 80); });
-    $('close-search')?.addEventListener('click', closeSearch);
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSearch(); });
 })();

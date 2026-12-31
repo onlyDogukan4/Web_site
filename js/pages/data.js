@@ -11,7 +11,7 @@ export async function loadData() {
         if (Array.isArray(prods) && prods.length) state.products = prods;
         if (Array.isArray(pkgs)) state.packages = pkgs;
         if (Array.isArray(camps)) state.campaigns = camps;
-        window.asmaliCatalog = { products: state.products, campaigns: state.campaigns };
+        window.asmaliCatalog = { ...window.asmaliCatalog, products: state.products, campaigns: state.campaigns };
     } catch (e) {
         console.warn('Veri yükleme hatası:', e.message);
     }

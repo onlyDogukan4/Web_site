@@ -5,7 +5,6 @@ import { adjustPkgQty, renderPackages } from './packages.js';
 import { initDetailModal, openProductDetail } from './product-detail.js';
 import { renderProducts, syncCardSteppers } from './products.js';
 import { initReferences } from './references.js';
-import { initSearch } from './search.js';
 import { initSlider } from './slider.js';
 import { state } from './state.js';
 import { syncCartPrices } from './sync-cart.js';
@@ -30,7 +29,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     initSlider();
     initReferences({ slot: '#ref-slot' });
     window.mountStories?.(document.getElementById('stories'));
-    initSearch();
     initDetailModal();
 
     await loadData();

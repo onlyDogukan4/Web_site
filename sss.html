@@ -15,10 +15,10 @@
     <link rel="apple-touch-icon" href="icon-192.png">
     <link rel="preload" href="fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
-    <link rel="stylesheet" href="style.css?v=20261231d">
-    <link rel="stylesheet" href="chatbot.css?v=20261231d">
-    <script src="js/site/boot.js?v=20261231d"></script>
-    <script src="preview.js?v=20261231d"></script>
+    <link rel="stylesheet" href="style.css?v=20261231e">
+    <link rel="stylesheet" href="chatbot.css?v=20261231e">
+    <script src="js/site/boot.js?v=20261231e"></script>
+    <script src="preview.js?v=20261231e"></script>
 
 </head>
 <body>
@@ -48,10 +48,10 @@
         </div>
     </nav>
 
-    <div class="search-container" id="search-overlay">
-        <form class="search-wrapper" id="site-search" role="search">
-            <input type="search" id="search-input" aria-label="Ürün ara" placeholder="Ürün ara ve Enter'a basın" data-tr-placeholder="Ürün ara ve Enter'a basın" data-en-placeholder="Search products and press Enter">
-            <button type="button" class="search-close" id="close-search" aria-label="Aramayı kapat">&times;</button>
+    <div class="sr" id="search-overlay" role="dialog" aria-modal="true" aria-label="Sitede ara" hidden>
+        <form class="sr-box" id="site-search" role="search">
+            <div class="sr-field"><i class="fas fa-search" aria-hidden="true"></i><input type="search" id="search-input" autocomplete="off" aria-label="Ne arıyorsunuz?" placeholder="Bardak, kapak, fuar, kargo..."><button type="button" id="close-search" aria-label="Aramayı kapat"><i class="fas fa-times" aria-hidden="true"></i></button></div>
+            <div class="sr-list" id="search-results" aria-live="polite"></div>
         </form>
     </div>
 
@@ -60,6 +60,7 @@
     <main class="page-main"><section class="container narrow">
                 <details class="faq-item"><summary><span data-tr="Özel logolu baskı siparişi nasıl verebilirim?" data-en="How do I order cups with my logo?">Özel logolu baskı siparişi nasıl verebilirim?</span><i class="fas fa-plus" aria-hidden="true"></i></summary><p data-tr="Bardağını Tasarla sayfasında boyu ve adedi seçin, logonuzu yükleyin ve sepete ekleyin. Logonuz yoksa işletme adınızı yazın. Baskıya geçmeden önce tasarımı onayınıza sunarız." data-en="On the Design Your Cup page choose the size and quantity, upload your logo and add it to your cart. We ask for your approval before printing.">Bardağını Tasarla sayfasında boyu ve adedi seçin, logonuzu yükleyin ve sepete ekleyin. Logonuz yoksa işletme adınızı yazın. Baskıya geçmeden önce tasarımı onayınıza sunarız.</p></details>
                 <details class="faq-item"><summary><span data-tr="Hangi boylarda bardak var?" data-en="Which cup sizes are available?">Hangi boylarda bardak var?</span><i class="fas fa-plus" aria-hidden="true"></i></summary><p data-tr="Özel tasarım bardaklarda 4, 6.5, 7, 8 ve 12 oz seçenekleri var. Kapaklı ya da kapaksız sipariş verebilirsiniz." data-en="Custom cups come in 4, 6.5, 7, 8 and 12 oz, with or without a lid.">Özel tasarım bardaklarda 4, 6.5, 7, 8 ve 12 oz seçenekleri var. Kapaklı ya da kapaksız sipariş verebilirsiniz.</p></details>
+                <details class="faq-item"><summary><span data-tr="En az kaç adet sipariş verebilirim?" data-en="What is the minimum quantity?">En az kaç adet sipariş verebilirim?</span><i class="fas fa-plus" aria-hidden="true"></i></summary><p data-tr="Logolu bardak 1.000 adetten başlar ve 1.000'er artar. 3.000 adet bir kolidir. 100.000 adet ve üstü için özel teklif hazırlıyoruz." data-en="Custom cups start at 1,000 pieces and go up in steps of 1,000. A box holds 3,000. For 100,000 or more we prepare a special quote.">Logolu bardak 1.000 adetten başlar ve 1.000'er artar. 3.000 adet bir kolidir. 100.000 adet ve üstü için özel teklif hazırlıyoruz.</p></details>
                 <details class="faq-item"><summary><span data-tr="Kargo ücreti ne kadar?" data-en="How much is shipping?">Kargo ücreti ne kadar?</span><i class="fas fa-plus" aria-hidden="true"></i></summary><p data-tr="Kargo ücreti ve ücretsiz kargo için kalan tutar sepetinizde anında görünür. Siparişi onaylamadan önce ödeyeceğiniz toplamı görürsünüz." data-en="The shipping fee and the amount left for free shipping are shown in your cart. You see the full total before you confirm.">Kargo ücreti ve ücretsiz kargo için kalan tutar sepetinizde anında görünür. Siparişi onaylamadan önce ödeyeceğiniz toplamı görürsünüz.</p></details>
                 <details class="faq-item"><summary><span data-tr="Siparişimi nasıl takip ederim?" data-en="How do I track my order?">Siparişimi nasıl takip ederim?</span><i class="fas fa-plus" aria-hidden="true"></i></summary><p data-tr="Sipariş Takibi sayfasında size verilen ASM ile başlayan numarayı yazın. Aynı cihazdan verdiğiniz siparişler orada kendiliğinden listelenir." data-en="Enter the number starting with ASM on the Order Tracking page. Orders placed on the same device are listed automatically.">Sipariş Takibi sayfasında size verilen ASM ile başlayan numarayı yazın. Aynı cihazdan verdiğiniz siparişler orada kendiliğinden listelenir.</p></details>
                 <details class="faq-item"><summary><span data-tr="Ürünü iade edebilir miyim?" data-en="Can I return a product?">Ürünü iade edebilir miyim?</span><i class="fas fa-plus" aria-hidden="true"></i></summary><p data-tr="Tüketiciler standart ürünleri teslimden itibaren 14 gün içinde iade edebilir. Size özel logo veya isimle basılan bardaklarda cayma hakkı yoktur; hatalı ya da hasarlı ürün gelirse bize yazın. Ayrıntılar İptal ve İade sayfasında." data-en="Consumers can return standard products within 14 days of delivery. Cups printed with your own logo or name cannot be returned unless faulty or damaged. See the Returns page for details.">Tüketiciler standart ürünleri teslimden itibaren 14 gün içinde iade edebilir. Size özel logo veya isimle basılan bardaklarda cayma hakkı yoktur; hatalı ya da hasarlı ürün gelirse bize yazın. Ayrıntılar İptal ve İade sayfasında.</p></details>
@@ -100,6 +101,7 @@
             <div class="footer-column footer-brand">
                 <a href="index.html" class="footer-logo" aria-label="Asmalı Ambalaj ana sayfa"><img src="images/logo-light.svg" alt="Asmalı Ambalaj" width="170" height="80"></a>
                 <p data-tr="Niğde Bor'da üretilen karton bardak ve ambalaj. Logonuzu yükleyin, bardağınız size özel basılsın." data-en="Paper cups and packaging made in Bor, Niğde. Upload your logo and get cups printed for you.">Niğde Bor'da üretilen karton bardak ve ambalaj. Logonuzu yükleyin, bardağınız size özel basılsın.</p>
+                <a class="footer-ty" href="https://www.trendyol.com/magaza/asmali-ambalaj-m-446127?sst=0" target="_blank" rel="noopener"><i class="fas fa-bag-shopping" aria-hidden="true"></i> Trendyol mağazamız</a>
                 <div class="social-icons">
                     <a href="https://wa.me/905304640120" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
                     
@@ -136,10 +138,10 @@
     </footer>
 
 
-    <script type="module" src="js/cart/index.js?v=20261231d"></script>
-    <script src="js/site/common.js?v=20261231d" defer></script>
-    <script src="js/site/nav-active.js?v=20261231d" defer></script>
-    <script src="js/mobile.js?v=20261231d" defer></script>
-    <script src="chatbot.js?v=20261231d" defer></script>
+    <script type="module" src="js/cart/index.js?v=20261231e"></script>
+    <script src="js/site/common.js?v=20261231e" defer></script>
+    <script src="js/site/nav-active.js?v=20261231e" defer></script>
+    <script src="js/mobile.js?v=20261231e" defer></script>
+    <script src="chatbot.js?v=20261231e" defer></script>
 </body>
 </html>

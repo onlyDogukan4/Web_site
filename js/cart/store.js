@@ -1,10 +1,11 @@
 import { unitPrice } from '../../lib/pricing.js';
+import { fixQty, conceptVariant } from '../../lib/cups.js';
 
 // source of truth
 if (typeof window !== 'undefined') {
     if (!window.asmaliCart) {
         window.asmaliCart = (JSON.parse(localStorage.getItem('cart') || '[]')).map((item) => ({
-            ...item,
+            ...item, ...(item?.isConcept ? { quantity: fixQty(item.quantity) } : {}),
             price: isNaN(parseFloat(item.price)) || parseFloat(item.price) <= 0 ? 15.0 : parseFloat(item.price),
         }));
     }
@@ -64,7 +65,8 @@ export function repriceFromCatalog() {
     const cat = typeof window !== 'undefined' && window.asmaliCatalog;
     if (!cat || !Array.isArray(cat.products)) return;
     getCart().forEach((item) => {
-        if (item.isConcept || item.isPackage) return;
+        if (item.isConcept) { const [z, l] = String(item.variantKey || '').split('-'), v = conceptVariant((cat.concepts || []).find((c) => String(c.id) === String(item.conceptId)), z, l); if (v) item.price = v.price; return; }
+        if (item.isPackage) return;
         const p = cat.products.find((x) => String(x.id) === String(item.id));
         if (p) item.price = unitPrice(p, item.quantity || 1, cat.campaigns || []);
     });

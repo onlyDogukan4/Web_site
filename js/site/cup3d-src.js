@@ -38,11 +38,25 @@ function wrapText(g, text, max) {
     return out;
 }
 
+const wave = (g, H, y0, amp, n, color) => { g.fillStyle = color; g.beginPath(); g.moveTo(0, H); for (let x = 0; x <= W; x += 16) g.lineTo(x, H * y0 + Math.sin((x / W) * Math.PI * 2 * n) * H * amp); g.lineTo(W, H); g.fill(); };
+const around = (g, text, H, y, px, color, n) => { g.fillStyle = color; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `700 ${Math.round(H * px)}px Figtree, system-ui, sans-serif`; for (let i = 0; i <= n; i++) g.fillText(text, (W / n) * i, H * y); };
+const rnd = (seed) => () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+function gear(g, x, y, r, a) { g.beginPath(); for (let i = 0; i < 40; i++) { const t = (i / 40) * Math.PI * 2 + a, q = i % 4 < 2 ? r : r * 0.78; g.lineTo(x + Math.cos(t) * q, y + Math.sin(t) * q); } g.closePath(); g.moveTo(x + r * 0.34, y); g.arc(x, y, r * 0.34, 0, 7); g.stroke(); }
+/** Hazır tasarımların bardak çevresindeki deseni. Logo alanı (üst-orta) boş bırakılır. */
+const THEME = {
+    ofis(g, H) { wave(g, H, 0.74, 0.035, 3, '#c9d6e6'); wave(g, H, 0.79, 0.035, 3, '#1f3a5f'); g.fillStyle = '#1f3a5f'; g.fillRect(0, H * 0.055, W, H * 0.012); around(g, 'iyi çalışmalar', H, 0.915, 0.062, '#fff', 4); },
+    fuar(g, H) { const y = H * 0.76, w = W / 32; g.fillStyle = '#b3261e'; g.fillRect(0, y, W, H); g.fillStyle = '#ecd08a'; for (let i = -1; i < 33; i += 2) { g.beginPath(); g.moveTo(i * w, y + H * 0.075); g.lineTo(i * w + w, y); g.lineTo(i * w + w * 2, y); g.lineTo(i * w + w, y + H * 0.075); g.fill(); } g.fillStyle = '#b3261e'; g.fillRect(0, H * 0.05, W, H * 0.03); around(g, 'standımıza hoş geldiniz', H, 0.915, 0.055, '#fff', 4); },
+    sanayi(g, H) { g.strokeStyle = 'rgba(60,66,72,.2)'; g.lineWidth = 7; for (let i = 0; i < 4; i++) { gear(g, (i + 0.5) * (W / 4), H * 0.24, H * 0.12, i); gear(g, (i + 0.5) * (W / 4) + H * 0.15, H * 0.42, H * 0.085, i + 0.2); } const y = H * 0.75, w = W / 40; g.fillStyle = '#23272b'; g.fillRect(0, y, W, H); g.fillStyle = '#f2b705'; g.fillRect(0, y, W, H * 0.07); g.fillStyle = '#23272b'; for (let i = 0; i < 42; i += 2) { g.beginPath(); g.moveTo(i * w - w, y + H * 0.07); g.lineTo(i * w, y); g.lineTo(i * w + w, y); g.lineTo(i * w, y + H * 0.07); g.fill(); } around(g, 'kolay gelsin', H, 0.91, 0.066, '#f2b705', 4); },
+    kafe(g, H) { const r = rnd(7); for (let i = 0; i < 64; i++) { const x = (i + 0.5) * (W / 64), y = H * (i % 2 ? 0.07 : 0.7) + (r() - 0.5) * H * 0.05; g.save(); g.translate(x, y); g.rotate(r() * 3); g.fillStyle = '#d9c3ad'; g.beginPath(); g.ellipse(0, 0, 15, 22, 0, 0, 7); g.fill(); g.strokeStyle = '#fefefc'; g.lineWidth = 4; g.beginPath(); g.moveTo(0, -18); g.quadraticCurveTo(8, 0, 0, 18); g.stroke(); g.restore(); } wave(g, H, 0.8, 0.028, 5, '#5b3a24'); around(g, 'afiyet olsun', H, 0.92, 0.066, '#f3e4d2', 4); },
+    restoran(g, H) { const n = 64, w = W / n, y = H * 0.75; for (let i = 0; i < n; i++) for (let j = 0; j < 3; j++) { const k = (i % 2) + (j % 2); if (k) { g.fillStyle = `rgba(63,115,48,${k * 0.4})`; g.fillRect(i * w, y + j * w, w, w); } } const b = y + 3 * w; g.fillStyle = '#3f7330'; g.fillRect(0, b, W, H - b); g.fillRect(0, H * 0.055, W, H * 0.02); around(g, 'yine bekleriz', H, (b / H + 1) / 2, 0.058, '#fff', 4); },
+    acilis(g, H) { const r = rnd(11), c = ['#b3261e', '#ecd08a', '#3f7330', '#e58a7f']; for (let i = 0; i < 190; i++) { const x = r() * W, top = r() < 0.55, y = H * (top ? 0.03 + r() * 0.13 : 0.64 + r() * 0.12); g.save(); g.translate(x, y); g.rotate(r() * 3); g.fillStyle = c[i % 4]; if (i % 3) g.fillRect(-10, -5, 20, 10); else { g.beginPath(); g.arc(0, 0, 8, 0, 7); g.fill(); } g.restore(); } g.fillStyle = '#b3261e'; g.fillRect(0, H * 0.79, W, H); g.fillStyle = '#ecd08a'; g.fillRect(0, H * 0.79, W, H * 0.014); around(g, 'açılışımıza hoş geldiniz', H, 0.905, 0.053, '#fff', 4); },
+};
+
 /** Bir yüzün baskısı: logo, altında yazı. Boşsa silik yer tutucu. */
 function artwork(s, H, mark) {
     const [fw, fh] = FIT[s.logoSize] || FIT.m, bw = Math.round(W * fw * 1.12), c = document.createElement('canvas'), g = c.getContext('2d');
     c.width = bw; c.height = H;
-    const text = String(s.text || '').trim().slice(0, 160), top = H * 0.13, avail = H * 0.72;
+    const text = String(s.text || '').trim().slice(0, 160), top = H * (s.theme ? 0.12 : 0.13), avail = H * (s.theme ? 0.54 : 0.72);
     let lines = [], fs = 0;
     const font = (n, wgt = 700) => { g.font = `${wgt} ${n}px Figtree, system-ui, sans-serif`; };
     if (text) { fs = Math.round(H * (s.logo ? 0.08 : 0.13)); do { font(fs); lines = wrapText(g, text, bw * 0.9); fs -= 2; } while (fs > 26 && (lines.length * fs * 1.2 > avail * (s.logo ? 0.3 : 0.9) || lines.some((l) => g.measureText(l).width > bw * 0.9))); lines = lines.slice(0, 5); }
@@ -54,14 +68,14 @@ function artwork(s, H, mark) {
     g.textAlign = 'center'; g.textBaseline = 'top'; g.fillStyle = '#22301b';
     lines.forEach((l, i) => { font(fs); g.fillText(l, bw / 2, y + i * fs * 1.2); });
     if (!s.logo && !text && mark) {
-        g.strokeStyle = g.fillStyle = 'rgba(63,115,48,.42)'; g.lineWidth = 5; g.setLineDash([20, 15]); g.beginPath(); g.roundRect(bw * 0.12, H * 0.3, bw * 0.76, H * 0.36, 28); g.stroke();
-        font(H * 0.09); g.fillText('Logonuz', bw / 2, H * 0.385); font(H * 0.065, 600); g.fillText('burada', bw / 2, H * 0.505);
+        g.strokeStyle = g.fillStyle = 'rgba(63,115,48,.42)'; g.lineWidth = 5; g.setLineDash([20, 15]); g.beginPath(); g.roundRect(bw * 0.12, H * (s.theme ? 0.22 : 0.3), bw * 0.76, H * 0.36, 28); g.stroke();
+        font(H * 0.09); g.fillText('Logonuz', bw / 2, H * (s.theme ? 0.305 : 0.385)); font(H * 0.065, 600); g.fillText('burada', bw / 2, H * (s.theme ? 0.425 : 0.505));
     }
     return c;
 }
 
 export function createCup(host, init = {}) {
-    const s = { size: '6.5oz', lid: 'nolid', logo: null, text: '', sides: 1, logoSize: 'm', mark: true, ...init };
+    const s = { size: '6.5oz', lid: 'nolid', logo: null, text: '', sides: 1, logoSize: 'm', mark: true, theme: '', ...init };
     const canvas = document.createElement('canvas'); canvas.className = 'cup3d'; host.appendChild(canvas);
     const r = new WebGLRenderer({ canvas, antialias: true, alpha: true });
     r.outputColorSpace = SRGBColorSpace; r.toneMapping = NoToneMapping; r.shadowMap.enabled = true; r.shadowMap.type = PCFSoftShadowMap;
@@ -103,6 +117,7 @@ export function createCup(host, init = {}) {
         const [rt, rb, h] = DIM[s.size] || DIM['6.5oz'], rm = (rt + rb) / 2, H = Math.round((Math.hypot(h, rt - rb) / (2 * Math.PI * rm)) * W);
         if (tex.height !== H) { tex.height = H; map.dispose(); }
         const g = tex.getContext('2d'); g.fillStyle = '#fefefc'; g.fillRect(0, 0, W, H);
+        THEME[s.theme]?.(g, H);
         const seam = g.createLinearGradient(0, 0, 14, 0); seam.addColorStop(0, 'rgba(60,70,50,.26)'); seam.addColorStop(1, 'rgba(60,70,50,0)'); g.fillStyle = seam; g.fillRect(0, 0, 14, H);
         const put = (art, u) => { // koninin daralmasını satır satır dengeler: logo eğilmeden durur
             for (let y = 0; y < H; y += 2) { const rad = rt + (rb - rt) * (y / H), w = (art.width * rm) / rad; g.drawImage(art, 0, y, art.width, 2, W * u - w / 2, y, w, 2); }

@@ -1,4 +1,5 @@
 import { getCart, setCart, saveCart } from './store.js';
+import { fixQty, QTY_STEP } from '../../lib/cups.js';
 import { loadCatalog } from './catalog.js';
 import { updateCartDisplay, openCart, bump } from './display.js';
 
@@ -12,7 +13,7 @@ export function addToCart(idOrItem, name, price) {
         item = { id: String(idOrItem), name: p?.name_tr || name || 'Ürün', image: p?.image || 'images/bardak.png', price: parseFloat(p?.price ?? price) || 0, quantity: 1 };
     }
     const cart = getCart(), found = cart.find((x) => String(x.id) === String(item.id));
-    const qty = Math.min(MAX, Math.max(1, Math.floor(item.quantity) || 1));
+    const qty = item.isConcept ? fixQty(item.quantity) : Math.min(MAX, Math.max(1, Math.floor(item.quantity) || 1));
     if (found) found.quantity = Math.min(MAX, found.quantity + qty);
     else cart.push({ ...item, id: String(item.id), quantity: qty });
     saveCart(); updateCartDisplay(); bump();
@@ -36,11 +37,11 @@ export function setItemQuantity(id, value) {
     if (!item) return;
     const q = Math.floor(Number(value));
     if (!(q > 0)) return removeFromCart(id);
-    item.quantity = Math.min(MAX, q); saveCart(); updateCartDisplay();
+    item.quantity = item.isConcept ? fixQty(q) : Math.min(MAX, q); saveCart(); updateCartDisplay();
 }
 export function updateItemQuantity(id, change) {
     const item = getCart().find((x) => String(x.id) === String(id));
-    if (item) setItemQuantity(id, item.quantity + change);
+    if (item) setItemQuantity(id, item.quantity + change * (item.isConcept ? QTY_STEP : 1));
 }
 
 /** Sohbet danışmanı ürünü adıyla ekler (her sayfada çalışır). */

@@ -15,27 +15,19 @@
     <link rel="apple-touch-icon" href="icon-192.png">
     <link rel="preload" href="fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
-    <link rel="stylesheet" href="style.css?v=20261231d">
-    <link rel="stylesheet" href="chatbot.css?v=20261231d">
-    <script src="js/site/boot.js?v=20261231d"></script>
-    <script src="preview.js?v=20261231d"></script>
+    <link rel="stylesheet" href="style.css?v=20261231e">
+    <link rel="stylesheet" href="chatbot.css?v=20261231e">
+    <script src="js/site/boot.js?v=20261231e"></script>
+    <script src="preview.js?v=20261231e"></script>
 
-    <link rel="stylesheet" href="css/index-page.css?v=20261231d">
+    <link rel="stylesheet" href="css/index-page.css?v=20261231e">
 </head>
 <body>
-    <!-- Arama (sticky bar) -->
-    <div class="search-bar-sticky" id="search-bar">
-        <div class="search-bar-inner">
-            <i class="fas fa-search search-bar-icon"></i>
-            <input type="text" id="search-input" class="search-bar-input"
-                   placeholder="Ürün ara..."
-                   data-tr-placeholder="Ürün ara..."
-                   data-en-placeholder="Search products...">
-            <span class="search-bar-count" id="search-count"></span>
-            <button class="search-bar-close" id="close-search" title="Kapat">
-                <i class="fas fa-times"></i>
-            </button>
-        </div>
+    <div class="sr" id="search-overlay" role="dialog" aria-modal="true" aria-label="Sitede ara" hidden>
+        <form class="sr-box" id="site-search" role="search">
+            <div class="sr-field"><i class="fas fa-search" aria-hidden="true"></i><input type="search" id="search-input" autocomplete="off" aria-label="Ne arıyorsunuz?" placeholder="Bardak, kapak, fuar, kargo..."><button type="button" id="close-search" aria-label="Aramayı kapat"><i class="fas fa-times" aria-hidden="true"></i></button></div>
+            <div class="sr-list" id="search-results" aria-live="polite"></div>
+        </form>
     </div>
 
     <!-- Navbar -->
@@ -98,10 +90,23 @@
         </section>
 
         <div id="ref-slot"></div>
+        <section class="proof">
+        <div class="container">
+            <h2 data-tr="Küçük ikramın karşılığı büyük olabilir" data-en="A small treat can go a long way">Küçük ikramın karşılığı büyük olabilir</h2>
+            <p class="proof-lead" data-tr="Atölyenize, fabrikanıza ya da standınıza gelen müşteriye verdiğiniz çay, adınızı da eline bırakır. Araştırmalar da bunu destekliyor." data-en="The tea you offer a visitor also puts your name in their hand. Research backs this up.">Atölyenize, fabrikanıza ya da standınıza gelen müşteriye verdiğiniz çay, adınızı da eline bırakır. Araştırmalar da bunu destekliyor.</p>
+            <dl class="proof-grid">
+                <div><dt>2 kattan fazla</dt><dd><span data-tr="Görüşmeye küçük bir hediyeyle başlayan satış temsilcilerinin ortalama cirosu, hediyesiz görüşmelere göre." data-en="Average sales of reps who opened the meeting with a small gift, compared with meetings without one.">Görüşmeye küçük bir hediyeyle başlayan satış temsilcilerinin ortalama cirosu, hediyesiz görüşmelere göre.</span> <a href="https://www.ifo.de/DocDL/cesifo1_wp5888.pdf" target="_blank" rel="noopener">Zürih ve Lozan Üniv., 2016</a></dd></div>
+                <div><dt>%31</dt><dd><span data-tr="Mağazada küçük bir hediye alan müşterinin harcamasındaki artış." data-en="Increase in spending by shoppers who received a small gift in store.">Mağazada küçük bir hediye alan müşterinin harcamasındaki artış.</span> <a href="https://www.bi.no/en/research/business-review/articles/2026/03/giving-without-asking/" target="_blank" rel="noopener">BI Norveç İşletme Okulu, 2026</a></dd></div>
+                <div><dt>%72</dt><dd><span data-tr="Bir tanıtım ürünü sayesinde alışveriş yaptığını söyleyenlerin oranı." data-en="Share of people who say a promotional product led them to buy.">Bir tanıtım ürünü sayesinde alışveriş yaptığını söyleyenlerin oranı.</span> <a href="https://www.ppai.org/wp-content/uploads/2025/10/Promos-5-Second-Impact-PPAI-Research-2025.pdf" target="_blank" rel="noopener">PPAI, 1.000 kişi, ABD, 2025</a></dd></div>
+            </dl>
+            <p class="proof-note" data-tr="Araştırmalar küçük hediyeler ve tanıtım ürünleri üzerinedir, logolu bardağa özel değildir. İlk çalışmada artış mevcut müşterilerde görüldü. Sonuçlar işletmeye göre değişir." data-en="The studies cover small gifts and promotional products, not logo cups specifically. In the first study the increase was seen with existing customers. Results vary by business.">Araştırmalar küçük hediyeler ve tanıtım ürünleri üzerinedir, logolu bardağa özel değildir. İlk çalışmada artış mevcut müşterilerde görüldü. Sonuçlar işletmeye göre değişir.</p>
+        </div>
+    </section>
+
         <!-- Ürünler -->
         <section class="container" id="urunler">
             <h2 class="section-title" data-tr="Hazır ürünler" data-en="Ready products">Hazır ürünler</h2>
-            <div class="products-wrap"><div class="products" id="products-container"></div><aside class="products-oos" id="products-oos" hidden></aside></div>
+            <div class="products" id="products-container"></div>
             <div id="product-pagination" class="product-pages"></div>
         </section>
 
@@ -196,6 +201,7 @@
             <div class="footer-column footer-brand">
                 <a href="index.html" class="footer-logo" aria-label="Asmalı Ambalaj ana sayfa"><img src="images/logo-light.svg" alt="Asmalı Ambalaj" width="170" height="80"></a>
                 <p data-tr="Niğde Bor'da üretilen karton bardak ve ambalaj. Logonuzu yükleyin, bardağınız size özel basılsın." data-en="Paper cups and packaging made in Bor, Niğde. Upload your logo and get cups printed for you.">Niğde Bor'da üretilen karton bardak ve ambalaj. Logonuzu yükleyin, bardağınız size özel basılsın.</p>
+                <a class="footer-ty" href="https://www.trendyol.com/magaza/asmali-ambalaj-m-446127?sst=0" target="_blank" rel="noopener"><i class="fas fa-bag-shopping" aria-hidden="true"></i> Trendyol mağazamız</a>
                 <div class="social-icons">
                     <a href="https://wa.me/905304640120" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
                     
@@ -232,10 +238,10 @@
     </footer>
 
 
-    <script type="module" src="js/cart/index.js?v=20261231d"></script>
-    <script type="module" src="js/pages/index.js?v=20261231d"></script>
-    <script src="js/site/nav-active.js?v=20261231d" defer></script>
-    <script src="js/mobile.js?v=20261231d" defer></script>
-    <script src="chatbot.js?v=20261231d" defer></script>
+    <script type="module" src="js/cart/index.js?v=20261231e"></script>
+    <script type="module" src="js/pages/index.js?v=20261231e"></script>
+    <script src="js/site/nav-active.js?v=20261231e" defer></script>
+    <script src="js/mobile.js?v=20261231e" defer></script>
+    <script src="chatbot.js?v=20261231e" defer></script>
 </body>
 </html>

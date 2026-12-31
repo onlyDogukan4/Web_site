@@ -95,7 +95,7 @@ export function fillVariationInputs(savedData = {}) {
                 </div>
                 <div style="display:flex; flex-direction:column; gap:3px;">
                     <label style="font-size:10px; font-weight:700; color:#d4af37;">FİYAT (₺)</label>
-                    <input type="number" step="0.01" value="${data.price||15.0}" oninput="updateVarPrice('${key}', this.value)" style="width:100%; padding:8px; border:1px solid #d4af37; border-radius:8px; font-size:12px; font-weight:800; color:#b45309;">
+                    ${combo.ld ? '<p style="font-size:13px;color:#64748b;margin:0">Kapaksız fiyatın 1,7 katı, kendiliğinden hesaplanır</p>' : `<input type="number" step="0.01" value="${data.price||15.0}" oninput="updateVarPrice('${key}', this.value)" style="width:100%; padding:8px; border:1px solid #d4af37; border-radius:8px; font-size:12px; font-weight:800; color:#b45309;">`}
                 </div>
             </div>
             <div class="drop-zone" id="dz-${key}" style="height:80px; padding:5px; margin-bottom:0; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:10px;">

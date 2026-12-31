@@ -164,7 +164,7 @@
         },
         {
             "source": "/fuar",
-            "destination": "/konsept-bardaklar",
+            "destination": "/konsept-bardaklar#fuar",
             "permanent": false
         }
     ]

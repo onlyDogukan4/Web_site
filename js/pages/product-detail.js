@@ -21,6 +21,7 @@ export function openProductDetail(id) {
     document.getElementById('detail-desc').textContent = isEn
         ? p.description_en || p.description_tr || ''
         : p.description_tr || '';
+    const add = document.getElementById('detail-add-btn'); add.dataset.label ||= add.innerHTML; add.disabled = p.status === 'oos'; add.innerHTML = add.disabled ? 'Stokta yok' : add.dataset.label;
     document.getElementById('detail-add-btn').onclick = () => {
         document.getElementById('product-detail-modal').style.display = 'none';
         window.addToCart(p.id);

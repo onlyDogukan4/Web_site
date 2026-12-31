@@ -27,12 +27,14 @@
                     <div class="st-place" id="st-place" hidden><div class="st-chips" role="radiogroup" aria-label="Logo boyutu"><button type="button" role="radio" data-ls="s">Küçük</button><button type="button" role="radio" data-ls="m">Orta</button><button type="button" role="radio" data-ls="l">Büyük</button></div><div class="st-chips" role="radiogroup" aria-label="Logonun yeri"><button type="button" role="radio" data-sides="1">Tek yüz</button><button type="button" role="radio" data-sides="2">İki yüz</button></div></div>
                     <label class="st-label" for="st-note">Bardakta yazı olsun mu? <small>isteğe bağlı</small></label><textarea id="st-note" class="cf-input" rows="2" maxlength="160" placeholder="Örn. işletme adınız, isim veya tarih"></textarea></div>
                 <div class="st-group"><h2 id="l-size">Bardağı seçin</h2><div class="st-sizes" id="st-sizes" role="radiogroup" aria-labelledby="l-size"></div><div class="st-seg" role="radiogroup" aria-label="Kapak"><button type="button" role="radio" data-lid="nolid">Kapaksız</button><button type="button" role="radio" data-lid="lid">Kapaklı</button></div></div>
-                <div class="st-group"><h2><label for="st-qty">Kaç adet?</label></h2><div class="st-qtyrow"><div class="qty"><button type="button" data-step="-10" aria-label="10 azalt">−</button><input type="number" inputmode="numeric" id="st-qty" min="1" max="10000" value="100"><button type="button" data-step="10" aria-label="10 artır">+</button></div><div class="line-presets" id="st-qtys"></div></div></div>
+                <div class="st-group"><h2><label for="st-qty">Kaç adet?</label></h2><div class="st-qtyrow"><div class="qty"><button type="button" data-step="-1" aria-label="1.000 azalt">−</button><input type="number" inputmode="numeric" id="st-qty" min="1000" step="1000" value="3000"><button type="button" data-step="1" aria-label="1.000 artır">+</button></div><div class="line-presets" id="st-qtys"></div></div></div>
                 <div class="st-group"><h2><label for="st-phone">Size nereden ulaşalım?</label></h2><input type="tel" id="st-phone" class="cf-input" inputmode="tel" autocomplete="tel" maxlength="17" placeholder="Cep telefonunuz, 05XX XXX XX XX" aria-describedby="st-phone-help st-phone-err"><p class="cf-err" id="st-phone-err" role="alert" hidden></p><p class="st-help" id="st-phone-help">Tasarımı onayınıza sunmak için bu numaradan arayacağız ya da WhatsApp'tan yazacağız. <a href="kvkk.html" target="_blank">KVKK</a></p></div>
                 <div class="st-buy"><div><span id="st-unit"></span><b id="st-total" aria-live="polite"></b></div><button type="button" class="btn" id="st-add">Sepete ekle</button></div>
             </div>
         </section>
     </main>
+
+    <!-- @include partials/site/proof.html -->
 
     <!-- @include partials/site/cart-shell.html -->
     <!-- @include partials/index/profile-modal.html -->

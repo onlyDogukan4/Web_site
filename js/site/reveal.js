@@ -3,7 +3,7 @@ import { sizeLabel } from '../../lib/cups.js';
 import { loadCup3d } from './cup3d-load.js';
 const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-export function revealCup({ item, logoOnCup = false, art = null }) {
+export function revealCup({ item, logoOnCup = false, art = null, theme = '' }) {
     document.getElementById('cup-reveal')?.remove();
     const last = document.activeElement, [size, lid] = String(item.variantKey).split('-');
     const el = document.createElement('div');
@@ -25,9 +25,10 @@ export function revealCup({ item, logoOnCup = false, art = null }) {
     document.addEventListener('keydown', key);
     el.addEventListener('click', (e) => { if (e.target === el) close(); });
     document.body.appendChild(el);
-    if (item.preview) loadCup3d().then(({ createCup }) => {
+    if (logoOnCup) loadCup3d().then(async ({ createCup, prepareLogo }) => {
+        if (!art && item.logo && !item.logoPdf) art = (await prepareLogo(item.logo)).canvas;
         if (gone) return; const box = el.querySelector('.rv-cup');
-        cup = createCup(box, { size, lid, logo: art, text: item.note, sides: item.sides, logoSize: item.logoSize, mark: false }); box.classList.add('has-3d'); cup.spin(0.011);
+        cup = createCup(box, { size, lid, theme, logo: art, text: item.note, sides: item.sides, logoSize: item.logoSize, mark: false }); box.classList.add('has-3d'); cup.spin(0.011);
     }).catch(() => { /* fotoğraf kalır */ });
     el.querySelector('#rv-more').onclick = close;
     el.querySelector('#rv-cart').onclick = () => { close(); window.openCart?.(); };

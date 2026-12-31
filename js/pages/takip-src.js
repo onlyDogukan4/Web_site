@@ -6,11 +6,11 @@ const STEPS = [
     { k: 'kargoda', t: 'Kargoda', i: 'fa-truck-fast', d: 'Siparişiniz yola çıktı.' },
     { k: 'teslim', t: 'Teslim Edildi', i: 'fa-circle-check', d: 'Afiyet olsun!' },
 ];
-const LABEL = { 'onay-bekliyor': 'Onay bekliyor', alindi: 'Sipariş alındı', hazirlaniyor: 'Hazırlanıyor', kargoda: 'Kargoda', teslim: 'Teslim edildi', 'odeme-bekleniyor': 'Ödeme bekleniyor', 'odeme-reddedildi': 'Ödeme reddedildi', 'odeme-alindi': 'Ödeme alındı' };
+const LABEL = { teklif: 'Teklif hazırlanıyor', 'onay-bekliyor': 'Onay bekliyor', alindi: 'Sipariş alındı', hazirlaniyor: 'Hazırlanıyor', kargoda: 'Kargoda', teslim: 'Teslim edildi', 'odeme-bekleniyor': 'Ödeme bekleniyor', 'odeme-reddedildi': 'Ödeme reddedildi', 'odeme-alindi': 'Ödeme alındı' };
 const STEP_OF = { 'onay-bekliyor': 0, 'odeme-alindi': 0, 'odeme-bekleniyor': 0, alindi: 0, hazirlaniyor: 1, kargoda: 2, teslim: 3 };
 
 const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const money = (v) => (parseFloat(v) > 0 ? '₺' + parseFloat(v).toLocaleString('tr-TR', { minimumFractionDigits: 2 }) : 'Bilgi bekleniyor');
+const money = (v) => (parseFloat(v) > 0 ? '₺' + parseFloat(v).toLocaleString('tr-TR', { minimumFractionDigits: 2 }) : '');
 const ago = (d) => { const t = new Date(d); if (isNaN(t)) return ''; const m = Math.round((Date.now() - t) / 60000); if (m < 1) return 'az önce'; if (m < 60) return m + ' dk önce'; if (m < 1440) return Math.round(m / 60) + ' sa önce'; return t.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long' }); };
 
 export function getMyOrders() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; } }

@@ -1,7 +1,7 @@
 // Hikayeler: yuvarlak kapaklar + tam ekran izleyici. İçerik /api/stories (Yönetim → Hikayeler).
 const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const okLink = (l) => /^(https:\/\/|\/(?!\/)|#|[a-z0-9-]+\.html([?#].*)?$)/i.test(l || '');
-const isCup = (src) => /\.png(\?|$)/i.test(src || '');
+const isCup = (src) => /\.png(\?|$)|\/konsept\//i.test(src || '');
 let list = null;
 
 export async function loadStories() {
