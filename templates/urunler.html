@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <!-- @set title Ürünler | Karton Bardak, Kapak ve Karıştırıcı | Asmalı Ambalaj -->
+    <!-- @set description Karton bardak, bardak kapağı ve ahşap karıştırıcı. Niğde Bor'dan Türkiye'nin her yerine kargo. -->
+    <!-- @include partials/site/head.html -->
+    <link rel="stylesheet" href="css/index-page.css?v={{version}}">
+</head>
+<body>
+    <!-- @include partials/site/search-overlay.html -->
+    <!-- @include partials/site/navbar.html -->
+
+    <header class="page-header-premium"><div class="container"><h1 data-tr="Ürünler" data-en="Products">Ürünler</h1><p data-tr="Bardak, kapak ve karıştırıcı. Sepete ekleyin, kargoyla gelsin." data-en="Cups, lids and stirrers. Add to cart and we ship them.">Bardak, kapak ve karıştırıcı. Sepete ekleyin, kargoyla gelsin.</p></div></header>
+    <main>
+        <!-- @include partials/index/products-section.html -->
+        <!-- @include partials/index/packages-section.html -->
+        <section class="container"><div class="to-design"><img src="images/konsept/sanayi.webp" alt="" width="560" height="560" loading="lazy"><div><h2 data-tr="Bardakta kendi logonuz olsun" data-en="Put your own logo on the cup">Bardakta kendi logonuz olsun</h2><p data-tr="Logonuzu yükleyin, bardağı çevirip inceleyin, beğenince sipariş verin." data-en="Upload your logo, turn the cup around and order when you like it.">Logonuzu yükleyin, bardağı çevirip inceleyin, beğenince sipariş verin.</p></div><a class="btn" href="konsept-bardaklar.html" data-tr="Bardağımı tasarla" data-en="Design my cup">Bardağımı tasarla</a></div></section>
+    </main>
+
+    <!-- @include partials/site/cart-shell.html -->
+    <!-- @include partials/index/profile-modal.html -->
+    <!-- @include partials/index/product-detail-modal.html -->
+    <!-- @include partials/site/footer.html -->
+
+    <script type="module" src="js/cart/index.js?v={{version}}"></script>
+    <script type="module" src="js/pages/index.js?v={{version}}"></script>
+    <script src="js/site/nav-active.js?v={{version}}" defer></script>
+    <script src="js/mobile.js?v={{version}}" defer></script>
+    <script src="chatbot.js?v={{version}}" defer></script>
+</body>
+</html>

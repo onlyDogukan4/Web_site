@@ -1,0 +1,194 @@
+<!-- Otomatik üretilir — düzenlemek için templates/ ve partials/ kullanın; npm run build:html -->
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#b3261e">
+    <title>Ürünler | Karton Bardak, Kapak ve Karıştırıcı | Asmalı Ambalaj</title>
+    <meta name="description" content="Karton bardak, bardak kapağı ve ahşap karıştırıcı. Niğde Bor'dan Türkiye'nin her yerine kargo.">
+    <meta property="og:title" content="Ürünler | Karton Bardak, Kapak ve Karıştırıcı | Asmalı Ambalaj">
+    <meta property="og:description" content="Karton bardak, bardak kapağı ve ahşap karıştırıcı. Niğde Bor'dan Türkiye'nin her yerine kargo.">
+    <meta property="og:image" content="/images/og.png">
+    <meta property="og:type" content="website">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <link rel="preload" href="fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="style.css?v=20261231h">
+    <link rel="stylesheet" href="chatbot.css?v=20261231h">
+    <script src="js/site/boot.js?v=20261231h"></script>
+    <script src="preview.js?v=20261231h"></script>
+
+    <link rel="stylesheet" href="css/index-page.css?v=20261231h">
+</head>
+<body>
+    <div class="sr" id="search-overlay" role="dialog" aria-modal="true" aria-label="Sitede ara" hidden>
+        <form class="sr-box" id="site-search" role="search">
+            <div class="sr-field"><i class="fas fa-search" aria-hidden="true"></i><input type="search" id="search-input" autocomplete="off" aria-label="Ne arıyorsunuz?" placeholder="Bardak, kapak, fuar, kargo..."><button type="button" id="close-search" aria-label="Aramayı kapat"><i class="fas fa-times" aria-hidden="true"></i></button></div>
+            <div class="sr-list" id="search-results" aria-live="polite"></div>
+        </form>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container navbar-container">
+            <a href="index.html" class="logo" aria-label="Asmalı Ambalaj ana sayfa"><img src="images/logo.svg" alt="Asmalı Ambalaj" width="98" height="46" class="logo-img logo-img--light"><img src="images/logo-light.svg" alt="" width="98" height="46" class="logo-img logo-img--dark"></a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html" data-tr="Ana Sayfa" data-en="Home">Ana Sayfa</a></li>
+                <li><a href="urunler.html" data-tr="Ürünler" data-en="Products">Ürünler</a></li>
+                <li><a href="konsept-bardaklar.html" class="nav-design" data-tr="Bardağını Tasarla" data-en="Design Your Cup">Bardağını Tasarla</a></li>
+                <li><a href="takip.html" data-tr="Sipariş Takibi" data-en="Order Tracking">Sipariş Takibi</a></li>
+                <li><a href="sss.html" data-tr="S.S.S." data-en="F.A.Q.">S.S.S.</a></li>
+                <li><a href="about.html" data-tr="Hakkımızda" data-en="About Us">Hakkımızda</a></li>
+                <li class="lang-switch"><a href="#" id="lang-toggle">EN</a></li>
+            </ul>
+            <div class="nav-icons">
+                <i class="fas fa-search" id="open-search" role="button" tabindex="0" aria-label="Ara"></i>
+                <i class="fas fa-moon" id="theme-toggle" role="button" tabindex="0" aria-label="Açık/koyu tema"></i>
+                <i class="fas fa-shopping-cart" id="open-cart-modal" role="button" tabindex="0" aria-label="Sepeti aç">
+                    <span id="cart-count" style="display:none;">0</span>
+                </i>
+                <i class="fas fa-user-circle" id="open-profile-modal" role="button" tabindex="0" aria-label="Bilgilerim"></i>
+                <button type="button" class="hamburger" id="hamburger-btn" aria-label="Menüyü aç" aria-expanded="false" aria-controls="nav-links">
+                    <i class="fas fa-bars" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+
+    <header class="page-header-premium"><div class="container"><h1 data-tr="Ürünler" data-en="Products">Ürünler</h1><p data-tr="Bardak, kapak ve karıştırıcı. Sepete ekleyin, kargoyla gelsin." data-en="Cups, lids and stirrers. Add to cart and we ship them.">Bardak, kapak ve karıştırıcı. Sepete ekleyin, kargoyla gelsin.</p></div></header>
+    <main>
+        <!-- Ürünler -->
+        <section class="container" id="urunler">
+            <div class="products products--page" id="products-container"></div>
+            <div id="product-pagination" class="product-pages"></div>
+        </section>
+
+        <!-- Paketler -->
+        <section class="container" id="paketler" hidden>
+            <h2 class="section-title" data-tr="Avantajlı Paketler" data-en="Value Bundles">Avantajlı Paketler</h2>
+            <p class="packages-section-lead" data-tr="İhtiyacınız olan her şey tek bir pakette!" data-en="Everything you need in one package!">İhtiyacınız olan her şey tek bir pakette!</p>
+            <div id="packages-container"></div>
+        </section>
+
+        <section class="container"><div class="to-design"><img src="images/konsept/sanayi.webp" alt="" width="560" height="560" loading="lazy"><div><h2 data-tr="Bardakta kendi logonuz olsun" data-en="Put your own logo on the cup">Bardakta kendi logonuz olsun</h2><p data-tr="Logonuzu yükleyin, bardağı çevirip inceleyin, beğenince sipariş verin." data-en="Upload your logo, turn the cup around and order when you like it.">Logonuzu yükleyin, bardağı çevirip inceleyin, beğenince sipariş verin.</p></div><a class="btn" href="konsept-bardaklar.html" data-tr="Bardağımı tasarla" data-en="Design my cup">Bardağımı tasarla</a></div></section>
+    </main>
+
+    <!-- Sepet (tüm sayfalarda ortak) -->
+    <div id="cart-modal" class="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+        <div class="cart-header">
+            <button type="button" class="cart-icon-btn" id="cart-back" aria-label="Geri" hidden><i class="fas fa-arrow-left" aria-hidden="true"></i></button>
+            <h2 class="cart-header-title" id="cart-title">Sepetim</h2>
+            <button type="button" class="cart-icon-btn" id="cart-close-btn" aria-label="Sepeti kapat"><i class="fas fa-times" aria-hidden="true"></i></button>
+        </div>
+        <div class="cart-steps" id="cart-steps" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div id="cart-items-list"></div>
+        <div class="cart-drawer-footer" id="cart-foot"></div>
+    </div>
+    <div class="cart-overlay" id="cart-overlay" aria-hidden="true"></div>
+    <button type="button" id="cart-bar" class="cart-bar" hidden><span id="cart-bar-count"></span><b id="cart-bar-total"></b><span>Sepeti gör <i class="fas fa-arrow-right" aria-hidden="true"></i></span></button>
+
+    <!-- Profil -->
+    <div id="profile-modal" class="pf" role="dialog" aria-modal="true" aria-labelledby="pf-name">
+        <div class="pf-card">
+            <div class="pf-head">
+                <div class="pf-avatar" id="pf-avatar" aria-hidden="true"></div>
+                <div><h2 id="pf-name">Profilim</h2><p id="pf-sub"></p></div>
+                <button type="button" class="cart-icon-btn" id="pf-close" aria-label="Profili kapat"><i class="fas fa-times" aria-hidden="true"></i></button>
+            </div>
+            <div class="pf-tabs" role="tablist"><button type="button" role="tab" data-tab="info">Bilgilerim</button><button type="button" role="tab" data-tab="orders">Siparişlerim</button></div>
+            <div class="pf-body"><div id="pf-info" role="tabpanel"></div><div id="pf-orders" role="tabpanel" hidden></div></div>
+        </div>
+    </div>
+
+    <!-- Ürün Detay Modalı -->
+    <div id="product-detail-modal" class="modal">
+        <div class="modal-content" style="max-width:1000px;border-radius:40px!important;">
+            <span class="close-btn detail-close" style="z-index:10;font-size:40px;right:30px;top:20px;">&times;</span>
+            <div class="product-detail-container">
+                <div class="product-detail-image">
+                    <img id="detail-img" src="" alt="Ürün Detayı">
+                </div>
+                <div class="product-detail-info">
+                    <h2 id="detail-title">Ürün Adı</h2>
+                    <div id="detail-price" style="font-size:28px;font-weight:900;color:var(--primary);margin:15px 0;">₺0,00</div>
+                    <p id="detail-desc" style="color:var(--text-muted);line-height:1.7;margin-bottom:25px;"></p>
+                    <button id="detail-add-btn" class="btn-primary">
+                        <i class="fas fa-shopping-cart" style="margin-right:12px;"></i> SEPETE EKLE
+                    </button>
+                    <div style="margin-top:30px;display:flex;gap:20px;border-top:1px solid var(--border);padding-top:25px;">
+                        <div style="text-align:center;flex:1;">
+                            <i class="fas fa-certificate" style="color:var(--primary);font-size:24px;margin-bottom:10px;"></i>
+                            <p style="font-size:11px;font-weight:700;color:var(--text-muted);">%100 HİJYENİK</p>
+                        </div>
+                        <div style="text-align:center;flex:1;">
+                            <i class="fas fa-leaf" style="color:#10b981;font-size:24px;margin-bottom:10px;"></i>
+                            <p style="font-size:11px;font-weight:700;color:var(--text-muted);">GERİ DÖNÜŞÜMLÜ</p>
+                        </div>
+                        <div style="text-align:center;flex:1;">
+                            <i class="fas fa-shipping-fast" style="color:#f59e0b;font-size:24px;margin-bottom:10px;"></i>
+                            <p style="font-size:11px;font-weight:700;color:var(--text-muted);">HIZLI TESLİMAT</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container"><a class="ty" href="https://www.trendyol.com/magaza/asmali-ambalaj-m-446127?sst=0" target="_blank" rel="noopener">
+            <img src="images/trendyol.png" alt="Trendyol" width="96" height="96" loading="lazy">
+            <span class="ty-text"><b data-tr="Trendyol mağazamız" data-en="Our Trendyol store">Trendyol mağazamız</b><span data-tr="Ürünlerimizi Trendyol'dan da alabilirsiniz." data-en="You can also buy our products on Trendyol.">Ürünlerimizi Trendyol'dan da alabilirsiniz.</span></span>
+            <span class="ty-go"><span data-tr="Mağazaya git" data-en="Visit the store">Mağazaya git</span> <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+        </a></div>
+        <div class="container footer-content">
+            <div class="footer-column footer-brand">
+                <a href="index.html" class="footer-logo" aria-label="Asmalı Ambalaj ana sayfa"><img src="images/logo-light.svg" alt="Asmalı Ambalaj" width="170" height="80"></a>
+                <p data-tr="Niğde Bor'da üretilen karton bardak ve ambalaj. Logonuzu yükleyin, bardağınız size özel basılsın." data-en="Paper cups and packaging made in Bor, Niğde. Upload your logo and get cups printed for you.">Niğde Bor'da üretilen karton bardak ve ambalaj. Logonuzu yükleyin, bardağınız size özel basılsın.</p>
+                <div class="social">
+                    <a href="https://wa.me/905304640120" target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i><span>WhatsApp</span></a>
+                    <span class="soon"><i class="fab fa-instagram" aria-hidden="true"></i><span>Instagram<small data-tr="Yakında" data-en="Coming soon">Yakında</small></span></span>
+                    <span class="soon"><i class="fab fa-facebook-f" aria-hidden="true"></i><span>Facebook<small data-tr="Yakında" data-en="Coming soon">Yakında</small></span></span>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3 data-tr="Alışveriş" data-en="Shop">Alışveriş</h3>
+                <ul class="footer-links">
+                    <li><a href="urunler.html" data-tr="Ürünler" data-en="Products">Ürünler</a></li>
+                    <li><a href="konsept-bardaklar.html" data-tr="Bardağını tasarla" data-en="Design your cup">Bardağını tasarla</a></li>
+                    <li><a href="takip.html" data-tr="Sipariş takibi" data-en="Order tracking">Sipariş takibi</a></li>
+                    <li><a href="sss.html" data-tr="Sıkça sorulan sorular" data-en="F.A.Q.">Sıkça sorulan sorular</a></li>
+                    <li><a href="about.html" data-tr="Hakkımızda" data-en="About us">Hakkımızda</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Bilgilendirme</h3>
+                <ul class="footer-links">
+                    <li><a href="mesafeli-satis.html">Mesafeli satış sözleşmesi</a></li>
+                    <li><a href="iptal-iade.html">İptal ve iade</a></li>
+                    <li><a href="kvkk.html">KVKK aydınlatma metni</a></li>
+                    <li><a href="gizlilik.html">Gizlilik ve çerezler</a></li>
+                    <li><a href="iletisim.html">İletişim ve işlem rehberi</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3 data-tr="İletişim" data-en="Contact">İletişim</h3>
+                <a class="footer-contact-item" href="tel:+905304640120"><i class="fas fa-phone"></i><span>0530 464 01 20</span></a>
+                
+                <div class="footer-contact-item"><i class="fas fa-map-marker-alt"></i><span>Acıgöl, 187. Sk. Sanayi Sitesi No:54, 51700 Bor/Niğde</span></div>
+            </div>
+        </div>
+        <div class="container footer-bottom"><p>&copy; 2026 Asmalı Ambalaj Ltd. Şti.</p></div>
+    </footer>
+
+
+    <script type="module" src="js/cart/index.js?v=20261231h"></script>
+    <script type="module" src="js/pages/index.js?v=20261231h"></script>
+    <script src="js/site/nav-active.js?v=20261231h" defer></script>
+    <script src="js/mobile.js?v=20261231h" defer></script>
+    <script src="chatbot.js?v=20261231h" defer></script>
+</body>
+</html>

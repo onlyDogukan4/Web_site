@@ -1,6 +1,6 @@
 {
     "_not": "Şirket bilgileri tek yerden buradan gelir. Boş bırakılan alan sitede görünmez. Değiştirince: npm run build:html",
-    "version": "20261231g",
+    "version": "20261231h",
     "unvan": "Asmalı Ambalaj Ltd. Şti.",
     "adres": "Acıgöl, 187. Sk. Sanayi Sitesi No:54, 51700 Bor/Niğde",
     "telefon": "0530 464 01 20",

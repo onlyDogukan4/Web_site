@@ -22,6 +22,10 @@ export function renderProducts() {
     if (!container) return;
     const en = isEnglish(), nameOf = (p) => (en ? p.name_en || p.name_tr : p.name_tr);
     const live = [...state.products].sort((a, b) => (a.status === 'oos') - (b.status === 'oos'));   // stoktakiler önce
+    if ('home' in container.dataset) {   // ana sayfa: yalnızca stoktakiler, yatay kısa kart
+        container.innerHTML = live.filter((p) => p.status !== 'oos').slice(0, 3).map((p) => `<article class="mini"><img src="${esc(p.image || 'images/bardak.png')}" alt="" width="400" height="400"><div><h3>${esc(nameOf(p))}</h3><b>${money(unitPrice(p, 1, state.campaigns))}</b><div class="card-buy" data-pid="${esc(p.id)}">${buyHtml(p.id, false, en)}</div></div></article>`).join('');
+        container.closest('section').hidden = !container.innerHTML; return;
+    }
     const pages = Math.max(1, Math.ceil(live.length / PER_PAGE)); if (state.page > pages) state.page = 1;
 
     container.innerHTML = live.slice((state.page - 1) * PER_PAGE, state.page * PER_PAGE).map((p) => {
@@ -29,6 +33,7 @@ export function renderProducts() {
         const oos = p.status === 'oos';
         return `<article class="product-card ${oos ? 'is-oos' : ''}" id="p-${esc(p.id)}"><img src="${esc(p.image || 'images/bardak.png')}" alt="" class="product-img" loading="lazy" width="400" height="400" onclick="openProductDetail('${esc(p.id)}')">
             <div class="product-info"><h3 class="product-title"><button type="button" onclick="openProductDetail('${esc(p.id)}')">${esc(nameOf(p))}</button></h3>
+            ${p.description_tr ? `<p class="product-desc">${esc((en && p.description_en) || p.description_tr)}</p>` : ''}
             <div class="product-price">${was > eff ? `<s>${money(was)}</s> ` : ''}<span class="${oos ? 'price-struck' : ''}">${money(eff)}</span></div>
             <div class="card-buy" data-pid="${esc(p.id)}">${buyHtml(p.id, oos, en)}</div></div></article>`;
     }).join('') || `<p class="products-none">${en ? 'No products in stock right now.' : 'Şu an stokta hazır ürün yok.'}</p>`;

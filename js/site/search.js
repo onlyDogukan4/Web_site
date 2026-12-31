@@ -8,6 +8,7 @@ const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 const PAGES = [
     ['Bardağını tasarla', 'konsept-bardaklar.html', 'logo logolu ozel tasarim baski bardak yaptir konsept kisiye ozel', 'fa-pen-nib'],
     ['100.000 adet ve üstü için özel teklif', 'konsept-bardaklar.html?adet=100000', 'teklif toptan yuksek adet 100 bin 100000 fiyat al', 'fa-file-signature'],
+    ['Tüm ürünler', 'urunler.html', 'urunler urun liste bardak kapak karistirici fiyat', 'fa-box'],
     ['Sipariş takibi', 'takip.html', 'siparis takip kargo nerede durum numara', 'fa-truck-fast'],
     ['Sıkça sorulan sorular', 'sss.html', 'kargo teslimat ucretsiz sss soru yardim odeme havale eft', 'fa-circle-question'],
     ['İptal ve iade', 'iptal-iade.html', 'iade iptal degisim cayma', 'fa-rotate-left'],
@@ -26,7 +27,7 @@ async function draw() {
     const pg = PAGES.filter(([n, , k]) => hit(`${n} ${k}`)).slice(0, q ? 3 : 2);
     const row = (href, img, name, sub, cls = '') => `<a class="sr-row ${cls}" href="${esc(href)}">${img}<span><b>${esc(name)}</b><small>${esc(sub)}</small></span><i class="fas fa-chevron-right" aria-hidden="true"></i></a>`;
     const pic = (s) => `<img src="${esc(s)}" alt="">`;
-    box.innerHTML = pr.map((p) => row(`index.html#p-${encodeURIComponent(p.id)}`, pic(p.image || 'images/bardak.png'), p.name_tr, p.status === 'oos' ? 'Stokta yok' : '₺' + unitPrice(p, 1, campaigns).toLocaleString('tr-TR'), p.status === 'oos' ? 'is-oos' : '')).join('')
+    box.innerHTML = pr.map((p) => row(`urunler.html#p-${encodeURIComponent(p.id)}`, pic(p.image || 'images/bardak.png'), p.name_tr, p.status === 'oos' ? 'Stokta yok' : '₺' + unitPrice(p, 1, campaigns).toLocaleString('tr-TR'), p.status === 'oos' ? 'is-oos' : '')).join('')
         + co.map((c) => row(`konsept-bardaklar.html#${encodeURIComponent(c.id)}`, pic(c.base_image), c.name, 'Logonuzla tasarlayın')).join('')
         + pg.map(([n, u, , i]) => row(u, `<em><i class="fas ${i}" aria-hidden="true"></i></em>`, n, 'Sayfa')).join('')
         || `<p class="sr-none">“${esc($('search-input').value)}” için sonuç yok. <a href="konsept-bardaklar.html">Bardağınızı tasarlayın</a> ya da <button type="button" data-chat>Mr. Karton'a sorun</button>.</p>`;

@@ -165,7 +165,6 @@ body.cart-open, body.pf-open, body.chatbot-open { overflow: hidden !important; }
 .proof-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; margin: 32px 0 22px; } .proof-grid dt { font-size: clamp(30px, 3.6vw, 46px); font-weight: 800; letter-spacing: -.03em; line-height: 1.05; color: #3f7330; margin-bottom: 10px; } [data-theme='dark'] .proof-grid dt { color: var(--leaf); } .proof-grid dd { font-size: 16px; line-height: 1.5; } .proof-grid a { display: block; margin-top: 8px; font-size: 14px; color: var(--text-muted); text-decoration: underline; text-underline-offset: 3px; } .proof-note { font-size: 13.5px; line-height: 1.5; color: var(--text-muted); max-width: 90ch; }
 @media (max-width: 1024px) { .st-qtyrow .line-presets { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 768px) { .proof { padding: 40px 0; } .proof-grid { grid-template-columns: 1fr; gap: 22px; margin: 24px 0 18px; } .st-concepts button { flex: 0 0 96px; } .sr { padding: 10px; } .sr-field input { font-size: 17px; } }
-@media (min-width: 769px) { .products { grid-template-columns: repeat(3, 1fr); } }
 
 /* Trendyol bağlantısı, sosyal hesaplar, sektörler */
 .ty { display: flex; align-items: center; gap: 22px; padding: 18px 28px 18px 18px; margin-bottom: 56px; border-radius: 18px; background: #fff; color: #22301b; transition: transform .2s, box-shadow .2s; } .ty img { width: 84px; height: 84px; border-radius: 16px; flex: none; } .ty-text { flex: 1; min-width: 0; line-height: 1.45; color: #55604f; font-size: 16px; } .ty-text b { display: block; font-size: 22px; letter-spacing: -.01em; color: #1c2915; }
@@ -178,16 +177,19 @@ body.cart-open, body.pf-open, body.chatbot-open { overflow: hidden !important; }
 @media (prefers-reduced-motion: reduce) { .ty, .sectors-row a { transition: none; } }
 
 /* Ana sayfa: kısa üst bölüm, ürünler hemen altta tek sıra */
-#urunler { padding-top: 36px; } #urunler .section-title { font-size: clamp(24px, 2.6vw, 34px); margin-bottom: 18px; }
+
 .refs-head p a { color: var(--primary); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
 .logo-steps-grid { grid-template-columns: 1fr; padding-top: 48px; padding-bottom: 48px; } .logo-steps { margin-top: 56px; }
-#products-container { margin-bottom: 28px; }
-#products-container .product-info { padding: 14px; } #products-container .product-title { font-size: 15.5px; line-height: 1.35; } #products-container .product-price { font-size: 21px; margin-bottom: 12px; } #products-container .add-to-cart { padding: 0 10px; font-size: 15px; min-height: 46px; } #products-container .add-to-cart i { display: none; }
 @media (min-width: 769px) { .hero-slide { min-height: 400px; } .hero-slide .slide-content { padding: 40px 24px 48px 56px; } .hero-slide h1, .hero-slide h2, .hero-slide--dark h2 { font-size: clamp(32px, 3.7vw, 50px); } .logo-steps ol { grid-template-columns: repeat(3, 1fr); gap: 32px; } }
-@media (min-width: 1101px) { #products-container { grid-template-columns: repeat(6, 1fr); gap: 14px; } }
-@media (max-width: 1100px) { #products-container { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x proximity; margin-left: -16px; margin-right: -16px; padding: 4px 16px 12px; scroll-padding: 16px; scrollbar-width: thin; } #products-container .product-card { flex: 0 0 min(43vw, 220px); scroll-snap-align: start; } }
-@media (max-width: 768px) { #urunler { padding-top: 24px; } .hero-slide { grid-template-rows: 210px auto; } .hero-slide .slide-content { padding: 18px 18px 44px !important; } .hero-slide .slide-content p { margin-bottom: 14px; } .hero-actions .btn { flex: 1 1 0; padding: 12px 8px !important; } .logo-steps { margin-top: 36px; } .logo-steps-grid { padding-top: 36px; padding-bottom: 36px; } }
-.slider.container { margin-bottom: 0 !important; } #urunler { margin-top: 0; }
-@media (max-width: 1100px) { #products-container .product-card { flex-basis: min(39vw, 220px); } }
+@media (max-width: 768px) { .hero-slide { grid-template-rows: 210px auto; } .hero-slide .slide-content { padding: 18px 18px 44px !important; } .hero-slide .slide-content p { margin-bottom: 14px; } .hero-actions .btn { flex: 1 1 0; padding: 12px 8px !important; } .logo-steps { margin-top: 36px; } .logo-steps-grid { padding-top: 36px; padding-bottom: 36px; } }
+.slider.container { margin-bottom: 0 !important; }
 #stories { min-height: 148px; } #stories[hidden] { display: none; }
 @media (max-width: 768px) { #stories { min-height: 128px; } }
+
+/* Ana sayfa ürün özeti + Ürünler sayfası */
+.home-products { padding-top: 36px; margin-bottom: 20px; } .home-products[hidden] { display: none; } .home-products-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 16px; } .home-products-head h2 { font-size: clamp(24px, 2.6vw, 34px); letter-spacing: -.02em; } .home-products-head a { color: var(--primary); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; padding: 10px 0; white-space: nowrap; }
+.products-mini { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 16px; min-height: 172px; } .mini { display: flex; align-items: center; gap: 22px; padding: 14px 20px 14px 14px; border: 1px solid var(--border); border-radius: 18px; background: var(--card-bg); } .mini img { width: 142px; height: 142px; border-radius: 12px; object-fit: cover; flex: none; } .mini > div { flex: 1; min-width: 0; } .mini h3 { font-size: 17px; line-height: 1.3; } .mini div > b { display: block; font-size: 23px; margin: 4px 0 12px; } .mini .card-buy { max-width: 220px; } .mini .add-to-cart { min-height: 46px; width: 100%; }
+#urunler { padding-top: 40px; } .product-desc { font-size: 15px; line-height: 1.45; color: var(--text-muted); margin: 6px 0 12px; }
+.to-design { display: flex; align-items: center; gap: 28px; padding: 20px 36px 20px 20px; border-radius: 20px; background: var(--leaf-soft); margin-bottom: 64px; } .to-design img { width: 150px; height: 150px; object-fit: contain; } .to-design > div { flex: 1; } .to-design h2 { font-size: clamp(22px, 2.6vw, 32px); letter-spacing: -.02em; line-height: 1.15; } .to-design p { margin-top: 8px; color: var(--text-muted); font-size: 16px; line-height: 1.5; }
+@media (min-width: 769px) { .products--page { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 768px) { .home-products { padding-top: 26px; margin-bottom: 8px; } .products-mini { grid-template-columns: 1fr; gap: 10px; min-height: 254px; } .mini { gap: 14px; padding: 10px 14px 10px 10px; } .mini img { width: 100px; height: 100px; } .mini h3 { font-size: 15.5px; } .mini div > b { font-size: 19px; margin: 2px 0 8px; } .mini .add-to-cart { min-height: 44px; } #urunler { padding-top: 24px; } .product-desc { display: none; } .to-design { flex-wrap: wrap; padding: 18px; gap: 14px; margin-bottom: 40px; } .to-design img { width: 84px; height: 84px; } .to-design .btn { width: 100%; text-align: center; } }

@@ -15,12 +15,12 @@
     <link rel="apple-touch-icon" href="icon-192.png">
     <link rel="preload" href="fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
-    <link rel="stylesheet" href="style.css?v=20261231g">
-    <link rel="stylesheet" href="chatbot.css?v=20261231g">
-    <script src="js/site/boot.js?v=20261231g"></script>
-    <script src="preview.js?v=20261231g"></script>
+    <link rel="stylesheet" href="style.css?v=20261231h">
+    <link rel="stylesheet" href="chatbot.css?v=20261231h">
+    <script src="js/site/boot.js?v=20261231h"></script>
+    <script src="preview.js?v=20261231h"></script>
 
-    <link rel="stylesheet" href="css/index-page.css?v=20261231g">
+    <link rel="stylesheet" href="css/index-page.css?v=20261231h">
 </head>
 <body>
     <div class="sr" id="search-overlay" role="dialog" aria-modal="true" aria-label="Sitede ara" hidden>
@@ -36,7 +36,7 @@
             <a href="index.html" class="logo" aria-label="Asmalı Ambalaj ana sayfa"><img src="images/logo.svg" alt="Asmalı Ambalaj" width="98" height="46" class="logo-img logo-img--light"><img src="images/logo-light.svg" alt="" width="98" height="46" class="logo-img logo-img--dark"></a>
             <ul class="nav-links" id="nav-links">
                 <li><a href="index.html" data-tr="Ana Sayfa" data-en="Home">Ana Sayfa</a></li>
-                <li><a href="index.html#urunler" data-tr="Ürünler" data-en="Products">Ürünler</a></li>
+                <li><a href="urunler.html" data-tr="Ürünler" data-en="Products">Ürünler</a></li>
                 <li><a href="konsept-bardaklar.html" class="nav-design" data-tr="Bardağını Tasarla" data-en="Design Your Cup">Bardağını Tasarla</a></li>
                 <li><a href="takip.html" data-tr="Sipariş Takibi" data-en="Order Tracking">Sipariş Takibi</a></li>
                 <li><a href="sss.html" data-tr="S.S.S." data-en="F.A.Q.">S.S.S.</a></li>
@@ -68,7 +68,7 @@
                     <div class="slide-content">
                         <h1 data-tr="Logonuz her bardakta" data-en="Your logo on every cup">Logonuz her bardakta</h1>
                         <p data-tr="Kafeniz, iş yeriniz veya etkinliğiniz için karton bardakları Niğde Bor'da üretiyor, logonuzla basıyoruz." data-en="We make paper cups in Bor, Niğde and print them with your logo for your café, workplace or event.">Kafeniz, iş yeriniz veya etkinliğiniz için karton bardakları Niğde Bor'da üretiyor, logonuzla basıyoruz.</p>
-                        <div class="hero-actions"><a href="konsept-bardaklar.html" class="btn" data-tr="Bardağımı tasarla" data-en="Design my cup">Bardağımı tasarla</a><a href="#urunler" class="btn btn--ghost" data-tr="Ürünlere bak" data-en="See products">Ürünlere bak</a></div>
+                        <div class="hero-actions"><a href="konsept-bardaklar.html" class="btn" data-tr="Bardağımı tasarla" data-en="Design my cup">Bardağımı tasarla</a><a href="urunler.html" class="btn btn--ghost" data-tr="Ürünlere bak" data-en="See products">Ürünlere bak</a></div>
                     </div>
                     <div class="hero-media hero-wall"><img src="images/isler/serhat.jpg" alt="Serhat Civata logolu karton bardak" width="960" height="1200" fetchpriority="high"><img src="images/isler/zirve.jpg" alt="Zirve logolu karton bardak" width="960" height="1200"><img src="images/isler/agroplanet.jpg" alt="Agro Planet logolu karton bardak" width="960" height="1200"></div>
                 </div>
@@ -84,18 +84,10 @@
             <div class="slider-nav"></div>
         </section>
 
-        <!-- Ürünler -->
-        <section class="container" id="urunler">
-            <h2 class="section-title" data-tr="Hazır ürünler" data-en="Ready products">Hazır ürünler</h2>
-            <div class="products" id="products-container"></div>
-            <div id="product-pagination" class="product-pages"></div>
-        </section>
-
-        <!-- Paketler -->
-        <section class="container" id="paketler" hidden>
-            <h2 class="section-title" data-tr="Avantajlı Paketler" data-en="Value Bundles">Avantajlı Paketler</h2>
-            <p class="packages-section-lead" data-tr="İhtiyacınız olan her şey tek bir pakette!" data-en="Everything you need in one package!">İhtiyacınız olan her şey tek bir pakette!</p>
-            <div id="packages-container"></div>
+        <!-- Hazır ürünlerin kısa özeti; tam liste urunler.html -->
+        <section class="container home-products" id="hazir-urunler">
+            <div class="home-products-head"><h2 data-tr="Hazır ürünler" data-en="Ready products">Hazır ürünler</h2><a href="urunler.html" data-tr="Tüm ürünler" data-en="All products">Tüm ürünler</a></div>
+            <div class="products-mini" id="products-container" data-home></div>
         </section>
 
         <section class="container strip" aria-label="Neden Asmalı Ambalaj">
@@ -228,7 +220,7 @@
             <div class="footer-column">
                 <h3 data-tr="Alışveriş" data-en="Shop">Alışveriş</h3>
                 <ul class="footer-links">
-                    <li><a href="index.html#urunler" data-tr="Ürünler" data-en="Products">Ürünler</a></li>
+                    <li><a href="urunler.html" data-tr="Ürünler" data-en="Products">Ürünler</a></li>
                     <li><a href="konsept-bardaklar.html" data-tr="Bardağını tasarla" data-en="Design your cup">Bardağını tasarla</a></li>
                     <li><a href="takip.html" data-tr="Sipariş takibi" data-en="Order tracking">Sipariş takibi</a></li>
                     <li><a href="sss.html" data-tr="Sıkça sorulan sorular" data-en="F.A.Q.">Sıkça sorulan sorular</a></li>
@@ -256,10 +248,10 @@
     </footer>
 
 
-    <script type="module" src="js/cart/index.js?v=20261231g"></script>
-    <script type="module" src="js/pages/index.js?v=20261231g"></script>
-    <script src="js/site/nav-active.js?v=20261231g" defer></script>
-    <script src="js/mobile.js?v=20261231g" defer></script>
-    <script src="chatbot.js?v=20261231g" defer></script>
+    <script type="module" src="js/cart/index.js?v=20261231h"></script>
+    <script type="module" src="js/pages/index.js?v=20261231h"></script>
+    <script src="js/site/nav-active.js?v=20261231h" defer></script>
+    <script src="js/mobile.js?v=20261231h" defer></script>
+    <script src="chatbot.js?v=20261231h" defer></script>
 </body>
 </html>

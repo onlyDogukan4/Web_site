@@ -27,8 +27,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         renderPackages();
     });
     initSlider();
-    initReferences({ slot: '#ref-slot', all: 'konsept-bardaklar.html#referanslar' });
-    window.mountStories?.(document.getElementById('stories'));
+    if (document.getElementById('ref-slot')) initReferences({ slot: '#ref-slot', all: 'konsept-bardaklar.html#referanslar' });
+    if (document.getElementById('stories')) window.mountStories?.(document.getElementById('stories'));
     initDetailModal();
 
     await loadData();

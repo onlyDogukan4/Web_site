@@ -95,7 +95,7 @@ function renderCart(list, foot, cart, b, undo) {
     const undoHtml = undo ? `<div class="cart-undo" role="status"><span>${esc(undo.item.conceptName || undo.item.name)} çıkarıldı</span><button type="button" id="cart-undo">Geri al</button></div>` : '';
     if (!cart.length) {
         list.innerHTML = `${undoHtml}<div class="cart-empty"><img src="images/special.png" alt="" width="140" height="141"><h3>Sepetiniz boş</h3><p>Hazır ürünlere bakın ya da logonuzla kendi bardağınızı tasarlayın.</p>
-            <a class="btn" href="konsept-bardaklar.html">Bardağımı tasarla</a><a class="btn btn--ghost" href="index.html#urunler" data-act="close">Ürünlere bak</a></div>`;
+            <a class="btn" href="konsept-bardaklar.html">Bardağımı tasarla</a><a class="btn btn--ghost" href="urunler.html" data-act="close">Ürünlere bak</a></div>`;
         foot.innerHTML = ''; foot.hidden = true;
     } else {
         list.innerHTML = undoHtml + progress(b) + cart.map(row).join('') + '<div id="cart-upsell"></div>';
