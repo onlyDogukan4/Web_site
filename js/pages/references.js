@@ -13,12 +13,15 @@ function openLightbox(list, cur) {
     document.addEventListener('keydown', key); draw(); document.body.appendChild(ov); ov.querySelector('.ref-x').focus({ preventScroll: true });
 }
 
-export async function initReferences({ before = 'footer', slot, id = 'referanslar', title = 'Logolu bardaklarımızdan', subtitle = 'Hepsi sahibinin logosuyla hazırlandı. Sıradaki sizinki olsun.' } = {}) {
+export async function initReferences({ before = 'footer', slot, id = 'referanslar', all = '', title = 'Logolu bardaklarımızdan', subtitle = 'Hepsi sahibinin logosuyla hazırlandı. Sıradaki sizinki olsun.' } = {}) {
     let list = [];
     try { const r = await fetch('/api/references'); list = (r.ok ? await r.json() : []).filter((x) => x.image && x.active !== false); } catch { /* bölüm görünmez */ }
+    // Üstteki slaytta görünen işler şeritte tekrarlanmaz
+    const shown = [...document.querySelectorAll('.slider img')].map((i) => i.getAttribute('src').replace(/^\//, '')), total = list.length;
+    const rest = list.filter((x) => !shown.includes(x.image.replace(/^\//, ''))); if (rest.length >= 3) list = rest;
     if (!list.length || document.getElementById(id)) return;
     const sec = document.createElement('section'); sec.className = 'refs'; sec.id = id;
-    sec.innerHTML = `<div class="container refs-head"><div><h2>${esc(title)}</h2><p>${esc(subtitle)}</p></div><div class="refs-nav"><button type="button" data-d="-1" aria-label="Geri kaydır"><i class="fas fa-arrow-left" aria-hidden="true"></i></button><button type="button" data-d="1" aria-label="İleri kaydır"><i class="fas fa-arrow-right" aria-hidden="true"></i></button></div></div>
+    sec.innerHTML = `<div class="container refs-head"><div><h2>${esc(title)}</h2><p>${esc(subtitle)}${all ? ` <a href="${esc(all)}">${total} işin hepsini görün</a>` : ''}</p></div><div class="refs-nav"><button type="button" data-d="-1" aria-label="Geri kaydır"><i class="fas fa-arrow-left" aria-hidden="true"></i></button><button type="button" data-d="1" aria-label="İleri kaydır"><i class="fas fa-arrow-right" aria-hidden="true"></i></button></div></div>
         <div class="refs-row">${list.map((x, i) => `<button type="button" class="ref-item" data-i="${i}"><img src="${esc(x.image)}" alt="${esc(x.name)} logolu karton bardak" loading="lazy" decoding="async" width="960" height="1200"><span><b>${esc(x.name)}</b>${x.note ? `<small>${esc(x.note)}</small>` : ''}</span></button>`).join('')}
         <a class="ref-item ref-you" href="konsept-bardaklar.html"><img src="images/special-acik.png" alt="" loading="lazy"><span><b>Sıradaki sizin bardağınız</b><small>Logonuzu yükleyip görün</small></span></a></div>`;
     const row = sec.querySelector('.refs-row');

@@ -176,3 +176,18 @@ body.cart-open, body.pf-open, body.chatbot-open { overflow: hidden !important; }
 #urunler { padding-top: 60px; } body:has(.logo-steps) footer { margin-top: 0 !important; }
 @media (max-width: 768px) { .ty { flex-wrap: wrap; gap: 14px; padding: 16px; margin-bottom: 40px; } .ty img { width: 64px; height: 64px; border-radius: 13px; } .ty-text b { font-size: 19px; } .ty-text { font-size: 15px; } .ty-go { width: 100%; } .sectors { padding-top: 32px; } .sectors-row { grid-template-columns: repeat(3, 1fr); gap: 10px; } .sectors-row a { padding: 8px 4px 12px; font-size: 15px; } #urunler { padding-top: 40px; } }
 @media (prefers-reduced-motion: reduce) { .ty, .sectors-row a { transition: none; } }
+
+/* Ana sayfa: kısa üst bölüm, ürünler hemen altta tek sıra */
+#urunler { padding-top: 36px; } #urunler .section-title { font-size: clamp(24px, 2.6vw, 34px); margin-bottom: 18px; }
+.refs-head p a { color: var(--primary); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.logo-steps-grid { grid-template-columns: 1fr; padding-top: 48px; padding-bottom: 48px; } .logo-steps { margin-top: 56px; }
+#products-container { margin-bottom: 28px; }
+#products-container .product-info { padding: 14px; } #products-container .product-title { font-size: 15.5px; line-height: 1.35; } #products-container .product-price { font-size: 21px; margin-bottom: 12px; } #products-container .add-to-cart { padding: 0 10px; font-size: 15px; min-height: 46px; } #products-container .add-to-cart i { display: none; }
+@media (min-width: 769px) { .hero-slide { min-height: 400px; } .hero-slide .slide-content { padding: 40px 24px 48px 56px; } .hero-slide h1, .hero-slide h2, .hero-slide--dark h2 { font-size: clamp(32px, 3.7vw, 50px); } .logo-steps ol { grid-template-columns: repeat(3, 1fr); gap: 32px; } }
+@media (min-width: 1101px) { #products-container { grid-template-columns: repeat(6, 1fr); gap: 14px; } }
+@media (max-width: 1100px) { #products-container { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x proximity; margin-left: -16px; margin-right: -16px; padding: 4px 16px 12px; scroll-padding: 16px; scrollbar-width: thin; } #products-container .product-card { flex: 0 0 min(43vw, 220px); scroll-snap-align: start; } }
+@media (max-width: 768px) { #urunler { padding-top: 24px; } .hero-slide { grid-template-rows: 210px auto; } .hero-slide .slide-content { padding: 18px 18px 44px !important; } .hero-slide .slide-content p { margin-bottom: 14px; } .hero-actions .btn { flex: 1 1 0; padding: 12px 8px !important; } .logo-steps { margin-top: 36px; } .logo-steps-grid { padding-top: 36px; padding-bottom: 36px; } }
+.slider.container { margin-bottom: 0 !important; } #urunler { margin-top: 0; }
+@media (max-width: 1100px) { #products-container .product-card { flex-basis: min(39vw, 220px); } }
+#stories { min-height: 148px; } #stories[hidden] { display: none; }
+@media (max-width: 768px) { #stories { min-height: 128px; } }

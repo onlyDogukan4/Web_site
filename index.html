@@ -15,12 +15,12 @@
     <link rel="apple-touch-icon" href="icon-192.png">
     <link rel="preload" href="fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
-    <link rel="stylesheet" href="style.css?v=20261231f">
-    <link rel="stylesheet" href="chatbot.css?v=20261231f">
-    <script src="js/site/boot.js?v=20261231f"></script>
-    <script src="preview.js?v=20261231f"></script>
+    <link rel="stylesheet" href="style.css?v=20261231g">
+    <link rel="stylesheet" href="chatbot.css?v=20261231g">
+    <script src="js/site/boot.js?v=20261231g"></script>
+    <script src="preview.js?v=20261231g"></script>
 
-    <link rel="stylesheet" href="css/index-page.css?v=20261231f">
+    <link rel="stylesheet" href="css/index-page.css?v=20261231g">
 </head>
 <body>
     <div class="sr" id="search-overlay" role="dialog" aria-modal="true" aria-label="Sitede ara" hidden>
@@ -36,6 +36,7 @@
             <a href="index.html" class="logo" aria-label="Asmalı Ambalaj ana sayfa"><img src="images/logo.svg" alt="Asmalı Ambalaj" width="98" height="46" class="logo-img logo-img--light"><img src="images/logo-light.svg" alt="" width="98" height="46" class="logo-img logo-img--dark"></a>
             <ul class="nav-links" id="nav-links">
                 <li><a href="index.html" data-tr="Ana Sayfa" data-en="Home">Ana Sayfa</a></li>
+                <li><a href="index.html#urunler" data-tr="Ürünler" data-en="Products">Ürünler</a></li>
                 <li><a href="konsept-bardaklar.html" class="nav-design" data-tr="Bardağını Tasarla" data-en="Design Your Cup">Bardağını Tasarla</a></li>
                 <li><a href="takip.html" data-tr="Sipariş Takibi" data-en="Order Tracking">Sipariş Takibi</a></li>
                 <li><a href="sss.html" data-tr="S.S.S." data-en="F.A.Q.">S.S.S.</a></li>
@@ -58,7 +59,7 @@
 
 
     <main>
-        <section class="container stories" id="stories" aria-label="Hikayeler" hidden></section>
+        <section class="container stories" id="stories" aria-label="Hikayeler"></section>
 
         <!-- Slider: yönetim panelinden slayt eklenirse onlar gösterilir -->
         <section class="slider container" aria-label="Öne çıkanlar">
@@ -83,6 +84,20 @@
             <div class="slider-nav"></div>
         </section>
 
+        <!-- Ürünler -->
+        <section class="container" id="urunler">
+            <h2 class="section-title" data-tr="Hazır ürünler" data-en="Ready products">Hazır ürünler</h2>
+            <div class="products" id="products-container"></div>
+            <div id="product-pagination" class="product-pages"></div>
+        </section>
+
+        <!-- Paketler -->
+        <section class="container" id="paketler" hidden>
+            <h2 class="section-title" data-tr="Avantajlı Paketler" data-en="Value Bundles">Avantajlı Paketler</h2>
+            <p class="packages-section-lead" data-tr="İhtiyacınız olan her şey tek bir pakette!" data-en="Everything you need in one package!">İhtiyacınız olan her şey tek bir pakette!</p>
+            <div id="packages-container"></div>
+        </section>
+
         <section class="container strip" aria-label="Neden Asmalı Ambalaj">
             <div><i class="fas fa-industry"></i><span data-tr="Bor, Niğde'de üretim" data-en="Made in Bor, Niğde">Bor, Niğde'de üretim</span></div>
             <div><i class="fas fa-palette"></i><span data-tr="Baskıdan önce tasarım onayı" data-en="Design approval before printing">Baskıdan önce tasarım onayı</span></div>
@@ -103,19 +118,6 @@
             </div>
         </section>
 
-        <section class="proof">
-        <div class="container">
-            <h2 data-tr="Küçük ikramın karşılığı büyük olabilir" data-en="A small treat can go a long way">Küçük ikramın karşılığı büyük olabilir</h2>
-            <p class="proof-lead" data-tr="Atölyenize, fabrikanıza ya da standınıza gelen müşteriye verdiğiniz çay, adınızı da eline bırakır. Araştırmalar da bunu destekliyor." data-en="The tea you offer a visitor also puts your name in their hand. Research backs this up.">Atölyenize, fabrikanıza ya da standınıza gelen müşteriye verdiğiniz çay, adınızı da eline bırakır. Araştırmalar da bunu destekliyor.</p>
-            <dl class="proof-grid">
-                <div><dt>2 kattan fazla</dt><dd><span data-tr="Görüşmeye küçük bir hediyeyle başlayan satış temsilcilerinin ortalama cirosu, hediyesiz görüşmelere göre." data-en="Average sales of reps who opened the meeting with a small gift, compared with meetings without one.">Görüşmeye küçük bir hediyeyle başlayan satış temsilcilerinin ortalama cirosu, hediyesiz görüşmelere göre.</span> <a href="https://www.ifo.de/DocDL/cesifo1_wp5888.pdf" target="_blank" rel="noopener">Zürih ve Lozan Üniv., 2016</a></dd></div>
-                <div><dt>%31</dt><dd><span data-tr="Mağazada küçük bir hediye alan müşterinin harcamasındaki artış." data-en="Increase in spending by shoppers who received a small gift in store.">Mağazada küçük bir hediye alan müşterinin harcamasındaki artış.</span> <a href="https://www.bi.no/en/research/business-review/articles/2026/03/giving-without-asking/" target="_blank" rel="noopener">BI Norveç İşletme Okulu, 2026</a></dd></div>
-                <div><dt>%72</dt><dd><span data-tr="Bir tanıtım ürünü sayesinde alışveriş yaptığını söyleyenlerin oranı." data-en="Share of people who say a promotional product led them to buy.">Bir tanıtım ürünü sayesinde alışveriş yaptığını söyleyenlerin oranı.</span> <a href="https://www.ppai.org/wp-content/uploads/2025/10/Promos-5-Second-Impact-PPAI-Research-2025.pdf" target="_blank" rel="noopener">PPAI, 1.000 kişi, ABD, 2025</a></dd></div>
-            </dl>
-            <p class="proof-note" data-tr="Araştırmalar küçük hediyeler ve tanıtım ürünleri üzerinedir, logolu bardağa özel değildir. İlk çalışmada artış mevcut müşterilerde görüldü. Sonuçlar işletmeye göre değişir." data-en="The studies cover small gifts and promotional products, not logo cups specifically. In the first study the increase was seen with existing customers. Results vary by business.">Araştırmalar küçük hediyeler ve tanıtım ürünleri üzerinedir, logolu bardağa özel değildir. İlk çalışmada artış mevcut müşterilerde görüldü. Sonuçlar işletmeye göre değişir.</p>
-        </div>
-    </section>
-
         <section class="logo-steps" id="logolu-siparis">
             <div class="container logo-steps-grid">
                 <div class="logo-steps-copy">
@@ -127,23 +129,21 @@
                     </ol>
                     <a class="btn" href="konsept-bardaklar.html" data-tr="Bardağımı tasarla" data-en="Design my cup">Bardağımı tasarla</a>
                 </div>
-                <img class="steps-photo" src="images/isler/tekproje.jpg" alt="Tek Proje İnşaat logolu karton bardaklar" loading="lazy" width="960" height="1200">
             </div>
         </section>
 
-        <!-- Ürünler -->
-        <section class="container" id="urunler">
-            <h2 class="section-title" data-tr="Hazır ürünler" data-en="Ready products">Hazır ürünler</h2>
-            <div class="products" id="products-container"></div>
-            <div id="product-pagination" class="product-pages"></div>
-        </section>
-
-        <!-- Paketler -->
-        <section class="container" id="paketler" hidden>
-            <h2 class="section-title" data-tr="Avantajlı Paketler" data-en="Value Bundles">Avantajlı Paketler</h2>
-            <p class="packages-section-lead" data-tr="İhtiyacınız olan her şey tek bir pakette!" data-en="Everything you need in one package!">İhtiyacınız olan her şey tek bir pakette!</p>
-            <div id="packages-container"></div>
-        </section>
+        <section class="proof">
+        <div class="container">
+            <h2 data-tr="Küçük ikramın karşılığı büyük olabilir" data-en="A small treat can go a long way">Küçük ikramın karşılığı büyük olabilir</h2>
+            <p class="proof-lead" data-tr="Müşterinize verdiğiniz çay, adınızı da eline bırakır." data-en="The tea you offer also puts your name in their hand.">Müşterinize verdiğiniz çay, adınızı da eline bırakır.</p>
+            <dl class="proof-grid">
+                <div><dt>2 kattan fazla</dt><dd><span data-tr="Görüşmeye küçük bir hediyeyle başlayan satış temsilcilerinin ortalama cirosu, hediyesiz görüşmelere göre." data-en="Average sales of reps who opened the meeting with a small gift, compared with meetings without one.">Görüşmeye küçük bir hediyeyle başlayan satış temsilcilerinin ortalama cirosu, hediyesiz görüşmelere göre.</span> <a href="https://www.ifo.de/DocDL/cesifo1_wp5888.pdf" target="_blank" rel="noopener">Zürih ve Lozan Üniv., 2016</a></dd></div>
+                <div><dt>%31</dt><dd><span data-tr="Mağazada küçük bir hediye alan müşterinin harcamasındaki artış." data-en="Increase in spending by shoppers who received a small gift in store.">Mağazada küçük bir hediye alan müşterinin harcamasındaki artış.</span> <a href="https://www.bi.no/en/research/business-review/articles/2026/03/giving-without-asking/" target="_blank" rel="noopener">BI Norveç İşletme Okulu, 2026</a></dd></div>
+                <div><dt>%72</dt><dd><span data-tr="Bir tanıtım ürünü sayesinde alışveriş yaptığını söyleyenlerin oranı." data-en="Share of people who say a promotional product led them to buy.">Bir tanıtım ürünü sayesinde alışveriş yaptığını söyleyenlerin oranı.</span> <a href="https://www.ppai.org/wp-content/uploads/2025/10/Promos-5-Second-Impact-PPAI-Research-2025.pdf" target="_blank" rel="noopener">PPAI, 1.000 kişi, ABD, 2025</a></dd></div>
+            </dl>
+            <p class="proof-note" data-tr="Araştırmalar küçük hediyeler ve tanıtım ürünleri üzerinedir, logolu bardağa özel değildir. İlk çalışmada artış mevcut müşterilerde görüldü. Sonuçlar işletmeye göre değişir." data-en="The studies cover small gifts and promotional products, not logo cups specifically. In the first study the increase was seen with existing customers. Results vary by business.">Araştırmalar küçük hediyeler ve tanıtım ürünleri üzerinedir, logolu bardağa özel değildir. İlk çalışmada artış mevcut müşterilerde görüldü. Sonuçlar işletmeye göre değişir.</p>
+        </div>
+    </section>
 
     </main>
 
@@ -256,10 +256,10 @@
     </footer>
 
 
-    <script type="module" src="js/cart/index.js?v=20261231f"></script>
-    <script type="module" src="js/pages/index.js?v=20261231f"></script>
-    <script src="js/site/nav-active.js?v=20261231f" defer></script>
-    <script src="js/mobile.js?v=20261231f" defer></script>
-    <script src="chatbot.js?v=20261231f" defer></script>
+    <script type="module" src="js/cart/index.js?v=20261231g"></script>
+    <script type="module" src="js/pages/index.js?v=20261231g"></script>
+    <script src="js/site/nav-active.js?v=20261231g" defer></script>
+    <script src="js/mobile.js?v=20261231g" defer></script>
+    <script src="chatbot.js?v=20261231g" defer></script>
 </body>
 </html>

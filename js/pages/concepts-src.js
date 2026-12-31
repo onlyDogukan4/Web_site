@@ -144,5 +144,5 @@ document.addEventListener('DOMContentLoaded', () => {
     const drop = $('st-drop');
     ['dragover', 'dragleave', 'drop'].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.toggle('is-over', t === 'dragover'); if (t === 'drop') pickFile(e.dataTransfer.files[0]); }));
     load();
-    initReferences({ before: 'footer', id: 'konsept-vitrini', title: 'Hazırladığımız logolu bardaklar', subtitle: 'Sizinki de böyle görünecek. Fotoğrafa dokunup yakından bakın.' });
+    initReferences({ before: 'footer', title: 'Hazırladığımız logolu bardaklar', subtitle: 'Sizinki de böyle görünecek. Fotoğrafa dokunup yakından bakın.' }).then(() => { if (location.hash === '#referanslar') document.getElementById('referanslar')?.scrollIntoView({ behavior: 'instant' }); });
 });

@@ -12,7 +12,7 @@ export async function loadStories() {
 const seen = () => { try { return JSON.parse(localStorage.getItem('asmali_stories') || '[]'); } catch { return []; } };
 
 export async function mountStories(host) {
-    const l = await loadStories(); if (!host || !l.length) return;
+    const l = await loadStories(); if (!host) return; if (!l.length) { host.hidden = true; return; }
     const draw = () => { const s = seen(); host.innerHTML = l.map((x) => `<button type="button" class="story-btn ${s.includes(x.id) ? 'is-seen' : ''}" data-story="${esc(x.id)}"><span class="${isCup(x.cover) ? 'is-cup' : ''}"><img src="${esc(x.cover || x.slides[0].image)}" alt="" loading="lazy"></span>${esc(x.title)}</button>`).join(''); host.hidden = false; };
     draw(); window.addEventListener('asmali:story', draw);
 }
